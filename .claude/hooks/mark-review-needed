@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+import datetime as dt
+import json
+import os
+import sys
+
+
+CODE_EXTENSIONS = {
+    ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
+    ".py", ".go", ".rs", ".java", ".kt", ".swift",
+    ".c", ".cc", ".cpp", ".h", ".hpp",
+    ".cs", ".php", ".rb", ".scala", ".vue", ".svelte",
+    ".css", ".scss", ".sass", ".less",
+    ".html", ".sql"
+}
+
+CONFIG_FILES = {
+    "package.json", "tsconfig.json", "vite.config.ts", "next.config.js",
+    "pyproject.toml", "Cargo.toml", "go.mod", "Dockerfile"
+}
+
+
+def read_input():
+    try:
+        return json.load(sys.stdin)
+    except Exception:
+        return {}
+
+
+def is_code_file(path):
+    name = os.path.basename(path)
+    _, ext = os.path.splitext(path)
+    return ext in CODE_EXTENSIONS or name in CONFIG_FILES
+
+
+payload = read_input()
+tool_input = payload.get("tool_input", {})
+path = tool_input.get("file_path") or tool_input.get("path")
+if not path or not is_code_file(path):
+    sys.exit(0)
+
+root = os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or os.getcwd()
+review_dir = os.path.join(root, ".claude", "review")
+os.makedirs(review_dir, exist_ok=True)
+pending_path = os.path.join(review_dir, "pending-review.json")
+
+try:
+    with open(pending_path, "r", encoding="utf-8") as f:
+        pending = json.load(f)
+except Exception:
+    pending = {"files": []}
+
+files = pending.get("files") or []
+if not any(item.get("path") == path for item in files if isinstance(item, dict)):
+    files.append({"path": path, "tool": payload.get("tool_name"), "time": dt.datetime.now().isoformat(timespec="seconds")})
+
+pending.update(
+    {
+        "review_required": True,
+        "updated_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "reason": "代码/配置文件已变更。请在停止前运行 code-review。",
+        "files": files,
+    }
+)
+
+with open(pending_path, "w", encoding="utf-8") as f:
+    json.dump(pending, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+
+print(
+    json.dumps(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "PostToolUse",
+                "additionalContext": f"已为变更文件标记需要审查：{path}"
+            }
+        },
+        ensure_ascii=False,
+    )
+)
+sys.exit(0)

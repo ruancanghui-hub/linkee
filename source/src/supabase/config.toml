@@ -1,0 +1,9 @@
+# Minimal Supabase CLI config. Run: supabase db push / supabase functions deploy
+
+project_id = "your-project-ref"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15

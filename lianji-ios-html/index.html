@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>裢记 iOS 骨架页面</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="裢记 iOS 四页面骨架">
+      <section class="phone" data-active-page="home">
+        <div class="status-bar">
+          <strong>9:41</strong>
+          <div class="status-icons" aria-hidden="true">
+            <span class="signal"></span><span class="wifi"></span><span class="battery"></span>
+          </div>
+        </div>
+
+        <div class="decor decor-top" aria-hidden="true"></div>
+        <div class="decor decor-bottom" aria-hidden="true"></div>
+
+        <div class="pages">
+          <!-- 首页 · 收藏 -->
+          <article class="page active" id="page-home" data-page="home">
+            <header class="hero home-hero">
+              <div class="hero-copy">
+                <h1>裢记</h1>
+                <p>Hi~ 今天想收藏什么呀?</p>
+                <span class="swoosh"></span>
+              </div>
+              <img class="ip hero-ip" src="./assets/slices/ip-hero.png" alt="裢记品牌 IP" />
+            </header>
+
+            <button class="search-pill" type="button">
+              <span class="hgi-wrap" data-hgi="search"></span>
+              <span class="search-placeholder">搜索你想收藏的内容...</span>
+              <span class="scan-divider" aria-hidden="true"></span>
+              <span class="hgi-wrap scan" data-hgi="scan"></span>
+            </button>
+
+            <section class="promo-card">
+              <div class="promo-copy">
+                <h2>记忆收藏家</h2>
+                <p>收藏美好记忆，点亮每一天</p>
+                <button class="pink-btn" type="button">
+                  了解更多
+                  <span class="hgi-wrap sm" data-hgi="chevron"></span>
+                </button>
+              </div>
+              <img class="promo-ip" src="./assets/slices/ip-card.png" alt="裢记收藏家" />
+              <div class="dots" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
+            </section>
+
+            <nav class="filter-bar" aria-label="收藏筛选">
+              <button class="chip active" type="button"><span class="hgi-wrap sm" data-hgi="grid"></span>全部</button>
+              <button class="chip" type="button"><span class="hgi-wrap sm" data-hgi="play"></span>视频</button>
+              <button class="chip" type="button"><span class="hgi-wrap sm" data-hgi="book"></span>知识</button>
+              <button class="chip" type="button"><span class="hgi-wrap sm" data-hgi="burger"></span>美食</button>
+              <button class="icon-btn" type="button" aria-label="筛选设置"><span class="hgi-wrap" data-hgi="sliders"></span></button>
+            </nav>
+
+            <section class="content-list">
+              <button class="memory-card video" type="button">
+                <span class="cover cover-video">
+                  <span class="hgi-wrap lg" data-hgi="play"></span>
+                  <em>12:34</em>
+                </span>
+                <span class="memory-main">
+                  <span class="card-top">
+                    <span class="label purple"><span class="hgi-wrap xs" data-hgi="play"></span>视频</span>
+                    <span class="more-btn" aria-label="更多"><span data-hgi="more"></span></span>
+                  </span>
+                  <strong class="card-title">周末公园野餐 vlog｜和小仓鼠一起晒太阳</strong>
+                  <span class="meta"><b>来源：Bilibili</b><b>今天 10:30</b></span>
+                  <span class="tags"><small>生活记录</small><small>治愈</small><small>可爱</small></span>
+                </span>
+                <span class="fav active" data-fav aria-label="收藏"><span data-hgi="star"></span></span>
+              </button>
+
+              <button class="memory-card knowledge" type="button">
+                <span class="cover cover-knowledge">
+                  <span class="hgi-wrap lg" data-hgi="book"></span>
+                </span>
+                <span class="memory-main">
+                  <span class="card-top">
+                    <span class="label green"><span class="hgi-wrap xs" data-hgi="book"></span>知识</span>
+                    <span class="more-btn" aria-label="更多"><span data-hgi="more"></span></span>
+                  </span>
+                  <strong class="card-title">时间管理入门｜番茄钟工作法笔记</strong>
+                  <span class="meta"><b>来源：小红书</b><b>昨天 18:45</b></span>
+                  <span class="tags"><small>学习</small><small>干货</small><small>笔记</small></span>
+                </span>
+                <span class="fav active" data-fav aria-label="收藏"><span data-hgi="star"></span></span>
+              </button>
+
+              <button class="memory-card food" type="button">
+                <span class="cover cover-food">
+                  <span class="hgi-wrap lg" data-hgi="burger"></span>
+                </span>
+                <span class="memory-main">
+                  <span class="card-top">
+                    <span class="label orange"><span class="hgi-wrap xs" data-hgi="burger"></span>美食</span>
+                    <span class="more-btn" aria-label="更多"><span data-hgi="more"></span></span>
+                  </span>
+                  <strong class="card-title">草莓奶油舒芙蕾｜零失败烘焙教程</strong>
+                  <span class="meta"><b>来源：下厨房</b><b>05-13 20:20</b></span>
+                  <span class="tags"><small>甜品</small><small>烘焙</small><small>教程</small></span>
+                </span>
+                <span class="fav" data-fav aria-label="收藏"><span data-hgi="star"></span></span>
+              </button>
+            </section>
+          </article>
+
+          <!-- 搜索 -->
+          <article class="page" id="page-search" data-page="search">
+            <header class="hero search-hero">
+              <div class="hero-copy">
+                <h1>搜索</h1>
+                <div class="segmented" role="tablist">
+                  <button class="active" type="button">搜索</button>
+                  <button type="button">归档</button>
+                </div>
+              </div>
+              <img class="ip hero-ip" src="./assets/slices/ip-hero.png" alt="裢记搜索 IP" />
+            </header>
+
+            <button class="search-pill" type="button">
+              <span class="hgi-wrap" data-hgi="search"></span>
+              <span class="search-placeholder">搜索你想找的内容...</span>
+              <span class="scan-divider" aria-hidden="true"></span>
+              <span class="hgi-wrap scan" data-hgi="scan"></span>
+            </button>
+
+            <p class="section-slogan">
+              <span class="hgi-wrap sm" data-hgi="sparkles"></span>
+              找找你的记忆碎片
+              <span class="hgi-wrap sm" data-hgi="sparkles"></span>
+            </p>
+
+            <section class="panel recent">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="clock-fill"></span>最近搜索</h3>
+                <button type="button" class="ghost icon-ghost"><span class="hgi-wrap sm" data-hgi="trash"></span>清空</button>
+              </div>
+              <div class="recent-grid">
+                <button type="button"><span class="hgi-wrap sm" data-hgi="clock"></span><span>彩虹链条</span></button>
+                <button type="button"><span class="hgi-wrap sm" data-hgi="clock"></span><span>野餐 vlog</span></button>
+                <button type="button"><span class="hgi-wrap sm" data-hgi="clock"></span><span>舒芙蕾</span></button>
+                <button type="button"><span class="hgi-wrap sm" data-hgi="clock"></span><span>番茄钟</span></button>
+                <button type="button"><span class="hgi-wrap sm" data-hgi="clock"></span><span>学习笔记</span></button>
+              </div>
+            </section>
+
+            <section class="panel hot">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="fire"></span>热门标签</h3>
+                <button type="button" class="ghost icon-ghost"><span class="hgi-wrap sm" data-hgi="refresh"></span>换一批</button>
+              </div>
+              <div class="tag-cloud">
+                <button>学习笔记</button><button>生活记录</button><button>美食探店</button><button>旅行 vlog</button>
+                <button>读书笔记</button><button>好物分享</button><button>动画推荐</button><button>科技资讯</button>
+              </div>
+            </section>
+
+            <section class="panel categories">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="archive"></span>智能分类</h3>
+                <button type="button" class="ghost">管理</button>
+              </div>
+              <div class="cat-tabs">
+                <button class="active" type="button"><span class="cat-icon purple" data-hgi="play"></span>视频</button>
+                <button type="button"><span class="cat-icon green" data-hgi="book"></span>知识</button>
+                <button type="button"><span class="cat-icon orange" data-hgi="burger"></span>美食</button>
+                <button type="button"><span class="cat-icon blue" data-hgi="globe"></span>网页</button>
+                <button type="button"><span class="cat-icon pink" data-hgi="image"></span>图片</button>
+              </div>
+              <div class="folder-grid">
+                <button type="button">
+                  <span class="folder-icon green" data-hgi="book"></span>
+                  <b>学习资料</b><span class="folder-bar"></span><small>128 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+                <button type="button">
+                  <span class="folder-icon orange" data-hgi="burger"></span>
+                  <b>美食收藏</b><span class="folder-bar"></span><small>86 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+                <button type="button">
+                  <span class="folder-icon pink" data-hgi="heart"></span>
+                  <b>生活记录</b><span class="folder-bar"></span><small>156 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+                <button type="button">
+                  <span class="folder-icon purple" data-hgi="play"></span>
+                  <b>视频剪辑</b><span class="folder-bar"></span><small>64 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+                <button type="button">
+                  <span class="folder-icon blue" data-hgi="plane"></span>
+                  <b>旅行灵感</b><span class="folder-bar"></span><small>42 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+                <button type="button">
+                  <span class="folder-icon blue" data-hgi="laptop"></span>
+                  <b>科技资讯</b><span class="folder-bar"></span><small>78 条内容</small>
+                  <span class="folder-more" data-hgi="more"></span>
+                </button>
+              </div>
+            </section>
+          </article>
+
+          <!-- 我的 -->
+          <article class="page" id="page-mine" data-page="mine">
+            <header class="hero mine-hero">
+              <div class="hero-copy">
+                <h1>我的</h1>
+                <p>Hi~ 欢迎回来!</p>
+                <span class="swoosh"></span>
+              </div>
+              <img class="ip hero-ip" src="./assets/slices/ip-hero.png" alt="裢记我的 IP" />
+            </header>
+
+            <section class="profile-card">
+              <img class="avatar" src="./assets/slices/ip-avatar.png" alt="小裢记头像" />
+              <div class="profile-body">
+                <h2>
+                  小葵记
+                  <span class="lv-badge">Lv.12</span>
+                  <button type="button" class="inline-icon" aria-label="编辑资料"><span data-hgi="edit"></span></button>
+                </h2>
+                <p>收藏美好记忆，点亮每一天 ✨</p>
+                <div class="profile-tags">
+                  <span><span class="hgi-wrap xs" data-hgi="calendar"></span>加入 128 天</span>
+                  <span class="pink"><span class="hgi-wrap xs" data-hgi="heart"></span>已收藏 256 条</span>
+                </div>
+              </div>
+              <button class="round-next" type="button" aria-label="查看资料"><span data-hgi="chevron"></span></button>
+            </section>
+
+            <section class="stats-row">
+              <button type="button">
+                <span class="stat-icon pink"><span data-hgi="heart"></span></span>
+                <b>总收藏</b><strong>256</strong><small>条内容</small>
+              </button>
+              <button type="button">
+                <span class="stat-icon purple"><span data-hgi="book"></span></span>
+                <b>累计学习</b><strong>128</strong><small>小时</small>
+              </button>
+              <button type="button">
+                <span class="stat-icon orange"><span data-hgi="calendar"></span></span>
+                <b>连续记录</b><strong>28</strong><small>天</small>
+              </button>
+              <button type="button">
+                <span class="stat-icon blue"><span data-hgi="pie-chart"></span></span>
+                <b>平台占比</b><strong>68%</strong><small>学习比例</small>
+              </button>
+            </section>
+
+            <section class="panel data-card">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="chart"></span>学习数据概览</h3>
+                <button class="ghost" type="button">近 7 天 <span data-hgi="chevron" class="chevron-down"></span></button>
+              </div>
+              <div class="charts">
+                <div class="line-chart">
+                  <b>学习时长</b>
+                  <strong>18.6 <small>小时</small></strong>
+                  <span>较上周 +23% ↑</span>
+                  <svg viewBox="0 0 320 130" aria-hidden="true">
+                    <path d="M10 105 C45 70 80 95 112 82 S164 38 205 66 S254 12 310 34" />
+                    <path class="area" d="M10 105 C45 70 80 95 112 82 S164 38 205 66 S254 12 310 34 L310 128 L10 128 Z" />
+                  </svg>
+                </div>
+                <div class="donut">
+                  <b>内容类型分布</b>
+                  <span class="donut-ring" aria-hidden="true"></span>
+                  <div class="donut-legend">
+                    <p><i></i>视频 48%</p>
+                    <p><i></i>知识 28%</p>
+                    <p><i></i>美食 14%</p>
+                    <p><i></i>其他 10%</p>
+                  </div>
+                </div>
+              </div>
+              <div class="checkin">
+                <strong>连续打卡<small>已连续记录 28 天</small></strong>
+                <span class="done"><span data-hgi="check"></span></span>
+                <span class="done"><span data-hgi="check"></span></span>
+                <span class="done"><span data-hgi="check"></span></span>
+                <span class="done"><span data-hgi="check"></span></span>
+                <span class="done"><span data-hgi="check"></span></span>
+                <span class="pending"><span data-hgi="star"></span></span>
+                <span class="today"><span data-hgi="star"></span></span>
+              </div>
+            </section>
+
+            <section class="settings-list">
+              <button type="button"><span class="set-icon pink"><span data-hgi="shield"></span></span>隐私设置<span class="row-chevron" data-hgi="chevron"></span></button>
+              <button type="button"><span class="set-icon purple"><span data-hgi="clean"></span></span>缓存清理<small>128MB</small><span class="row-chevron" data-hgi="chevron"></span></button>
+              <button type="button"><span class="set-icon green"><span data-hgi="share"></span></span>分享权限<span class="row-chevron" data-hgi="chevron"></span></button>
+              <button type="button"><span class="set-icon orange"><span data-hgi="shirt"></span></span>主题切换<small>默认主题</small><span class="row-chevron" data-hgi="chevron"></span></button>
+              <button type="button"><span class="set-icon blue"><span data-hgi="info"></span></span>关于裢记<small>版本 1.2.0</small><span class="row-chevron" data-hgi="chevron"></span></button>
+            </section>
+          </article>
+
+          <!-- 学习 -->
+          <article class="page" id="page-study" data-page="study">
+            <header class="hero study-hero">
+              <div class="hero-copy">
+                <h1>学习</h1>
+                <p>今天也来复习一下吧～</p>
+                <span class="swoosh"></span>
+              </div>
+              <img class="ip hero-ip" src="./assets/slices/ip-hero.png" alt="裢记学习 IP" />
+            </header>
+
+            <section class="study-banner">
+              <div class="book-cover-wrap">
+                <span class="hgi-wrap xl" data-hgi="book-fill"></span>
+              </div>
+              <div class="study-banner-copy">
+                <h2>
+                  生活日记·可爱日常
+                  <button type="button" class="inline-icon" aria-label="编辑"><span data-hgi="edit"></span></button>
+                </h2>
+                <p>共 128 条记忆</p>
+                <small>“记录每一个可爱的瞬间”</small>
+                <button class="pink-btn" type="button">
+                  继续学习
+                  <span class="hgi-wrap sm" data-hgi="play"></span>
+                </button>
+              </div>
+              <img class="banner-ip" src="./assets/slices/ip-card.png" alt="" />
+            </section>
+
+            <section class="panel progress">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="book-fill"></span>学习进度</h3>
+                <div class="legend">
+                  <span>未学习</span><span>初学</span><span>复盘</span><span>已掌握</span>
+                </div>
+              </div>
+              <div class="progress-grid">
+                <button type="button">
+                  <span class="prog-icon blue"><span data-hgi="book"></span></span>
+                  <b>打开次数</b><strong>28</strong><small>本周 +6</small>
+                </button>
+                <button type="button">
+                  <span class="prog-icon purple"><span data-hgi="timer"></span></span>
+                  <b>学习次数</b><strong>18</strong><small>本周 +4</small>
+                </button>
+                <button type="button">
+                  <span class="prog-icon pink"><span data-hgi="heart"></span></span>
+                  <b>最近学习</b><strong class="sm-num">10:30</strong><small>持续学习 5 天</small>
+                </button>
+                <button type="button">
+                  <span class="ring">68%</span>
+                  <b>掌握进度</b><small>掌握中</small>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel records">
+              <div class="panel-title">
+                <h3><span class="hgi-wrap title-icon" data-hgi="book-fill"></span>学习记录</h3>
+                <button class="ghost" type="button">查看全部 <span data-hgi="chevron"></span></button>
+              </div>
+              <div class="timeline">
+                <button type="button">
+                  <span class="node purple"></span>
+                  <span class="tl-icon purple"><span data-hgi="play"></span></span>
+                  <span class="tl-body">
+                    <b>学习了 5 条新记忆 <span class="status-pill learn">初学</span></b>
+                    <small>记住了「彩虹链的颜色顺序」等内容</small>
+                  </span>
+                  <em>今天 10:30 <span data-hgi="chevron"></span></em>
+                </button>
+                <button type="button">
+                  <span class="node orange"></span>
+                  <span class="tl-icon orange"><span data-hgi="refresh"></span></span>
+                  <span class="tl-body">
+                    <b>复盘了 12 条记忆 <span class="status-pill review">复盘</span></b>
+                    <small>强化了「生日派对的细节」等内容</small>
+                  </span>
+                  <em>昨天 19:45 <span data-hgi="chevron"></span></em>
+                </button>
+                <button type="button">
+                  <span class="node green"></span>
+                  <span class="tl-icon green"><span data-hgi="check-circle"></span></span>
+                  <span class="tl-body">
+                    <b>掌握了 8 条记忆 <span class="status-pill done">已掌握</span></b>
+                    <small>「和小星星的第一次相遇」等内容</small>
+                  </span>
+                  <em>05-13 20:20 <span data-hgi="chevron"></span></em>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel notes">
+              <h3><span class="hgi-wrap title-icon" data-hgi="heart"></span>学习心得</h3>
+              <button type="button" class="notes-input">
+                写下今天的收获和感受吧～
+                <span class="notes-pencil" data-hgi="pencil"></span>
+                <img src="./assets/slices/ip-mini.png" alt="" />
+              </button>
+            </section>
+          </article>
+        </div>
+
+        <nav class="tabbar" aria-label="主导航">
+          <button class="active" type="button" data-target="home">
+            <span class="tab-icon" data-hgi="folder-star"></span><b>收藏</b>
+          </button>
+          <button type="button" data-target="study">
+            <span class="tab-icon" data-hgi="book"></span><b>学习</b>
+          </button>
+          <button type="button" data-target="search">
+            <span class="tab-icon" data-hgi="search"></span><b>搜索</b>
+          </button>
+          <button type="button" data-target="mine" class="tab-mine">
+            <img class="tab-ip" src="./assets/slices/ip-avatar.png" alt="" /><b>我的</b>
+          </button>
+        </nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+    </main>
+    <script src="./assets/hugeicons-bundle.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

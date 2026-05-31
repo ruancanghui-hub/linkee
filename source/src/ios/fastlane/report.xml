@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="fastlane.lanes">
+    
+    
+    
+      
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000146">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="1: Switch to ios asc_api_key lane" time="0.000169">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: app_store_connect_api_key" time="0.00309">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: Switch to ios prepare_flutter lane" time="4.5e-05">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: cd .. &amp;&amp; flutter --version" time="0.467623">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="5: cd .. &amp;&amp; flutter pub get" time="51.098974">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="6: cd .. &amp;&amp; flutter build ipa --release --export-method app-store --build-name=2.0.2 --build-number=4" time="117.590108">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="7: deliver" time="132.088744">
+        
+      </testcase>
+    
+  </testsuite>
+</testsuites>

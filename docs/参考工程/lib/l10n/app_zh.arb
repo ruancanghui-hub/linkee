@@ -1,0 +1,630 @@
+{
+  "@@locale": "zh",
+  "@appBarFiltered": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@calExportNotesLine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dateCalcEndLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcGregorianLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcIntervalDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dateCalcLunarLine": {
+    "placeholders": {
+      "lunar": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcStartLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteCategoryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteEventBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@eventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@eventDetailNotifyOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportFailWithError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportLunarLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportMetaTotalSorted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportSolarLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportSummaryCdRemain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportSummaryCuNth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportTruncatedNote": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportTypeCategoryLine": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyArchivedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyYearReviewTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@lunarInvalidDay": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@milestoneCardDesc": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "dateLine": {
+        "type": "String"
+      },
+      "dist": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@milestoneReached": {
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifBodyLine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifDigestBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@toastFeedbackTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@toastTitleMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "accountEmail": "邮箱",
+  "accountGoLogin": "去登录",
+  "accountLoginMethod": "登录方式",
+  "accountLoginMethodSupabase": "Supabase 邮箱账号",
+  "accountLoginPrompt": "登录后可编辑昵称与查看账号信息。",
+  "accountNickname": "昵称",
+  "accountNicknameHint": "仅保存在本机用户资料中",
+  "accountSecurityTitle": "账号与安全",
+  "accountUserId": "用户 ID",
+  "addCategoryTitle": "添加分类",
+  "allEvents": "全部事件",
+  "appBarFiltered": "365 Till · 仅 {label}",
+  "appBarTitleBook": "倒数本",
+  "appBarTitleDays": "365 Till · 倒数日",
+  "appBarTitleDefault": "365 Till",
+  "appBarTitleHistory": "历史上的今天",
+  "appBarTitleProfile": "我的",
+  "appNameShort": "365 Till",
+  "appTitle": "365 Till",
+  "builtinEventAppleFounded": "Apple 成立日",
+  "builtinEventNextSaturday": "距离星期六",
+  "builtinEventYearEnd": "距离今年结束",
+  "calExportNotesLine": "{app} · {mode} · {cat}",
+  "categoryIconLabel": "图标（emoji）",
+  "categoryLife": "生活",
+  "categoryMemorial": "纪念日",
+  "categoryNameLabel": "名称",
+  "categoryWork": "工作",
+  "commonAdd": "添加",
+  "commonCancel": "取消",
+  "commonDelete": "删除",
+  "commonDone": "完成",
+  "commonLoadFailed": "加载失败，请检查网络或登录状态",
+  "commonOk": "确定",
+  "commonRetry": "重试",
+  "commonSave": "保存",
+  "commonSubmit": "提交",
+  "copyrightLegalese": "© 2026",
+  "dashboardBatchArchive": "批量归档",
+  "dashboardBatchCategoryTitle": "批量修改分类",
+  "dashboardBatchMarkCompleted": "批量标记完成",
+  "dashboardBatchReminderTitle": "批量修改提醒预设",
+  "dashboardBatchUpdateCategory": "批量改分类",
+  "dashboardBatchUpdateReminder": "批量改提醒",
+  "dashboardCancelSelection": "取消选择",
+  "dashboardDaysLeft": "{days} 天",
+  "dashboardFilterActive": "进行中",
+  "dashboardFilterAll": "全部",
+  "dashboardFilterCompleted": "已完成",
+  "dashboardQuickPickAll": "全部",
+  "dashboardQuickPickSectionHint": "点选事件名称可快速筛选，下方仍可输入关键字。",
+  "dashboardSearchActiveBadge": "筛选中",
+  "dashboardSearchKeywordHint": "关键字",
+  "dashboardSearchPanelClose": "收起搜索",
+  "dashboardSearchPanelOpen": "搜索与筛选",
+  "dashboardSelectedCount": "已选 {count} 项",
+  "dashboardTodayFocus": "今日焦点",
+  "dashboardTodaySummaryButton": "今日",
+  "dateCalcAfter": "N 天后",
+  "dateCalcBase": "基准日",
+  "dateCalcBaseLine": "基准：{date}",
+  "dateCalcBaseLunarPicker": "基准日用农历选择",
+  "dateCalcBefore": "N 天前",
+  "dateCalcCompute": "计算",
+  "dateCalcDaysHint": "整数",
+  "dateCalcDaysLabel": "天数",
+  "dateCalcEnd": "结束日",
+  "dateCalcEndLine": "结束：{date}",
+  "dateCalcEndLunarPicker": "结束日用农历选择",
+  "dateCalcGregorianLine": "公历：{date}",
+  "dateCalcInclusive": "包含起止日",
+  "dateCalcIntervalDays": "间隔：{n} 天",
+  "dateCalcInvalidDays": "请输入有效整数",
+  "dateCalcLunarLine": "农历：{lunar}",
+  "dateCalcResult": "推算结果",
+  "dateCalcStart": "起始日",
+  "dateCalcStartLine": "起始：{date}",
+  "dateCalcStartLunarPicker": "起始日用农历选择",
+  "dateCalcTabInterval": "日期间隔",
+  "dateCalcTabShift": "日期推算",
+  "dateCalcTitle": "日期计算",
+  "dayLabelCountupFirst": "第1天",
+  "dayLabelToday": "今天",
+  "deleteCategoryBody": "将删除「{name}」。仅当该分类下无事件时可删除。",
+  "deleteCategoryTitle": "删除分类？",
+  "deleteEventBody": "「{title}」将被永久删除。",
+  "deleteEventTitle": "删除事件？",
+  "dropdown1DayBefore": "提前 1 天",
+  "dropdown3DaysBefore": "提前 3 天",
+  "dropdown7DaysBefore": "提前 7 天",
+  "dropdownSameDay": "当天",
+  "emptyEvents": "暂无事件，点击右上角 + 添加",
+  "emptyEventsFiltered": "该分类下暂无事件，点击右上角 + 添加或切换筛选",
+  "emptySearchResults": "没有找到匹配的事件",
+  "eventCount": "{count} 条",
+  "eventDetailDeleteBody": "此操作不可撤销。",
+  "eventDetailDeleteTitle": "删除事件？",
+  "eventDetailLunar": "农历",
+  "eventDetailMode": "模式",
+  "eventDetailModeCountdown": "倒计时",
+  "eventDetailModeElapsed": "正计时",
+  "eventDetailNotFound": "未找到该事件或列表未同步",
+  "eventDetailNotifyOff": "未开启",
+  "eventDetailNotifyOn": "已开启 · {time}",
+  "eventDetailReminder": "提醒",
+  "eventDetailTargetDate": "目标日",
+  "eventDetailTitle": "事件",
+  "eventFormAdvance": "提前",
+  "eventFormApplyRhythm731": "应用 7 / 3 / 1 天节奏",
+  "eventFormCalendarAfterSave": "保存后加入系统日历",
+  "eventFormCalendarHint": "开启时会请求日历权限；保存后直接写入系统日历（可与上方应用内提醒并存）",
+  "eventFormCategory": "分类",
+  "eventFormColorLabel": "颜色",
+  "eventFormColorReset": "重置",
+  "eventFormCountdown": "倒计时",
+  "eventFormDate": "日期",
+  "eventFormElapsed": "正计时",
+  "eventFormHardDeadline": "硬截止",
+  "eventFormHardDeadlineHint": "在列表中更醒目；倒数且「仅一次」时可一键写入 7/3/1 天节奏提醒。",
+  "eventFormLunar": "农历",
+  "eventFormNameHint": "请输入重要日子的名称",
+  "eventFormNameLabel": "事件名称",
+  "eventFormReminder": "提醒",
+  "eventFormReminderConfigure": "点按设置重复、时间与提前",
+  "eventFormReminderDaily": "每天",
+  "eventFormReminderDetail": "提醒详情",
+  "eventFormReminderHint": "开启时将检查应用内通知开关与系统通知权限",
+  "eventFormReminderMonthly": "每月",
+  "eventFormReminderRules": "提醒规则",
+  "eventFormReminderSingle": "仅一次",
+  "eventFormReminderType": "重复",
+  "eventFormReminderWeekly": "每周",
+  "eventFormReminderYearly": "每年",
+  "eventFormRemindersIos": "同时写入提醒事项",
+  "eventFormRemindersIosHint": "需单独授权提醒事项；与上方「应用内通知提醒」无关",
+  "eventFormRepeat": "重复",
+  "eventFormRhythm731Applied": "已选择节奏，保存后写入提醒",
+  "eventFormRhythm731Requires": "需为倒数、重复为「仅一次」且已开启提醒",
+  "eventFormSave": "保存",
+  "eventFormTime": "时间",
+  "eventFormTimer": "计时",
+  "eventFormTitleCreate": "创建事件",
+  "eventFormTitleEdit": "编辑事件",
+  "eventShareFilename": "till365-event.png",
+  "eventShareIcsFilename": "till365-event.ics",
+  "eventShareText": "365 Till · 事件",
+  "eventShareWebFallback": "网页版暂以文字分享（图片分享请用手机或桌面端）。",
+  "exportCountupPrefix": "第",
+  "exportCountupSuffix": "天",
+  "exportErrEncodeFail": "图片编码失败",
+  "exportErrLayoutIncomplete": "无法生成图片（布局未完成），请重试",
+  "exportFailWithError": "导出失败：{error}",
+  "exportFooterTagline": "365 Till · 记录每一个重要日子",
+  "exportHeroFirstDay": "第 1 天",
+  "exportHeroToday": "今天",
+  "exportHeroUnitDay": "天",
+  "exportListSubtitle": "事件清单 · 图片导出",
+  "exportLunarLine": "农历：{line}",
+  "exportMetaTotalSorted": "共 {count} 条事件 · 已按与「今天」的距离从近到远排序",
+  "exportShareFilename": "till365-events.png",
+  "exportShareText": "365 Till · 事件导出",
+  "exportSolarLine": "公历：{line}",
+  "exportSummaryCdPast": "倒数日 · 目标日期已过",
+  "exportSummaryCdRemain": "倒数日 · 还剩 {n} 天",
+  "exportSummaryCdToday": "倒数日 · 就是今天",
+  "exportSummaryCuFirst": "正数日 · 起始日（第 1 天）",
+  "exportSummaryCuNth": "正数日 · 第 {n} 天",
+  "exportTimeLabel": "导出时间",
+  "exportTruncatedNote": "共 {total} 条事件，图中仅展示前 {limit} 条",
+  "exportTypeCategoryLine": "类型：{type}  ·  分类：{cat}",
+  "exportTypeCountdownShort": "倒数日",
+  "exportTypeCountupShort": "正数日",
+  "feedbackContentHint": "请尽量说明操作步骤、期望与实际现象",
+  "feedbackContentLabel": "反馈内容",
+  "feedbackIntro": "请选择类型并描述问题或建议。内容仅保存在本设备，便于后续版本排查与改进。",
+  "feedbackTitle": "意见反馈",
+  "feedbackTypeAccount": "账号与同步",
+  "feedbackTypeBug": "Bug 反馈",
+  "feedbackTypeFeature": "功能建议",
+  "feedbackTypeLabel": "反馈类型",
+  "feedbackTypeOther": "其他",
+  "filterByCategory": "按分类查看",
+  "historyArchivedCount": "共 {count} 条",
+  "historyArchivedEmpty": "暂无归档事件",
+  "historyArchivedEvents": "已归档事件",
+  "historyCategoryRatio": "分类占比",
+  "historyCompletionRate": "完成率",
+  "historyDelete": "删除",
+  "historyEmpty": "暂无数据。请下拉刷新，或稍后重试（史实内容来自维基媒体 API，需网络可达）。",
+  "historyEmptySupabase": "暂无数据。请下拉刷新，或稍后重试（维基媒体 API 需网络可达）。已配置 Supabase 时将尝试合并 AI 补充。",
+  "historyEvents": "历史事件",
+  "historyExploreTagline": "探索历史上的今天，发现那些改变世界的瞬间。",
+  "historyFetchError": "加载失败，请检查网络后重试",
+  "historyHoliday": "节日",
+  "historyIdaily": "iDaily 每日环球视野",
+  "historyRestore": "恢复",
+  "historySampleData": "当前为内置示例数据（网络不可用或该日无缓存时）",
+  "historySummaryActive": "进行中",
+  "historySummaryArchived": "已归档",
+  "historySummaryCompleted": "已完成",
+  "historySummaryTotal": "总事件",
+  "historySupabaseAi": "含 Supabase AI 补充",
+  "historyWikimedia": "史实条目来自维基媒体项目",
+  "historyYearReviewTitle": "{year} 年度回顾（雏形）",
+  "klingLoading": "加载中…",
+  "legalConsentAgree": "同意并继续",
+  "legalConsentDisagree": "不同意并退出",
+  "legalConsentMessage": "为使用本应用，请阅读并同意《用户协议》与《隐私政策》。您可点击下方链接查看全文；同意后将继续进入应用。",
+  "legalConsentTitle": "欢迎使用 365 Till",
+  "legalConsentViewPrivacy": "查看《隐私政策》",
+  "legalConsentViewTerms": "查看《用户协议》",
+  "legalMdLoadError": "文档加载失败，请稍后重试或重启应用。",
+  "legalPrivacyBody": "完整正文见应用内文档；摘要：我们按最小必要原则处理数据，详情以本页 Markdown 全文为准。",
+  "legalPrivacyTitle": "隐私政策",
+  "legalTermsBody": "完整正文见应用内文档；使用本应用即表示您同意遵守用户协议全文。",
+  "legalTermsTitle": "用户协议",
+  "loginCtaEnter": "登录并进入首页",
+  "loginCtaRegister": "注册并进入首页",
+  "loginDemo": "演示登录并进入首页",
+  "loginEmail": "邮箱",
+  "loginPassword": "密码",
+  "loginSupabaseMissing": "未配置 Supabase（SUPABASE_URL / SUPABASE_ANON_KEY）。将使用演示登录，事件不会上云。",
+  "loginSwitchToSignIn": "已有账号？去登录",
+  "loginSwitchToSignUp": "没有账号？注册",
+  "loginTitleSignIn": "登录",
+  "loginTitleSignUp": "注册",
+  "lunarInvalidDay": "无效农历日：{error}",
+  "lunarLabelDay": "日",
+  "lunarLabelMonth": "月",
+  "lunarLabelYear": "年",
+  "lunarPickerTitle": "选择农历（约 1901–2049）",
+  "milestoneCardDesc": "{cat} · {dateLine} · 距今日 {dist} 天 · {label}",
+  "milestoneEmpty": "暂无事件，请先在首页创建",
+  "milestoneReached": "已到达 {milestone} 里程碑！",
+  "milestoneSection30d": "8～30 天",
+  "milestoneSection7d": "1～7 天",
+  "milestoneSectionFar": "更远",
+  "milestoneSubtitle": "按与今天的时间距离查看你的事件（近到远）。",
+  "milestoneTitle": "里程碑",
+  "navCountdownBook": "倒数本",
+  "navCountdownDay": "倒数日",
+  "navHistoryToday": "历史上的今天",
+  "navProfile": "我的",
+  "networkErr400": "请求语法错误",
+  "networkErr401": "没有权限",
+  "networkErr403": "服务器拒绝执行",
+  "networkErr404": "无法连接服务器",
+  "networkErr405": "请求方法被禁止",
+  "networkErr500": "服务器内部错误",
+  "networkErr502": "无效的请求",
+  "networkErr503": "服务器挂了",
+  "networkErr505": "不支持HTTP协议请求",
+  "networkErrCancelled": "请求取消",
+  "networkErrConnectionTimeout": "连接超时",
+  "networkErrReceiveTimeout": "响应超时",
+  "networkErrSendTimeout": "请求超时",
+  "networkErrUnknown": "未知错误",
+  "newEvent": "新建事件",
+  "notFoundBackHome": "回到首页",
+  "notFoundTitle": "页面不存在",
+  "notifBodyLine": "【{app}】{title}（{mode}）：{label}",
+  "notifChannelDescription": "365 Till",
+  "notifChannelName": "事件提醒",
+  "notifDigestBody": "未来 7 天内有 {count} 个倒数。",
+  "notifDigestChannelDescription": "在设置中开启后，每天最多一条。",
+  "notifDigestChannelName": "每日摘要",
+  "notifDigestTitle": "今日",
+  "onboardingHint": "新建事件，选择分类",
+  "permGoEnable": "去开启",
+  "permNeedCalendarBodyGeneric": "将重要日期写入系统日历时，需要日历访问权限。",
+  "permNeedCalendarBodyIos": "系统已拒绝日历权限。请到「设置 → 365 Till」中开启「日历」。",
+  "permNeedCalendarTitle": "需要日历访问权限",
+  "permNeedNotifyDetailBodyGeneric": "需要系统「通知」权限才能生成本地提醒。请在系统设置中为本应用开启通知。",
+  "permNeedNotifyDetailBodyIos": "系统已关闭通知或未再询问。请到「设置 → 365 Till → 通知」中开启，否则无法准时提醒。",
+  "permNeedNotifyDetailTitle": "需要系统通知权限",
+  "permNeedRemindersBodyGeneric": "将日期同步到系统「提醒事项」时需要该权限。",
+  "permNeedRemindersBodyIos": "系统已拒绝提醒事项权限。请到「设置 → 365 Till」中开启「提醒事项」。",
+  "permNeedRemindersTitle": "需要提醒事项访问权限",
+  "permNeedSystemNotifyBodyGeneric": "需要系统通知权限才能提醒重要日期。",
+  "permNeedSystemNotifyBodyIos": "系统已关闭通知。请到「设置 → 365 Till → 通知」中开启。",
+  "permNeedSystemNotifyTitle": "需要系统通知权限",
+  "permNotifyMasterOffBody": "请先在「设置」中打开「通知总开关」，才能为事件安排提醒。",
+  "permNotifyMasterOffSaveBody": "需要先在应用内打开「通知总开关」，才能为事件安排本地提醒。\n\n你也可以先保存事件，稍后在「设置」中开启通知后再编辑本事件。",
+  "permNotifyMasterOffTitle": "应用内通知总开关已关闭",
+  "permOpenSystemSettings": "打开系统设置",
+  "permSaveWithoutReminder": "仍保存，暂不提醒",
+  "profileAccountSecurity": "账号与安全",
+  "profileDeleteAccount": "注销账号",
+  "profileDeleteAccountConfirmBody": "确认后将拉起邮件发送到客服邮箱，我们会按隐私政策处理你的注销申请。",
+  "profileDeleteAccountConfirmTitle": "申请注销账号",
+  "profileDeleteAccountEmailFallback": "无法打开邮箱应用，请手动发送邮件到 ruancanghui@163.com 申请注销。",
+  "profileDeleteAccountEmailSubject": "365 Till 账号注销申请",
+  "profileExportPng": "导出为图片分享",
+  "profileFeedback": "意见反馈",
+  "profileLogout": "退出登录",
+  "profilePrivacy": "隐私政策",
+  "profileSectionAboutAccount": "关于与账号",
+  "profileSectionCommon": "常用",
+  "profileSettings": "设置",
+  "remind1DayBefore": "提前1天",
+  "remind3DaysBefore": "提前3天",
+  "remind7DaysBefore": "提前7天",
+  "remindNDaysBefore": "提前{n}天",
+  "remindSameDay": "当天",
+  "repeatDaily": "每日",
+  "repeatMonthly": "每月",
+  "repeatSingle": "单次",
+  "repeatWeekly": "每周",
+  "repeatYearly": "每年",
+  "repoErrDbSchema": "数据库缺少字段（如 reminder_json），请执行 supabase/migrations 后重试",
+  "repoErrLocalDupId": "本地数据异常：ID 重复",
+  "repoErrLocalNotFound": "本地未找到该事件",
+  "repoErrNotLoggedIn": "未登录或会话已失效",
+  "repoErrNotLoggedInList": "未登录或会话已失效，请重新登录",
+  "repoErrNotLoggedInWrite": "未登录或会话已失效，无法写入云端",
+  "searchClearTooltip": "清空搜索",
+  "sectionCategoryShelf": "分类书架",
+  "sectionListFilter": "列表与筛选",
+  "sectionTools": "工具",
+  "settingsAboutApp": "关于 365 Till",
+  "settingsAboutBlurb": "重要日期管理与本地提醒。使用邮箱登录时，事件数据同步至您配置的云端服务。",
+  "settingsDailyDigestSubtitle": "开启后每天最多一条；需打开上方通知总开关。",
+  "settingsDailyDigestTime": "摘要时间",
+  "settingsDailyDigestTitle": "每日摘要通知",
+  "settingsFeedback": "意见反馈",
+  "settingsHomeCardOrderSubtitle": "控制公历、农历两行谁先展示",
+  "settingsHomeCardOrderTitle": "首页卡片主副标题顺序",
+  "settingsLanguageChinese": "简体中文",
+  "settingsLanguageEnglish": "English",
+  "settingsLunarFirst": "农历优先",
+  "settingsNotifyMasterSubtitle": "关闭后不再调度新提醒（已保存的提醒配置仍保留）",
+  "settingsNotifyMasterTitle": "通知总开关",
+  "settingsPrivacy": "隐私政策",
+  "settingsSectionAbout": "关于",
+  "settingsSectionDateDisplay": "日期与显示",
+  "settingsSectionHabitWidget": "习惯与桌面小组件",
+  "settingsSectionLanguage": "语言",
+  "settingsSectionLegal": "法律与帮助",
+  "settingsSectionNotify": "通知",
+  "settingsSolarFirst": "公历优先",
+  "settingsTerms": "用户协议",
+  "settingsTitle": "设置",
+  "settingsVersion": "版本 {version}",
+  "settingsWidgetModeNearest": "最近的截止日",
+  "settingsWidgetModePinnedFirst": "7 日内置顶，否则最近截止",
+  "settingsWidgetModeTitle": "小组件主展示事件",
+  "settingsWidgetModeTodayFirst": "与「今日」列表首条一致",
+  "sidePanelGuest": "本地用户",
+  "sidePanelOpenSettings": "打开设置",
+  "splashLoading": "加载中…",
+  "splashMessage": "重要的日子，别忘记倒数；放在心上的人，值得被记得。",
+  "splashTagline": "重要的日子，放在心上",
+  "splashVideoUnavailable": "视频暂不可用",
+  "toastAddedCal": "已加入日历",
+  "toastAddedCalNoRemindersPerm": "已加入日历；提醒事项未写入：无提醒事项权限",
+  "toastAddedCalReminders": "已加入日历与提醒事项",
+  "toastAddedCalRemindersFail": "已加入日历；提醒事项写入失败，请稍后重试",
+  "toastCalNoPerm": "未写入日历：无日历权限，请到系统设置中开启",
+  "toastCalWriteFail": "写入系统日历失败，请检查权限或稍后重试",
+  "toastEnterEventTitle": "请输入事件名称",
+  "toastExportEmpty": "暂无事件可导出",
+  "toastExportOk": "已生成图片，请在分享面板中保存或发送",
+  "toastFeedbackEmpty": "请填写反馈内容",
+  "toastFeedbackSavedLocal": "已保存到本机",
+  "toastFeedbackTooLong": "内容最多 {max} 字",
+  "toastNicknameEmpty": "昵称不能为空",
+  "toastNicknameTooLong": "昵称最多 32 字",
+  "toastSaveFailed": "保存失败，请检查网络或登录状态",
+  "toastSaved": "已保存",
+  "toastSavedReminderPending": "已保存。提醒未生效：可稍后在「设置」或系统通知权限中开启后，再编辑本事件。",
+  "toastTitleMax": "名称最多 {max} 字",
+  "todaySummaryCreateEvent": "新建事件",
+  "todaySummaryEmpty": "暂无「今天起 7 天内」的倒数事件。",
+  "todaySummaryOnlyCurrentCategory": "与首页分类筛选一致",
+  "todaySummaryShowAllCategories": "全部分类",
+  "todaySummaryTitle": "今日",
+  "toolDateCalculator": "日期计算器",
+  "toolMilestone": "里程碑",
+  "tooltipAddCategory": "添加分类",
+  "tooltipDeleteCategory": "删除分类"
+}

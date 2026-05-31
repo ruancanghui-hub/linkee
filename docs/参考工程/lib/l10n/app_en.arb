@@ -1,0 +1,630 @@
+{
+  "@@locale": "en",
+  "@appBarFiltered": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@calExportNotesLine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "cat": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "@dashboardDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@dashboardSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@dateCalcEndLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcGregorianLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcIntervalDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dateCalcLunarLine": {
+    "placeholders": {
+      "lunar": {
+        "type": "String"
+      }
+    }
+  },
+  "@dateCalcStartLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteCategoryBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteEventBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@eventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@eventDetailNotifyOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportFailWithError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportLunarLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportMetaTotalSorted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportSolarLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "@exportSummaryCdRemain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportSummaryCuNth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportTruncatedNote": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportTypeCategoryLine": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyArchivedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyYearReviewTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@lunarInvalidDay": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@milestoneCardDesc": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      },
+      "dateLine": {
+        "type": "String"
+      },
+      "dist": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@milestoneReached": {
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifBodyLine": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifDigestBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@toastFeedbackTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@toastTitleMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "accountEmail": "Email",
+  "accountGoLogin": "Sign in",
+  "accountLoginMethod": "Sign-in method",
+  "accountLoginMethodSupabase": "Supabase email",
+  "accountLoginPrompt": "Sign in to edit nickname and view account info.",
+  "accountNickname": "Nickname",
+  "accountNicknameHint": "Stored only in local profile",
+  "accountSecurityTitle": "Account & security",
+  "accountUserId": "User ID",
+  "addCategoryTitle": "Add category",
+  "allEvents": "All events",
+  "appBarFiltered": "365 Till · {label} only",
+  "appBarTitleBook": "Countdown book",
+  "appBarTitleDays": "365 Till · Countdown",
+  "appBarTitleDefault": "365 Till",
+  "appBarTitleHistory": "Today in history",
+  "appBarTitleProfile": "Profile",
+  "appNameShort": "365 Till",
+  "appTitle": "365 Till",
+  "builtinEventAppleFounded": "Apple founded",
+  "builtinEventNextSaturday": "Until Saturday",
+  "builtinEventYearEnd": "Until year end",
+  "calExportNotesLine": "{app} · {mode} · {cat}",
+  "categoryIconLabel": "Icon (emoji)",
+  "categoryLife": "Life",
+  "categoryMemorial": "Anniversary",
+  "categoryNameLabel": "Name",
+  "categoryWork": "Work",
+  "commonAdd": "Add",
+  "commonCancel": "Cancel",
+  "commonDelete": "Delete",
+  "commonDone": "Done",
+  "commonLoadFailed": "Load failed. Check network or sign-in.",
+  "commonOk": "OK",
+  "commonRetry": "Retry",
+  "commonSave": "Save",
+  "commonSubmit": "Submit",
+  "copyrightLegalese": "© 2026",
+  "dashboardBatchArchive": "Batch archive",
+  "dashboardBatchCategoryTitle": "Batch update category",
+  "dashboardBatchMarkCompleted": "Mark completed",
+  "dashboardBatchReminderTitle": "Batch update reminder preset",
+  "dashboardBatchUpdateCategory": "Batch category",
+  "dashboardBatchUpdateReminder": "Batch reminder",
+  "dashboardCancelSelection": "Cancel selection",
+  "dashboardDaysLeft": "{days} days",
+  "dashboardFilterActive": "Active",
+  "dashboardFilterAll": "All",
+  "dashboardFilterCompleted": "Completed",
+  "dashboardQuickPickAll": "All",
+  "dashboardQuickPickSectionHint": "Tap a name to filter quickly. You can still type a keyword below.",
+  "dashboardSearchActiveBadge": "On",
+  "dashboardSearchKeywordHint": "Keyword",
+  "dashboardSearchPanelClose": "Hide search",
+  "dashboardSearchPanelOpen": "Search & filter",
+  "dashboardSelectedCount": "{count} selected",
+  "dashboardTodayFocus": "Today focus",
+  "dashboardTodaySummaryButton": "Today",
+  "dateCalcAfter": "N days after",
+  "dateCalcBase": "Base date",
+  "dateCalcBaseLine": "Base: {date}",
+  "dateCalcBaseLunarPicker": "Base date (lunar picker)",
+  "dateCalcBefore": "N days before",
+  "dateCalcCompute": "Calculate",
+  "dateCalcDaysHint": "Integer",
+  "dateCalcDaysLabel": "Days",
+  "dateCalcEnd": "End date",
+  "dateCalcEndLine": "End: {date}",
+  "dateCalcEndLunarPicker": "End date (lunar picker)",
+  "dateCalcGregorianLine": "Gregorian: {date}",
+  "dateCalcInclusive": "Include start & end",
+  "dateCalcIntervalDays": "Interval: {n} days",
+  "dateCalcInvalidDays": "Please enter a valid integer",
+  "dateCalcLunarLine": "Lunar: {lunar}",
+  "dateCalcResult": "Result",
+  "dateCalcStart": "Start date",
+  "dateCalcStartLine": "Start: {date}",
+  "dateCalcStartLunarPicker": "Start date (lunar picker)",
+  "dateCalcTabInterval": "Interval",
+  "dateCalcTabShift": "Shift date",
+  "dateCalcTitle": "Date calculator",
+  "dayLabelCountupFirst": "Day 1",
+  "dayLabelToday": "Today",
+  "deleteCategoryBody": "Remove \"{name}\". You can only delete when it has no events.",
+  "deleteCategoryTitle": "Delete category?",
+  "deleteEventBody": "「{title}」will be permanently deleted.",
+  "deleteEventTitle": "Delete event?",
+  "dropdown1DayBefore": "1 day before",
+  "dropdown3DaysBefore": "3 days before",
+  "dropdown7DaysBefore": "7 days before",
+  "dropdownSameDay": "Same day",
+  "emptyEvents": "No events yet. Tap + to add.",
+  "emptyEventsFiltered": "No events in this category. Tap + or change filter.",
+  "emptySearchResults": "No matching events found.",
+  "eventCount": "{count} items",
+  "eventDetailDeleteBody": "This cannot be undone.",
+  "eventDetailDeleteTitle": "Delete event?",
+  "eventDetailLunar": "Lunar",
+  "eventDetailMode": "Mode",
+  "eventDetailModeCountdown": "Countdown",
+  "eventDetailModeElapsed": "Elapsed",
+  "eventDetailNotFound": "Event not found or list out of sync.",
+  "eventDetailNotifyOff": "Off",
+  "eventDetailNotifyOn": "On · {time}",
+  "eventDetailReminder": "Reminder",
+  "eventDetailTargetDate": "Target date",
+  "eventDetailTitle": "Event",
+  "eventFormAdvance": "Advance notice",
+  "eventFormApplyRhythm731": "Apply 7 / 3 / 1 day rhythm",
+  "eventFormCalendarAfterSave": "Add to system calendar after save",
+  "eventFormCalendarHint": "Requests calendar permission; writes to Calendar on save (can work with in-app reminders).",
+  "eventFormCategory": "Category",
+  "eventFormColorLabel": "Color",
+  "eventFormColorReset": "Reset",
+  "eventFormCountdown": "Countdown",
+  "eventFormDate": "Date",
+  "eventFormElapsed": "Elapsed",
+  "eventFormHardDeadline": "Hard deadline",
+  "eventFormHardDeadlineHint": "Emphasize in the list; optional 7/3/1 reminder rhythm for countdown (once).",
+  "eventFormLunar": "Lunar",
+  "eventFormNameHint": "Name this important day",
+  "eventFormNameLabel": "Event name",
+  "eventFormReminder": "Reminder",
+  "eventFormReminderConfigure": "Tap to set repeat, time, and advance notice.",
+  "eventFormReminderDaily": "Daily",
+  "eventFormReminderDetail": "Reminder detail",
+  "eventFormReminderHint": "Checks in-app notification switch and OS permission when enabled.",
+  "eventFormReminderMonthly": "Monthly",
+  "eventFormReminderRules": "Reminder rules",
+  "eventFormReminderSingle": "Once",
+  "eventFormReminderType": "Repeat",
+  "eventFormReminderWeekly": "Weekly",
+  "eventFormReminderYearly": "Yearly",
+  "eventFormRemindersIos": "Also write to Reminders",
+  "eventFormRemindersIosHint": "Requires Reminders permission; separate from in-app notifications.",
+  "eventFormRepeat": "Repeat",
+  "eventFormRhythm731Applied": "Rhythm will apply after you save",
+  "eventFormRhythm731Requires": "Requires countdown, “Once” repeat, and reminder on",
+  "eventFormSave": "Save",
+  "eventFormTime": "Time",
+  "eventFormTimer": "Mode",
+  "eventFormTitleCreate": "Create event",
+  "eventFormTitleEdit": "Edit event",
+  "eventShareFilename": "till365-event.png",
+  "eventShareIcsFilename": "till365-event.ics",
+  "eventShareText": "365 Till · event",
+  "eventShareWebFallback": "Sharing as text on web (image export is mobile/desktop).",
+  "exportCountupPrefix": "Day ",
+  "exportCountupSuffix": "",
+  "exportErrEncodeFail": "Image encoding failed",
+  "exportErrLayoutIncomplete": "Could not render image (layout not ready). Try again.",
+  "exportFailWithError": "Export failed: {error}",
+  "exportFooterTagline": "365 Till · remember every day that matters",
+  "exportHeroFirstDay": "Day 1",
+  "exportHeroToday": "Today",
+  "exportHeroUnitDay": "days",
+  "exportListSubtitle": "Event list · image export",
+  "exportLunarLine": "Lunar: {line}",
+  "exportMetaTotalSorted": "{count} events · sorted nearest to today first",
+  "exportShareFilename": "till365-events.png",
+  "exportShareText": "365 Till · event list export",
+  "exportSolarLine": "Gregorian: {line}",
+  "exportSummaryCdPast": "Countdown · target date passed",
+  "exportSummaryCdRemain": "Countdown · {n} days left",
+  "exportSummaryCdToday": "Countdown · Today",
+  "exportSummaryCuFirst": "Elapsed · start day (day 1)",
+  "exportSummaryCuNth": "Elapsed · day {n}",
+  "exportTimeLabel": "Exported at",
+  "exportTruncatedNote": "{total} events total · only the first {limit} are shown",
+  "exportTypeCategoryLine": "Type: {type} · Category: {cat}",
+  "exportTypeCountdownShort": "Countdown",
+  "exportTypeCountupShort": "Elapsed",
+  "feedbackContentHint": "Steps, expected vs actual behavior",
+  "feedbackContentLabel": "Details",
+  "feedbackIntro": "Choose a type and describe the issue. Content is saved on this device only.",
+  "feedbackTitle": "Feedback",
+  "feedbackTypeAccount": "Account & sync",
+  "feedbackTypeBug": "Bug report",
+  "feedbackTypeFeature": "Feature request",
+  "feedbackTypeLabel": "Type",
+  "feedbackTypeOther": "Other",
+  "filterByCategory": "Browse by category",
+  "historyArchivedCount": "{count} items",
+  "historyArchivedEmpty": "No archived events",
+  "historyArchivedEvents": "Archived events",
+  "historyCategoryRatio": "Category ratio",
+  "historyCompletionRate": "Completion rate",
+  "historyDelete": "Delete",
+  "historyEmpty": "No data. Pull to refresh (Wikimedia API needs network).",
+  "historyEmptySupabase": "No data. Pull to refresh or try again (Wikimedia API needs network). With Supabase, AI merge is attempted.",
+  "historyEvents": "Historical events",
+  "historyExploreTagline": "Explore today in history.",
+  "historyFetchError": "Failed to load. Check your network and retry.",
+  "historyHoliday": "Holidays",
+  "historyIdaily": "iDaily global view",
+  "historyRestore": "Restore",
+  "historySampleData": "Showing sample data (offline or no cache for this day).",
+  "historySummaryActive": "Active",
+  "historySummaryArchived": "Archived",
+  "historySummaryCompleted": "Completed",
+  "historySummaryTotal": "Total",
+  "historySupabaseAi": "Includes Supabase AI supplement.",
+  "historyWikimedia": "Entries from Wikimedia projects.",
+  "historyYearReviewTitle": "{year} Year review",
+  "klingLoading": "Loading…",
+  "legalConsentAgree": "Agree and continue",
+  "legalConsentDisagree": "Disagree and exit",
+  "legalConsentMessage": "To continue, please read and agree to the Terms of Service and Privacy Policy. Use the links below to read the full text; tap agree to enter the app.",
+  "legalConsentTitle": "Welcome to 365 Till",
+  "legalConsentViewPrivacy": "View privacy policy",
+  "legalConsentViewTerms": "View terms of service",
+  "legalMdLoadError": "Could not load the document. Please try again or restart the app.",
+  "legalPrivacyBody": "Full text is shown in-app; we process data on a minimal-necessary basis—see the Markdown document for details.",
+  "legalPrivacyTitle": "Privacy policy",
+  "legalTermsBody": "Full text is shown in-app; by using the app you agree to the complete terms.",
+  "legalTermsTitle": "Terms of service",
+  "loginCtaEnter": "Sign in & go to home",
+  "loginCtaRegister": "Register & go to home",
+  "loginDemo": "Demo sign-in & go to home",
+  "loginEmail": "Email",
+  "loginPassword": "Password",
+  "loginSupabaseMissing": "Supabase not configured (SUPABASE_URL / SUPABASE_ANON_KEY). Demo sign-in; events won't sync to cloud.",
+  "loginSwitchToSignIn": "Have an account? Sign in",
+  "loginSwitchToSignUp": "No account? Register",
+  "loginTitleSignIn": "Sign in",
+  "loginTitleSignUp": "Sign up",
+  "lunarInvalidDay": "Invalid lunar date: {error}",
+  "lunarLabelDay": "Day",
+  "lunarLabelMonth": "Month",
+  "lunarLabelYear": "Year",
+  "lunarPickerTitle": "Pick lunar date (approx. 1901–2049)",
+  "milestoneCardDesc": "{cat} · {dateLine} · {dist} days from today · {label}",
+  "milestoneEmpty": "No events yet. Create one on the home tab.",
+  "milestoneReached": "{milestone} milestone reached!",
+  "milestoneSection30d": "8–30 days",
+  "milestoneSection7d": "1–7 days",
+  "milestoneSectionFar": "Farther",
+  "milestoneSubtitle": "Your events by distance from today (nearest first).",
+  "milestoneTitle": "Milestones",
+  "navCountdownBook": "Countdown book",
+  "navCountdownDay": "Countdown",
+  "navHistoryToday": "Today in history",
+  "navProfile": "Profile",
+  "networkErr400": "Bad request",
+  "networkErr401": "Unauthorized",
+  "networkErr403": "Forbidden",
+  "networkErr404": "Cannot reach server",
+  "networkErr405": "Method not allowed",
+  "networkErr500": "Internal server error",
+  "networkErr502": "Bad gateway",
+  "networkErr503": "Service unavailable",
+  "networkErr505": "HTTP version not supported",
+  "networkErrCancelled": "Request cancelled",
+  "networkErrConnectionTimeout": "Connection timed out",
+  "networkErrReceiveTimeout": "Response timed out",
+  "networkErrSendTimeout": "Send timed out",
+  "networkErrUnknown": "Unknown error",
+  "newEvent": "New event",
+  "notFoundBackHome": "Back to home",
+  "notFoundTitle": "Page not found",
+  "notifBodyLine": "[{app}] {title} ({mode}): {label}",
+  "notifChannelDescription": "365 Till",
+  "notifChannelName": "Event reminders",
+  "notifDigestBody": "{count} countdown(s) in the next 7 days.",
+  "notifDigestChannelDescription": "At most one summary per day when enabled in settings.",
+  "notifDigestChannelName": "Daily summary",
+  "notifDigestTitle": "Today",
+  "onboardingHint": "Create an event and pick a category",
+  "permGoEnable": "Open Settings",
+  "permNeedCalendarBodyGeneric": "Calendar access is needed to write events.",
+  "permNeedCalendarBodyIos": "Calendar access denied. Enable in Settings → 365 Till.",
+  "permNeedCalendarTitle": "Calendar access needed",
+  "permNeedNotifyDetailBodyGeneric": "Grant notification permission in system settings for local reminders.",
+  "permNeedNotifyDetailBodyIos": "Notifications disabled. Enable in Settings → 365 Till → Notifications.",
+  "permNeedNotifyDetailTitle": "Notification permission needed",
+  "permNeedRemindersBodyGeneric": "Reminders access is needed to sync.",
+  "permNeedRemindersBodyIos": "Reminders denied. Enable in Settings → 365 Till.",
+  "permNeedRemindersTitle": "Reminders access needed",
+  "permNeedSystemNotifyBodyGeneric": "Notification permission is required for reminders.",
+  "permNeedSystemNotifyBodyIos": "Notifications are off. Enable in Settings → 365 Till → Notifications.",
+  "permNeedSystemNotifyTitle": "Notification permission needed",
+  "permNotifyMasterOffBody": "Turn on \"Notifications master switch\" in Settings first.",
+  "permNotifyMasterOffSaveBody": "Turn on the in-app notification switch to schedule local reminders.\n\nYou can save the event and enable notifications later in Settings.",
+  "permNotifyMasterOffTitle": "In-app notifications are off",
+  "permOpenSystemSettings": "Open system settings",
+  "permSaveWithoutReminder": "Save without reminder",
+  "profileAccountSecurity": "Account & security",
+  "profileDeleteAccount": "Delete account",
+  "profileDeleteAccountConfirmBody": "After confirmation, your mail app will open to send a deletion request to support.",
+  "profileDeleteAccountConfirmTitle": "Request account deletion",
+  "profileDeleteAccountEmailFallback": "Cannot open mail app. Please send an email to ruancanghui@163.com.",
+  "profileDeleteAccountEmailSubject": "365 Till account deletion request",
+  "profileExportPng": "Export as image",
+  "profileFeedback": "Feedback",
+  "profileLogout": "Log out",
+  "profilePrivacy": "Privacy policy",
+  "profileSectionAboutAccount": "About & account",
+  "profileSectionCommon": "Common",
+  "profileSettings": "Settings",
+  "remind1DayBefore": "1 day before",
+  "remind3DaysBefore": "3 days before",
+  "remind7DaysBefore": "7 days before",
+  "remindNDaysBefore": "{n} days before",
+  "remindSameDay": "Same day",
+  "repeatDaily": "Daily",
+  "repeatMonthly": "Monthly",
+  "repeatSingle": "Once",
+  "repeatWeekly": "Weekly",
+  "repeatYearly": "Yearly",
+  "repoErrDbSchema": "Database schema mismatch (e.g. missing reminder_json). Run migrations and retry.",
+  "repoErrLocalDupId": "Local data error: duplicate ID.",
+  "repoErrLocalNotFound": "Event not found locally.",
+  "repoErrNotLoggedIn": "Not signed in or session expired.",
+  "repoErrNotLoggedInList": "Not signed in or session expired. Please sign in again.",
+  "repoErrNotLoggedInWrite": "Not signed in or session expired. Cannot sync to cloud.",
+  "searchClearTooltip": "Clear search",
+  "sectionCategoryShelf": "Category shelf",
+  "sectionListFilter": "List & filter",
+  "sectionTools": "Tools",
+  "settingsAboutApp": "About 365 Till",
+  "settingsAboutBlurb": "Important date reminders and local notifications. When you sign in with email, events sync to your configured cloud.",
+  "settingsDailyDigestSubtitle": "At most once per day when enabled. Requires notifications on.",
+  "settingsDailyDigestTime": "Summary time",
+  "settingsDailyDigestTitle": "Daily summary notification",
+  "settingsFeedback": "Feedback",
+  "settingsHomeCardOrderSubtitle": "Which line shows first: Gregorian or lunar",
+  "settingsHomeCardOrderTitle": "Primary / secondary line on home cards",
+  "settingsLanguageChinese": "简体中文",
+  "settingsLanguageEnglish": "English",
+  "settingsLunarFirst": "Lunar first",
+  "settingsNotifyMasterSubtitle": "When off, no new reminders are scheduled (saved reminder settings remain).",
+  "settingsNotifyMasterTitle": "Notifications master switch",
+  "settingsPrivacy": "Privacy policy",
+  "settingsSectionAbout": "About",
+  "settingsSectionDateDisplay": "Date & display",
+  "settingsSectionHabitWidget": "Habit & home screen widget",
+  "settingsSectionLanguage": "Language",
+  "settingsSectionLegal": "Legal & help",
+  "settingsSectionNotify": "Notifications",
+  "settingsSolarFirst": "Gregorian first",
+  "settingsTerms": "Terms of service",
+  "settingsTitle": "Settings",
+  "settingsVersion": "Version {version}",
+  "settingsWidgetModeNearest": "Soonest deadline",
+  "settingsWidgetModePinnedFirst": "Pinned in 7-day window, else soonest",
+  "settingsWidgetModeTitle": "Widget primary event",
+  "settingsWidgetModeTodayFirst": "First row of Today list",
+  "sidePanelGuest": "Local user",
+  "sidePanelOpenSettings": "Open settings",
+  "splashLoading": "Loading…",
+  "splashMessage": "Don't forget to count down the days that matter; people you care about deserve to be remembered.",
+  "splashTagline": "Remember the days that matter.",
+  "splashVideoUnavailable": "Video unavailable",
+  "toastAddedCal": "Added to Calendar",
+  "toastAddedCalNoRemindersPerm": "Added to Calendar; Reminders skipped (no permission)",
+  "toastAddedCalReminders": "Added to Calendar & Reminders",
+  "toastAddedCalRemindersFail": "Added to Calendar; Reminders failed, try again",
+  "toastCalNoPerm": "Not written to Calendar — no permission. Enable in Settings.",
+  "toastCalWriteFail": "Failed to write Calendar. Check permission or try again.",
+  "toastEnterEventTitle": "Please enter event title",
+  "toastExportEmpty": "No events to export",
+  "toastExportOk": "Image generated. Save or share from the share sheet.",
+  "toastFeedbackEmpty": "Please enter feedback",
+  "toastFeedbackSavedLocal": "Saved on device",
+  "toastFeedbackTooLong": "Content exceeds {max} characters",
+  "toastNicknameEmpty": "Nickname cannot be empty",
+  "toastNicknameTooLong": "Nickname max 32 characters",
+  "toastSaveFailed": "Save failed. Check network or sign-in.",
+  "toastSaved": "Saved",
+  "toastSavedReminderPending": "Saved. Reminder inactive — enable in Settings or OS permissions, then edit this event.",
+  "toastTitleMax": "Title max {max} characters",
+  "todaySummaryCreateEvent": "Create event",
+  "todaySummaryEmpty": "No countdown events in the next 7 days (including today).",
+  "todaySummaryOnlyCurrentCategory": "Match home category filter",
+  "todaySummaryShowAllCategories": "All categories",
+  "todaySummaryTitle": "Today",
+  "toolDateCalculator": "Date calculator",
+  "toolMilestone": "Milestones",
+  "tooltipAddCategory": "Add category",
+  "tooltipDeleteCategory": "Delete category"
+}

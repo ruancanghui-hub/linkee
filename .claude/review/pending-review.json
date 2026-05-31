@@ -1,0 +1,29 @@
+{
+  "review_required": true,
+  "updated_at": "2026-05-31",
+  "reason": "链记 HTML 1:1 迁入 source/src Flutter 工程",
+  "files": [
+    "source/src/pubspec.yaml",
+    "source/src/lib/app/app_module.dart",
+    "source/src/lib/app/app_widget.dart",
+    "source/src/lib/bootstrap/app_bootstrap.dart",
+    "source/src/lib/modules/main/main_page.dart",
+    "source/src/lib/modules/main/main_controller.dart",
+    "source/src/lib/modules/main/tabs/home_tab.dart",
+    "source/src/lib/modules/main/tabs/study_tab.dart",
+    "source/src/lib/modules/main/tabs/search_tab.dart",
+    "source/src/lib/modules/main/tabs/mine_tab.dart",
+    "source/src/lib/modules/splash/splash_page.dart",
+    "source/src/lib/modules/splash/splash_controller.dart",
+    "source/src/lib/shared/theme/lianji_tokens.dart",
+    "source/src/lib/shared/theme/lianji_layout.dart",
+    "source/src/lib/shared/theme/lianji_theme.dart",
+    "source/src/lib/shared/widgets/lianji_tabbar.dart",
+    "source/src/lib/shared/widgets/lianji_hero.dart",
+    "source/src/lib/shared/widgets/lianji_search_pill.dart",
+    "source/src/lib/shared/widgets/lianji_memory_card.dart",
+    "source/src/lib/shared/widgets/lianji_segmented.dart",
+    "source/src/lib/shared/widgets/lianji_huge_icon.dart",
+    "source/src/lib/shared/widgets/lianji_pressable.dart"
+  ]
+}

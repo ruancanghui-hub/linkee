@@ -1,0 +1,19 @@
+{
+  "name": "lianji-ios-html",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "icons": "node scripts/build-hugeicons.mjs",
+    "preview": "bash ../src/scripts/run-chrome.sh",
+    "ios": "bash ../src/scripts/run-ios-simulator.sh",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.2.0"
+  }
+}

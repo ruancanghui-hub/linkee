@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+import json
+import os
+import subprocess
+import sys
+
+
+def read_input():
+    try:
+        return json.load(sys.stdin)
+    except Exception:
+        return {}
+
+
+def is_git_commit(command):
+    normalized = " ".join(command.split())
+    return "git commit" in normalized and "--amend" not in normalized
+
+
+def package_scripts(cwd):
+    path = os.path.join(cwd, "package.json")
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return []
+    scripts = data.get("scripts", {})
+    commands = []
+    for name in ("typecheck", "lint", "test", "build"):
+        if name in scripts:
+            commands.append(["npm", "run", name])
+    return commands
+
+
+def validation_commands(cwd):
+    commands = package_scripts(cwd)
+    if os.path.exists(os.path.join(cwd, "pyproject.toml")):
+        if os.path.isdir(os.path.join(cwd, "tests")):
+            commands.append(["python3", "-m", "pytest"])
+    return commands
+
+
+payload = read_input()
+command = payload.get("tool_input", {}).get("command", "")
+cwd = payload.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+
+if not is_git_commit(command):
+    sys.exit(0)
+
+commands = validation_commands(cwd)
+if not commands:
+    print(
+        json.dumps(
+            {
+                "hookSpecificOutput": {
+                    "hookEventName": "PreToolUse",
+                    "additionalContext": "pre-commit-check 未找到验证命令。在依赖 commit 作为质量门禁之前，请在 DEV-PLAN.md 中记录此缺口。"
+                }
+            },
+            ensure_ascii=False,
+        )
+    )
+    sys.exit(0)
+
+failed = []
+for cmd in commands:
+    result = subprocess.run(cmd, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode != 0:
+        failed.append((cmd, result.stdout[-4000:]))
+
+if failed:
+    details = "\n\n".join([f"$ {' '.join(cmd)}\n{output}" for cmd, output in failed])
+    print(f"pre-commit-check 因验证失败阻止了提交：\n\n{details}", file=sys.stderr)
+    sys.exit(2)
+
+sys.exit(0)
