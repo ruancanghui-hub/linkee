@@ -1,7 +1,7 @@
 import 'package:uuid/uuid.dart';
 import 'chain_color.dart';
 
-/// 裢路实体
+/// 链路实体
 ///
 /// 用户手动排序、串联多条碎片 + 路线说明，是「点」连成的「线」。
 class Chain {
@@ -25,7 +25,7 @@ class Chain {
     required this.updatedAt,
   });
 
-  /// 创建新裢路（自动生成 ID 和时间戳）
+  /// 创建新链路（自动生成 ID 和时间戳）
   factory Chain.create({
     required String title,
     String? description,

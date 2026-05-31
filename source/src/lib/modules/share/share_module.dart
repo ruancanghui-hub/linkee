@@ -237,7 +237,7 @@ class _QuickAddPageState extends State<_QuickAddPage> {
             ),
             const SizedBox(height: 16),
 
-            // 加入裢路按钮
+            // 加入链路按钮
             OutlinedButton(
               onPressed: _handleSave,
               style: OutlinedButton.styleFrom(
@@ -253,7 +253,7 @@ class _QuickAddPageState extends State<_QuickAddPage> {
                 children: const [
                   LianjiHugeIcon('route', size: 18, color: LianjiTokens.pinkDeep),
                   SizedBox(width: 8),
-                  Text('保存并加入裢路'),
+                  Text('保存并加入链路'),
                 ],
               ),
             ),
@@ -287,6 +287,7 @@ class _QuickAddPageState extends State<_QuickAddPage> {
           LianjiFragmentCover(
             coverUrl: _coverUrl,
             referer: _urlController.text.trim(),
+            seedKey: _urlController.text.trim(),
             platform: Platform.fromUrl(_urlController.text).name,
             width: 48,
             height: 48,

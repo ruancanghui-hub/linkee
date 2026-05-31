@@ -31,6 +31,10 @@ const double lianjiAppleSectionGap = 20.0;
 const double lianjiAppleBlockGap = 12.0;
 const double lianjiAppleCardPadding = 16.0;
 
+/// 四个主 Tab 滚动区内边距（头部对齐，切换无感）
+const EdgeInsets lianjiTabScrollPadding =
+    EdgeInsets.fromLTRB(20, 16, 20, 120);
+
 /// 兼容旧引用，等同于 Apple 页边距
 const double lianjiPageHorizontal = lianjiApplePageH;
 

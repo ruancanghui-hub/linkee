@@ -15,7 +15,7 @@ import 'fragment_detail_controller.dart';
 /// 碎片详情页
 ///
 /// 展示单条碎片的完整信息与学习数据，
-/// 提供「打开原链」和「加入裢路」两大核心动作。
+/// 提供「打开原链」和「加入链路」两大核心动作。
 class FragmentDetailPage extends StatelessWidget {
   const FragmentDetailPage({super.key});
 
@@ -104,7 +104,7 @@ class _Content extends StatelessWidget {
         SliverToBoxAdapter(child: _BodySection(c: c, fragment: fragment)),
         // KPI
         SliverToBoxAdapter(child: _KpiSection(fragment: fragment)),
-        // 所属裢路
+        // 所属链路
         SliverToBoxAdapter(child: _ChainsSection(c: c)),
         // 学习记录
         SliverToBoxAdapter(child: _SessionsSection(c: c)),
@@ -213,7 +213,7 @@ Future<void> showJoinChainPicker(
               ),
               const SizedBox(height: 16),
               Text(
-                '加入裢路',
+                '加入链路',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -222,7 +222,7 @@ Future<void> showJoinChainPicker(
               ),
               const SizedBox(height: 4),
               Text(
-                '选择要加入的裢路，将追加到末尾节点',
+                '选择要加入的链路，将追加到末尾节点',
                 style: TextStyle(fontSize: 14, color: LianjiTokens.muted),
               ),
               const SizedBox(height: 16),
@@ -231,7 +231,7 @@ Future<void> showJoinChainPicker(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Center(
                     child: Text(
-                      '没有可加入的裢路，可新建一条',
+                      '没有可加入的链路，可新建一条',
                       style: TextStyle(color: LianjiTokens.muted),
                     ),
                   ),
@@ -319,7 +319,7 @@ Future<void> showJoinChainPicker(
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text('新建裢路'),
+                  child: const Text('新建链路'),
                 ),
               ),
             ],
@@ -403,7 +403,7 @@ class _BodySection extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _SecondaryButton(
-            label: '加入裢路',
+            label: '加入链路',
             icon: 'route',
             onTap: () => showJoinChainPicker(context, c),
           ),
@@ -701,7 +701,7 @@ class _ChainsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '已加入的裢路',
+              '已加入的链路',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -720,7 +720,7 @@ class _ChainsSection extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '还未加入任何裢路',
+                        '还未加入任何链路',
                         style: TextStyle(fontSize: 15, color: LianjiTokens.muted),
                       ),
                     ),

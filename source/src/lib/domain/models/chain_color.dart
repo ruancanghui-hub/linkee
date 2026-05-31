@@ -1,5 +1,5 @@
-/// 裢路封面颜色枚举
-/// 用于标识不同裢路的视觉区分
+/// 链路封面颜色枚举
+/// 用于标识不同链路的视觉区分
 enum ChainColor {
   pink,
   purple,
@@ -44,7 +44,7 @@ enum ChainColor {
     }
   }
 
-  /// 序号彩虹色（用于裢路编辑页节点序号圆）
+  /// 序号彩虹色（用于链路编辑页节点序号圆）
   static String rainbowColorByIndex(int index) {
     const colors = [
       '#FFB6C1', // 粉

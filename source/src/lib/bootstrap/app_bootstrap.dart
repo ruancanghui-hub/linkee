@@ -39,7 +39,7 @@ void _registerRepositories() {
   Get.put<StudySessionRepository>(sessionRepo, permanent: true);
 }
 
-/// Hive 与 GetX 就绪后确保默认裢路。
+/// Hive 与 GetX 就绪后确保默认链路。
 Future<void> ensureAppDataReady() async {
   await ensureDefaultChainAfterBootstrap();
 }

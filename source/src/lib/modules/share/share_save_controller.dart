@@ -9,7 +9,7 @@ import '../../domain/models/platform.dart';
 import '../../domain/repositories/chain_repository.dart';
 import '../../domain/repositories/fragment_repository.dart';
 
-/// 分享审核页 Controller：解析 → 一键确认 → 碎片 + 默认裢路。
+/// 分享审核页 Controller：解析 → 一键确认 → 碎片 + 默认链路。
 class ShareSaveController extends GetxController {
   ShareSaveController({
     FragmentRepository? fragmentRepo,
@@ -109,7 +109,7 @@ class ShareSaveController extends GetxController {
     );
   }
 
-  /// 审核确认：保存碎片并挂到默认裢路末尾。
+  /// 审核确认：保存碎片并挂到默认链路末尾。
   Future<bool> confirmSave() async {
     if (isSaving.value) return false;
     isSaving.value = true;

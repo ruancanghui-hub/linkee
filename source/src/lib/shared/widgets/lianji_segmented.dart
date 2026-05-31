@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../theme/lianji_layout.dart';
 import '../theme/lianji_tokens.dart';
+import '../theme/lianji_typography.dart';
 import 'lianji_huge_icon.dart';
 import 'lianji_pressable.dart';
 
+/// 碎片 / 链路切换（Apple 风固定 pt，不随 853 设计稿缩放）
 class LianjiSegmentedControl extends StatelessWidget {
   const LianjiSegmentedControl({
     super.key,
@@ -17,22 +18,24 @@ class LianjiSegmentedControl extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onChanged;
 
+  static const _height = 52.0;
+  static const _fontSize = LianjiTypography.title2;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: context.ls(320),
-      height: context.ls(64),
-      padding: context.lsSymmetric(horizontal: 4, vertical: 4),
+      width: double.infinity,
+      height: _height,
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.55),
-        borderRadius: context.lsRadius(32),
+        color: Colors.white.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: const Color(0xFFDED2E4)),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF6C4F78).withValues(alpha: 0.06),
-            blurRadius: context.ls(8),
-            offset: Offset(0, context.ls(2)),
-            spreadRadius: context.ls(-2),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -42,19 +45,20 @@ class LianjiSegmentedControl extends StatelessWidget {
           return Expanded(
             child: LianjiPressable(
               onTap: () => onChanged(i),
-              borderRadius: 28,
+              borderRadius: 11,
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: active ? Colors.white : Colors.transparent,
-                  borderRadius: context.lsRadius(28),
+                  borderRadius: BorderRadius.circular(11),
                   boxShadow: active
                       ? [
                           BoxShadow(
-                            color: const Color(0xFFB47697).withValues(alpha: 0.12),
-                            blurRadius: context.ls(14),
-                            offset: Offset(0, context.ls(4)),
+                            color: const Color(0xFFB47697).withValues(alpha: 0.14),
+                            blurRadius: 10,
+                            offset: const Offset(0, 2),
                           ),
                         ]
                       : null,
@@ -62,8 +66,10 @@ class LianjiSegmentedControl extends StatelessWidget {
                 child: Text(
                   labels[i],
                   style: TextStyle(
-                    fontSize: context.ls(24),
-                    fontWeight: FontWeight.w700,
+                    fontSize: _fontSize,
+                    height: 28 / _fontSize,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.2,
                     color: active ? LianjiTokens.pinkDeep : const Color(0xFF625B83),
                   ),
                 ),
@@ -76,6 +82,7 @@ class LianjiSegmentedControl extends StatelessWidget {
   }
 }
 
+/// 分类筛选 Chip 栏（Apple 风固定 pt）
 class LianjiChipBar extends StatelessWidget {
   const LianjiChipBar({
     super.key,
@@ -92,75 +99,74 @@ class LianjiChipBar extends StatelessWidget {
   final ValueChanged<int> onChanged;
   final Widget? trailing;
 
+  static const _chipFontSize = LianjiTypography.body;
+  static const _iconSize = 18.0;
+  static const _chipHeight = 44.0;
+  static const _barHeight = _chipHeight + 20; // vertical padding 10 + 10
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: context.ls(76),
-      padding: context.lsSymmetric(horizontal: 14, vertical: 12),
+      height: _barHeight,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: LianjiTokens.panel,
-        borderRadius: context.lsRadius(LianjiTokens.radiusLg),
+        borderRadius: BorderRadius.circular(LianjiTokens.radiusLg),
         border: Border.all(color: LianjiTokens.stroke),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF744C70).withValues(alpha: 0.06),
-            blurRadius: context.ls(18),
-            offset: Offset(0, context.ls(6)),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
       child: Row(
         children: [
           Expanded(
-            child: ListView.separated(
+            child: SizedBox(
+              height: _chipHeight,
+              child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: labels.length,
-              separatorBuilder: (_, __) => SizedBox(width: context.ls(10)),
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
               itemBuilder: (context, i) {
                 final active = i == selectedIndex;
                 return LianjiPressable(
                   onTap: () => onChanged(i),
-                  borderRadius: 26,
+                  borderRadius: 22,
                   child: Container(
-                    height: context.ls(52),
-                    padding: context.lsSymmetric(horizontal: 20),
+                    height: _chipHeight,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
                       color: active
                           ? LianjiTokens.pinkSoft
                           : Colors.white.withValues(alpha: 0.85),
-                      borderRadius: context.lsRadius(26),
+                      borderRadius: BorderRadius.circular(22),
                       border: Border.all(
                         color: active
                             ? const Color(0xFFFFC8DC)
                             : const Color(0xFFEEE5EF),
                       ),
-                      boxShadow: active
-                          ? [
-                              BoxShadow(
-                                color: const Color(0xFFFF8FBC).withValues(alpha: 0.25),
-                                blurRadius: 0,
-                                spreadRadius: 0,
-                                offset: Offset.zero,
-                              ),
-                            ]
-                          : null,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         LianjiHugeIcon(
                           icons[i],
-                          size: 20,
+                          size: _iconSize,
                           color: active
                               ? LianjiTokens.pinkDeep
                               : LianjiTokens.muted,
                         ),
-                        SizedBox(width: context.ls(8)),
+                        const SizedBox(width: 8),
                         Text(
                           labels[i],
                           style: TextStyle(
-                            fontSize: context.ls(20),
-                            fontWeight: FontWeight.w700,
+                            fontSize: _chipFontSize,
+                            height: 22 / _chipFontSize,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.1,
                             color: active
                                 ? LianjiTokens.pinkDeep
                                 : LianjiTokens.muted,
@@ -171,6 +177,7 @@ class LianjiChipBar extends StatelessWidget {
                   ),
                 );
               },
+            ),
             ),
           ),
           if (trailing != null) trailing!,

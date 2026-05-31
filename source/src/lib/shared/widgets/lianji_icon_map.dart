@@ -11,7 +11,7 @@ List<List<dynamic>>? lianjiHugeIconData(String name) {
     'close' => HugeIcons.strokeRoundedCancel01,
     'more' || 'more-horizontal' => HugeIcons.strokeRoundedMoreHorizontal,
 
-    // 核心：碎片 / 裢路 / 链接
+    // 核心：碎片 / 链路 / 链接
     'link' => HugeIcons.strokeRoundedLink01,
     'link-off' => HugeIcons.strokeRoundedUnlink01,
     'route' || 'chain' => HugeIcons.strokeRoundedRoute01,

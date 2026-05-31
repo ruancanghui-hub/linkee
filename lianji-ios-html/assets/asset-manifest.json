@@ -1,0 +1,26 @@
+{
+  "brandIp": {
+    "mainTransparent": "slices/ip-main-transparent.png",
+    "hero": "slices/ip-hero.png",
+    "card": "slices/ip-card.png",
+    "mini": "slices/ip-mini.png",
+    "avatar": "slices/ip-avatar.png"
+  },
+  "columnIp": {
+    "favorites": "slices/ip-column-favorites.png",
+    "study": "slices/ip-column-study.png",
+    "search": "slices/ip-column-search.png",
+    "mine": "slices/ip-column-mine.png",
+    "usage": "1:1 transparent PNG assets for each tab header, designed for top-right placement."
+  },
+  "scenarioBackgrounds": {
+    "homeFavorites": "slices/bg-home-favorites.png",
+    "studyReview": "slices/bg-study-review.png",
+    "searchArchive": "slices/bg-search-archive.png",
+    "profileData": "slices/bg-profile-data.png"
+  },
+  "fragmentCovers": {
+    "defaultCover": "slices/fragment-default-cover.png",
+    "usage": "When a saved link has an extracted cover image, set memory-card[data-link-cover] to that URL. If it is empty or the image fails to load, app.js falls back to this default cover."
+  }
+}

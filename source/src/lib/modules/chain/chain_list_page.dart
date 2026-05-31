@@ -7,9 +7,9 @@ import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../shared/widgets/lianji_pressable.dart';
 import 'chain_list_controller.dart';
 
-/// 裢路列表页
+/// 链路列表页
 ///
-/// 集中管理用户创建的所有学习裢路。
+/// 集中管理用户创建的所有学习链路。
 class ChainListPage extends StatelessWidget {
   const ChainListPage({super.key});
 
@@ -26,7 +26,7 @@ class ChainListPage extends StatelessWidget {
           icon: const LianjiHugeIcon('arrow-left', size: 24),
           onPressed: () => Modular.to.pop(),
         ),
-        title: const Text('我的裢路', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        title: const Text('我的链路', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
         actions: [
           IconButton(
             icon: const LianjiHugeIcon('add', size: 24, color: LianjiTokens.pinkDeep),
@@ -79,7 +79,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              '还没有裢路',
+              '还没有链路',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -148,7 +148,7 @@ class _ChainList extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('确认删除'),
-        content: const Text('确定删除此裢路吗？节点将一并删除，此操作不可撤销。'),
+        content: const Text('确定删除此链路吗？节点将一并删除，此操作不可撤销。'),
         actions: [
           TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: const Text('取消')),
           TextButton(

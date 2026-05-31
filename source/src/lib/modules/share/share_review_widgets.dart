@@ -35,6 +35,7 @@ class ShareReviewPreviewCard extends StatelessWidget {
           LianjiFragmentCover(
             coverUrl: fragment.coverUrl,
             referer: url,
+            seedKey: fragment.id.isNotEmpty ? fragment.id : url,
             platform: fragment.platform.name,
             width: 72,
             height: 72,
@@ -397,7 +398,7 @@ class ShareReviewBottomBar extends StatelessWidget {
             children: [
               if (state == ParseState.success || state == ParseState.failed)
                 Text(
-                  '将保存到裢路「${c.defaultChainTitle.value}」',
+                  '将保存到链路「${c.defaultChainTitle.value}」',
                   style: TextStyle(fontSize: 13, color: LianjiTokens.muted),
                 ),
               const SizedBox(height: 8),

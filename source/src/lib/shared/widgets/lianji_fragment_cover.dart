@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../domain/models/fragment.dart';
 import '../theme/lianji_tokens.dart';
+import 'fragment_cover_background.dart';
 import 'lianji_huge_icon.dart';
 
-/// 品牌 IP 占位：渐变底 + 居中 IP 图
+/// 品牌 IP 占位：场景背景 + 居中 IP 图
 class LianjiIpPlaceholder extends StatelessWidget {
   const LianjiIpPlaceholder({
     super.key,
@@ -13,8 +14,11 @@ class LianjiIpPlaceholder extends StatelessWidget {
     this.borderRadius = 14,
     this.backgroundColor,
     this.gradient,
+    this.backgroundAsset,
+    this.seedKey,
     this.assetPath = LianjiAssets.ipCard,
     this.imageScale = 0.72,
+    this.showIp = true,
   });
 
   final double width;
@@ -22,46 +26,81 @@ class LianjiIpPlaceholder extends StatelessWidget {
   final double borderRadius;
   final Color? backgroundColor;
   final Gradient? gradient;
+  /// 指定场景背景；为空时按 [seedKey] 从四张品牌图中选取
+  final String? backgroundAsset;
+  final String? seedKey;
   final String assetPath;
   final double imageScale;
+  final bool showIp;
 
   @override
   Widget build(BuildContext context) {
+    final bg = backgroundAsset ?? FragmentCoverBackground.pick(seedKey);
     final imageW = width * imageScale;
     final imageH = height * imageScale;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
-      child: Container(
+      child: SizedBox(
         width: width,
         height: height,
-        decoration: BoxDecoration(
-          color: gradient == null ? (backgroundColor ?? LianjiTokens.pinkSoft) : null,
-          gradient: gradient,
-        ),
-        child: Center(
-          child: Image.asset(
-            assetPath,
-            width: imageW,
-            height: imageH,
-            fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => LianjiHugeIcon(
-              'image',
-              size: imageW * 0.5,
-              color: LianjiTokens.pinkDeep,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              bg,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => _flatFallback(),
             ),
-          ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.12),
+                    Colors.black.withValues(alpha: 0.06),
+                  ],
+                ),
+              ),
+            ),
+            if (showIp)
+              Center(
+                child: Image.asset(
+                  assetPath,
+                  width: imageW,
+                  height: imageH,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => LianjiHugeIcon(
+                    'image',
+                    size: imageW * 0.5,
+                    color: LianjiTokens.pinkDeep,
+                  ),
+                ),
+              ),
+          ],
         ),
+      ),
+    );
+  }
+
+  Widget _flatFallback() {
+    return Container(
+      decoration: BoxDecoration(
+        color: gradient == null ? (backgroundColor ?? LianjiTokens.pinkSoft) : null,
+        gradient: gradient,
       ),
     );
   }
 }
 
-/// 碎片封面：优先网络原图，失败或无图时用品牌 IP 默认图
+/// 碎片封面：优先网络原图，失败或无图时用场景背景 + 品牌 IP
 class LianjiFragmentCover extends StatelessWidget {
   const LianjiFragmentCover({
     super.key,
     this.coverUrl,
     this.referer,
+    this.seedKey,
     required this.platform,
     this.width = 80,
     this.height = 80,
@@ -70,11 +109,14 @@ class LianjiFragmentCover extends StatelessWidget {
     this.iconColor,
     this.backgroundColor,
     this.gradient,
+    this.showIpOnFallback = false,
   });
 
   final String? coverUrl;
-  /// 源页 URL，作为图片请求的 Referer，提高 B站等平台加载成功率
+  /// 源页 URL，作为图片请求的 Referer
   final String? referer;
+  /// 用于稳定选择默认场景背景（通常传 fragment.id 或 url）
+  final String? seedKey;
   final String platform;
   final double width;
   final double height;
@@ -83,6 +125,7 @@ class LianjiFragmentCover extends StatelessWidget {
   final Color? iconColor;
   final Color? backgroundColor;
   final Gradient? gradient;
+  final bool showIpOnFallback;
 
   @override
   Widget build(BuildContext context) {
@@ -111,27 +154,27 @@ class LianjiFragmentCover extends StatelessWidget {
       errorBuilder: (_, __, ___) => _ipFallback(),
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
-        return _ipFallback(showLoading: true);
+        return _ipFallback();
       },
     );
   }
 
-  Widget _ipFallback({bool showLoading = false}) {
-    if (showLoading) {
-      return LianjiIpPlaceholder(
-        width: width,
-        height: height,
-        borderRadius: borderRadius,
-        backgroundColor: backgroundColor,
-        gradient: gradient,
-      );
-    }
+  double get _fallbackIpScale {
+    if (height <= 56) return 0.58;
+    if (height <= 80) return 0.52;
+    return 0.72;
+  }
+
+  Widget _ipFallback() {
     return LianjiIpPlaceholder(
       width: width,
       height: height,
       borderRadius: borderRadius,
       backgroundColor: backgroundColor,
       gradient: gradient,
+      seedKey: seedKey ?? referer,
+      imageScale: _fallbackIpScale,
+      showIp: showIpOnFallback,
     );
   }
 }
@@ -148,19 +191,9 @@ class LianjiFragmentHeroCover extends StatelessWidget {
     final hasCover = coverUrl != null && coverUrl.trim().isNotEmpty;
     final referer = fragment.url;
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: 220,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            LianjiTokens.pinkSoft,
-            LianjiTokens.pinkSoft.withValues(alpha: 0.5),
-          ],
-        ),
-      ),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -169,14 +202,14 @@ class LianjiFragmentHeroCover extends StatelessWidget {
               coverUrl,
               fit: BoxFit.cover,
               headers: referer.isNotEmpty ? {'Referer': referer} : null,
-              errorBuilder: (_, __, ___) => _heroIpFallback(),
+              errorBuilder: (_, __, ___) => _heroFallback(),
               loadingBuilder: (context, child, progress) {
                 if (progress == null) return child;
-                return _heroIpFallback();
+                return _heroFallback();
               },
             )
           else
-            _heroIpFallback(),
+            _heroFallback(),
           if (hasCover)
             DecoratedBox(
               decoration: BoxDecoration(
@@ -214,21 +247,13 @@ class LianjiFragmentHeroCover extends StatelessWidget {
     );
   }
 
-  Widget _heroIpFallback() {
+  Widget _heroFallback() {
     return LianjiIpPlaceholder(
       width: double.infinity,
       height: 220,
       borderRadius: 0,
-      assetPath: LianjiAssets.ipHero,
-      imageScale: 0.55,
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          LianjiTokens.pinkSoft,
-          LianjiTokens.purpleSoft.withValues(alpha: 0.6),
-        ],
-      ),
+      seedKey: fragment.id,
+      showIp: false,
     );
   }
 }

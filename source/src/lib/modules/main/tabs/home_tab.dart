@@ -12,6 +12,7 @@ import '../../../shared/constants/my_constants.dart';
 import '../../../shared/theme/lianji_layout.dart';
 import '../../../shared/theme/lianji_tokens.dart';
 import '../../../shared/utils/sp_utils.dart';
+import '../../../shared/widgets/lianji_memory_collector_banner.dart';
 import '../../../shared/widgets/lianji_hero.dart';
 import '../../../shared/widgets/lianji_fragment_cover.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
@@ -133,22 +134,25 @@ class _HomeTabState extends State<HomeTab> {
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
+              padding: lianjiTabScrollPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const LianjiHeroSection(
                     title: '链记',
                     subtitle: 'Hi~ 今天想收藏什么呀?',
+                    imageAsset: LianjiAssets.ipTabFavorites,
                   ),
                   SizedBox(height: lianjiAppleSectionGap),
                   LianjiSearchPill(
-                    placeholder: '搜索碎片或裢路…',
+                    placeholder: '搜索碎片或链路…',
                     onTap: () => Get.find<MainController>().openSearch(),
                   ),
                   SizedBox(height: lianjiAppleSectionGap),
+                  const LianjiMemoryCollectorBanner(),
+                  SizedBox(height: lianjiAppleSectionGap),
                   LianjiSegmentedControl(
-                    labels: const ['碎片', '裢路'],
+                    labels: const ['碎片', '链路'],
                     selectedIndex: _c.segmentIndex.value,
                     onChanged: (i) => _c.segmentIndex.value = i,
                   ),
@@ -232,8 +236,8 @@ class _HomeTabState extends State<HomeTab> {
         if (_c.chains.isEmpty)
           _EmptyState(
             icon: 'route',
-            title: '还没有裢路',
-            subtitle: '点击上方创建裢路，或分享链接后自动入库',
+            title: '还没有链路',
+            subtitle: '点击上方创建链路，或分享链接后自动入库',
           )
         else
           ..._c.chains.map((c) => Padding(
@@ -293,7 +297,7 @@ class _CreateChainEntry extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '创建裢路',
+                    '创建链路',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
@@ -465,18 +469,19 @@ class _FragmentCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 80, height: 80,
+            SizedBox(
+              width: 80,
+              height: 80,
               child: LianjiFragmentCover(
                 coverUrl: fragment.coverUrl,
                 referer: fragment.url,
+                seedKey: fragment.id,
                 platform: fragment.platform.name,
                 width: 80,
                 height: 80,
                 borderRadius: 14,
                 iconSize: 32,
                 iconColor: Colors.white,
-                gradient: LinearGradient(colors: _gradientFor(fragment.platform.name)),
               ),
             ),
             const SizedBox(width: 14),
@@ -513,16 +518,6 @@ class _FragmentCard extends StatelessWidget {
     );
   }
 
-  List<Color> _gradientFor(String platform) {
-    switch (platform) {
-      case 'bilibili': return [const Color(0xFFFF9ECD), const Color(0xFFFF6B9D)];
-      case 'zhihu': return [const Color(0xFF0066FF), const Color(0xFF0052CC)];
-      case 'wechat': return [const Color(0xFF07C160), const Color(0xFF06AD56)];
-      case 'xiaohongshu': return [const Color(0xFFFF6B6B), const Color(0xFFFF4757)];
-      default: return [LianjiTokens.pinkSoft, LianjiTokens.purpleSoft];
-    }
-  }
-
   String _formatTime(DateTime dt) {
     final diff = DateTime.now().difference(dt);
     if (diff.inMinutes < 1) return '刚刚';
@@ -533,7 +528,7 @@ class _FragmentCard extends StatelessWidget {
   }
 }
 
-/// 裢路卡片
+/// 链路卡片
 class _ChainCard extends StatelessWidget {
   const _ChainCard({
     required this.chain,

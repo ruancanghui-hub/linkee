@@ -5,7 +5,7 @@ import 'package:uuid/uuid.dart';
 /// 记录用户每次学习的行为，包括心得、时长等。
 /// 支持两种模式：
 /// - 碎片独立学习（chainId=null, nodeId=null）
-/// - 裢路内学习（chainId=xxx, nodeId=xxx）
+/// - 链路内学习（chainId=xxx, nodeId=xxx）
 class StudySession {
   final String id;
   final String? chainId;
@@ -91,7 +91,7 @@ class StudySession {
     );
   }
 
-  /// 是否为裢路内学习
+  /// 是否为链路内学习
   bool get isChainLearning => chainId != null && nodeId != null;
 
   @override

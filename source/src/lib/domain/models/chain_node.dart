@@ -1,8 +1,8 @@
 import 'package:uuid/uuid.dart';
 
-/// 裢路节点实体
+/// 链路节点实体
 ///
-/// 表示一条裢路上的一个节点，关联一个碎片。
+/// 表示一条链路上的一个节点，关联一个碎片。
 /// 唯一性约束：(chainId, order) 组合唯一。
 class ChainNode {
   final String id;

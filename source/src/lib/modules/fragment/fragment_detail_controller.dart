@@ -111,14 +111,14 @@ class FragmentDetailController extends GetxController {
     }
   }
 
-  /// 获取可加入的裢路（排除已加入）
+  /// 获取可加入的链路（排除已加入）
   Future<List<Chain>> fetchChainsAvailableToJoin() async {
     final all = await _chainRepo.getAllChains();
     final existingIds = chainsOfFragment.map((e) => e.chain.id).toSet();
     return all.where((c) => !existingIds.contains(c.id)).toList();
   }
 
-  /// 将当前碎片加入指定裢路
+  /// 将当前碎片加入指定链路
   Future<bool> addToChain(String chainId) async {
     final frag = fragment.value;
     if (frag == null) return false;
@@ -126,7 +126,7 @@ class FragmentDetailController extends GetxController {
     try {
       final nodes = await _chainRepo.getNodesByChainId(chainId);
       if (nodes.any((n) => n.fragmentId == frag.id)) {
-        MyUtils.showToast('该碎片已在此裢路中');
+        MyUtils.showToast('该碎片已在此链路中');
         return false;
       }
       await _chainRepo.addNode(
@@ -138,7 +138,7 @@ class FragmentDetailController extends GetxController {
       );
       await _loadChainsOfFragment(frag.id);
       IncomingShareCoordinator.instance.notifyRefreshed();
-      MyUtils.showToast('已加入裢路');
+      MyUtils.showToast('已加入链路');
       return true;
     } catch (e) {
       MyUtils.showToast('加入失败：$e');

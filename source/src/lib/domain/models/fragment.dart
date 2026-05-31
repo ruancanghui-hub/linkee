@@ -2,9 +2,9 @@ import 'package:uuid/uuid.dart';
 import 'platform.dart';
 import 'learn_status.dart';
 
-/// 碎片（裢接）实体
+/// 碎片（链接）实体
 ///
-/// 从外部分享存入的单条链接/内容，是裢路上的一个「点」。
+/// 从外部分享存入的单条链接/内容，是链路上的一个「点」。
 class Fragment {
   final String id;
   final String url;

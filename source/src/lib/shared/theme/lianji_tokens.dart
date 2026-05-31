@@ -53,4 +53,24 @@ abstract final class LianjiAssets {
   static const ipBanner = 'assets/images/lianji/ip-main-transparent.png';
   static const decorChainTop = 'assets/images/lianji/decor-chain-top.png';
   static const decorChainBottom = 'assets/images/lianji/decor-chain-bottom.png';
+
+  /// 碎片无封面时的场景背景（按 seed 稳定随机）
+  static const bgHomeFavorites = 'assets/images/lianji/bg-home-favorites.png';
+  static const bgStudyReview = 'assets/images/lianji/bg-study-review.png';
+  static const bgSearchArchive = 'assets/images/lianji/bg-search-archive.png';
+  static const bgProfileData = 'assets/images/lianji/bg-profile-data.png';
+  static const fragmentDefaultCovers = <String>[
+    bgHomeFavorites,
+    bgStudyReview,
+    bgSearchArchive,
+    bgProfileData,
+  ];
+
+  static const bannerReference = 'assets/images/lianji/banner-reference.png';
+
+  /// 四个 Tab 头部 IP（左文右图，切换无感）
+  static const ipTabFavorites = 'assets/images/lianji/收藏.png';
+  static const ipTabSearch = 'assets/images/lianji/搜索.png';
+  static const ipTabStudy = 'assets/images/lianji/学习.png';
+  static const ipTabProfile = 'assets/images/lianji/我的.png';
 }

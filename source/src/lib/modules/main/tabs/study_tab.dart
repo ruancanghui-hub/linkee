@@ -8,7 +8,7 @@ import '../../../shared/widgets/lianji_pressable.dart';
 
 /// 学习首页 Tab
 ///
-/// 以裢路学习为中心：展示进行中的裢路、待续节点、学习数据。
+/// 以链路学习为中心：展示进行中的链路、待续节点、学习数据。
 class StudyTab extends StatelessWidget {
   const StudyTab({super.key});
 
@@ -32,19 +32,18 @@ class StudyTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: context.lianjiPagePadding,
+      padding: lianjiTabScrollPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Hero
           const LianjiHeroSection(
             title: '学习',
             subtitle: '今天也来复习一下吧～',
-            ipOffsetY: -8,
+            imageAsset: LianjiAssets.ipTabStudy,
           ),
           SizedBox(height: 18),
 
-          // 进行中的裢路大卡
+          // 进行中的链路大卡
           _InProgressChainCard(data: _inProgressChain),
           SizedBox(height: 18),
 
@@ -98,7 +97,7 @@ class _PendingNode {
 }
 
 // ---------------------------------------------------------------------------
-// 进行中的裢路大卡
+// 进行中的链路大卡
 // ---------------------------------------------------------------------------
 
 class _InProgressChainCard extends StatelessWidget {
@@ -166,7 +165,7 @@ class _InProgressChainCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '进行中的裢路',
+                    '进行中的链路',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -273,7 +272,7 @@ class _KpiGrid extends StatelessWidget {
         SizedBox(width: 10),
         Expanded(child: _KpiTile('已掌握', '5', '条', 'check-circle', LianjiTokens.green, Color(0xFFDFF3DF))),
         SizedBox(width: 10),
-        Expanded(child: _KpiTile('进行中', '2', '条裢路', 'link', LianjiTokens.blue, Color(0xFFEDF6FF))),
+        Expanded(child: _KpiTile('进行中', '2', '条链路', 'link', LianjiTokens.blue, Color(0xFFEDF6FF))),
       ],
     );
   }

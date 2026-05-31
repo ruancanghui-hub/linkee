@@ -9,7 +9,7 @@ import '../../domain/repositories/chain_repository.dart';
 import '../../domain/repositories/fragment_repository.dart';
 import '../../shared/utils/my_utils.dart';
 
-/// 裢路编辑 Controller
+/// 链路编辑 Controller
 class ChainEditorController extends GetxController {
   ChainEditorController();
 
@@ -134,7 +134,7 @@ class ChainEditorController extends GetxController {
 
   /// 校验：标题必填
   String? validate() {
-    if (title.value.trim().isEmpty) return '请输入裢路标题';
+    if (title.value.trim().isEmpty) return '请输入链路标题';
     if (title.value.length > 30) return '标题不能超过 30 字';
     if (nodes.length > 50) return '建议控制在 50 个节点以内';
     return null;
@@ -184,7 +184,7 @@ class ChainEditorController extends GetxController {
         await _chainRepo.addNode(chainNode);
       }
 
-      _showToast('裢路保存成功');
+      _showToast('链路保存成功');
       IncomingShareCoordinator.instance.notifyRefreshed();
       return true;
     } catch (e) {

@@ -8,10 +8,10 @@ abstract class StudySessionRepository {
   /// 获取碎片的所有学习记录（按时间倒序）
   Future<List<StudySession>> getByFragmentId(String fragmentId);
 
-  /// 获取裢路的所有学习记录
+  /// 获取链路的所有学习记录
   Future<List<StudySession>> getByChainId(String chainId);
 
-  /// 获取裢路的学习记录（按时间倒序）
+  /// 获取链路的学习记录（按时间倒序）
   Future<List<StudySession>> getByChainIdOrdered(String chainId);
 
   /// 获取指定节点的学习记录
@@ -26,7 +26,7 @@ abstract class StudySessionRepository {
   /// 获取碎片的总学习次数
   Future<int> getCountByFragmentId(String fragmentId);
 
-  /// 获取裢路的总学习次数
+  /// 获取链路的总学习次数
   Future<int> getCountByChainId(String chainId);
 
   /// 删除学习记录

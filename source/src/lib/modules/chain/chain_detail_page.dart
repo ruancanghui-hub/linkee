@@ -12,7 +12,7 @@ import '../../domain/models/fragment.dart';
 import '../../domain/models/learn_status.dart';
 import 'chain_detail_controller.dart';
 
-/// 裢路详情页
+/// 链路详情页
 class ChainDetailPage extends StatelessWidget {
   const ChainDetailPage({super.key});
 
@@ -46,7 +46,7 @@ class ChainDetailPage extends StatelessWidget {
         children: [
           const LianjiHugeIcon('link-off', size: 48, color: LianjiTokens.muted),
           const SizedBox(height: 16),
-          Text('裢路不存在', style: TextStyle(fontSize: 16, color: LianjiTokens.muted)),
+          Text('链路不存在', style: TextStyle(fontSize: 16, color: LianjiTokens.muted)),
           TextButton(onPressed: () => Modular.to.pop(), child: const Text('返回')),
         ],
       ),
@@ -83,7 +83,7 @@ class _Content extends StatelessWidget {
         icon: const LianjiHugeIcon('arrow-left', size: 24, color: LianjiTokens.ink),
         onPressed: () => Modular.to.pop(),
       ),
-      title: const Text('裢路详情',
+      title: const Text('链路详情',
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
       actions: [
         IconButton(
@@ -241,7 +241,7 @@ class _ActionsSection extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: _ActionBtn(
-              label: '编辑裢路',
+              label: '编辑链路',
               color: color,
               filled: false,
               icon: 'edit',

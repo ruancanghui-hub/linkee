@@ -13,14 +13,14 @@ class MineTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: context.lianjiPagePadding,
+      padding: lianjiTabScrollPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const LianjiHeroSection(
             title: '我的',
             subtitle: 'Hi~ 欢迎回来!',
-            ipOffsetY: -8,
+            imageAsset: LianjiAssets.ipTabProfile,
           ),
           _profileCard(context),
           SizedBox(height: context.ls(20)),

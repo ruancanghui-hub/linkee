@@ -5,7 +5,7 @@ import '../../domain/repositories/chain_repository.dart';
 import '../../shared/constants/my_constants.dart';
 import '../../shared/utils/sp_utils.dart';
 
-/// 默认「我的收藏」裢路：系统分享入库目标。
+/// 默认「我的收藏」链路：系统分享入库目标。
 class DefaultChainService {
   DefaultChainService({ChainRepository? chainRepo})
       : _chainRepo = chainRepo ?? Get.find<ChainRepository>();

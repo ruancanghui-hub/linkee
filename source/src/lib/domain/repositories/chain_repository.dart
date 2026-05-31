@@ -1,33 +1,33 @@
 import '../models/chain.dart';
 import '../models/chain_node.dart';
 
-/// 裢路仓储层接口
+/// 链路仓储层接口
 ///
-/// 定义裢路和节点数据的增删改查操作。
+/// 定义链路和节点数据的增删改查操作。
 abstract class ChainRepository {
-  // ============ 裢路 CRUD ============
+  // ============ 链路 CRUD ============
 
-  /// 创建裢路
+  /// 创建链路
   Future<Chain> createChain(Chain chain);
 
-  /// 根据 ID 获取裢路
+  /// 根据 ID 获取链路
   Future<Chain?> getChainById(String id);
 
-  /// 获取所有裢路（按更新时间倒序）
+  /// 获取所有链路（按更新时间倒序）
   Future<List<Chain>> getAllChains();
 
-  /// 更新裢路
+  /// 更新链路
   Future<Chain> updateChain(Chain chain);
 
-  /// 删除裢路（级联删除所有节点）
+  /// 删除链路（级联删除所有节点）
   Future<void> deleteChain(String id);
 
   // ============ 节点 CRUD ============
 
-  /// 获取裢路的所有节点（按 order 排序）
+  /// 获取链路的所有节点（按 order 排序）
   Future<List<ChainNode>> getNodesByChainId(String chainId);
 
-  /// 添加节点到裢路
+  /// 添加节点到链路
   Future<ChainNode> addNode(ChainNode node);
 
   /// 批量添加节点
@@ -47,22 +47,22 @@ abstract class ChainRepository {
 
   // ============ 统计查询 ============
 
-  /// 获取裢路的节点数量
+  /// 获取链路的节点数量
   Future<int> getNodeCount(String chainId);
 
-  /// 获取裢路已完成节点数量
+  /// 获取链路已完成节点数量
   Future<int> getCompletedNodeCount(String chainId);
 
-  /// 获取所有裢路的总节点数
+  /// 获取所有链路的总节点数
   Future<int> getTotalNodeCount();
 
-  /// 获取指定碎片的所属裢路列表
+  /// 获取指定碎片的所属链路列表
   Future<List<Chain>> getChainsContainingFragment(String fragmentId);
 
   /// 获取指定碎片的节点信息列表
   Future<List<({Chain chain, ChainNode node})>> getFragmentNodes(
       String fragmentId);
 
-  /// 获取进行中的裢路（至少有一个节点未学完）
+  /// 获取进行中的链路（至少有一个节点未学完）
   Future<List<Chain>> getInProgressChains();
 }

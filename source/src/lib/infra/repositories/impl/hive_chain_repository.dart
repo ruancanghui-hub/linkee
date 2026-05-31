@@ -11,7 +11,7 @@ class HiveChainRepository implements ChainRepository {
   Box<dynamic> get _nodeBox => Hive.box(HiveBoxNames.chainNodes);
   Box<dynamic> get _fragmentBox => Hive.box(HiveBoxNames.fragments);
 
-  // ============ 裢路 CRUD ============
+  // ============ 链路 CRUD ============
 
   @override
   Future<Chain> createChain(Chain chain) async {
@@ -63,7 +63,7 @@ class HiveChainRepository implements ChainRepository {
   @override
   Future<ChainNode> addNode(ChainNode node) async {
     await _nodeBox.put(node.id, node);
-    // 更新裢路时间戳
+    // 更新链路时间戳
     final chain = await getChainById(node.chainId);
     if (chain != null) {
       await updateChain(chain);
@@ -114,7 +114,7 @@ class HiveChainRepository implements ChainRepository {
         await _nodeBox.put(node.id, node.copyWith(order: i + 1));
       }
     }
-    // 更新裢路时间戳
+    // 更新链路时间戳
     final chain = await getChainById(chainId);
     if (chain != null) await updateChain(chain);
   }

@@ -37,7 +37,7 @@ Future<void> initHive() async {
   await seedDemoFragmentsIfEmpty();
 }
 
-/// 在 Repository 注册后调用，确保默认裢路存在。
+/// 在 Repository 注册后调用，确保默认链路存在。
 Future<void> ensureDefaultChainAfterBootstrap() async {
   if (!Get.isRegistered<ChainRepository>()) {
     Get.put<ChainRepository>(HiveChainRepository(), permanent: true);

@@ -7,6 +7,7 @@ import '../../../domain/models/fragment.dart';
 import '../../../shared/theme/lianji_layout.dart';
 import '../../../shared/theme/lianji_tokens.dart';
 import '../../../shared/theme/lianji_typography.dart';
+import '../../../shared/widgets/lianji_hero.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
 import '../../../shared/widgets/lianji_search_pill.dart';
@@ -56,25 +57,19 @@ class _SearchTabState extends State<SearchTab> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: context.lianjiPagePadding.copyWith(bottom: 120),
+      padding: lianjiTabScrollPadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 16),
-          Text(
-            '搜索',
-            style: TextStyle(
-              fontSize: LianjiTypography.title1,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.3,
-              color: LianjiTokens.ink,
-            ),
+          const LianjiHeroSection(
+            title: '搜索',
+            subtitle: '找回你的碎片与链路',
+            imageAsset: LianjiAssets.ipTabSearch,
           ),
-          const SizedBox(height: 16),
           LianjiSearchField(
             controller: _sc.textController,
             focusNode: _sc.focusNode,
-            placeholder: '搜索碎片或裢路…',
+            placeholder: '搜索碎片或链路…',
             onSubmitted: _sc.search,
             onClear: _sc.clearQuery,
           ),
@@ -264,7 +259,7 @@ class _SearchResults extends StatelessWidget {
           const SizedBox(height: 16),
         ],
         if (chains.isNotEmpty) ...[
-          _SectionTitle(icon: 'route', title: '裢路 (${chains.length})'),
+          _SectionTitle(icon: 'route', title: '链路 (${chains.length})'),
           const SizedBox(height: 10),
           ...chains.map(
             (c) => Padding(

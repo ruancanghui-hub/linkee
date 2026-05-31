@@ -7,7 +7,7 @@ import '../../domain/repositories/chain_repository.dart';
 import '../../domain/repositories/fragment_repository.dart';
 import '../../domain/repositories/study_session_repository.dart';
 
-/// 裢路详情 Controller
+/// 链路详情 Controller
 class ChainDetailController extends GetxController {
   ChainDetailController();
 
@@ -23,7 +23,7 @@ class ChainDetailController extends GetxController {
 
   String? _chainId;
 
-  /// 加载裢路数据
+  /// 加载链路数据
   Future<void> load(String chainId) async {
     _chainId = chainId;
     isLoading.value = true;
@@ -60,7 +60,7 @@ class ChainDetailController extends GetxController {
   double get progressPercent =>
       chainNodes.isEmpty ? 0.0 : completedCount / chainNodes.length;
 
-  /// 删除裢路
+  /// 删除链路
   Future<bool> delete() async {
     final id = _chainId;
     if (id == null) return false;

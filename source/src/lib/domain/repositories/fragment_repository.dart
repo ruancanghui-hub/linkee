@@ -22,7 +22,7 @@ abstract class FragmentRepository {
   /// 按学习状态筛选
   Future<List<Fragment>> getByLearnStatus(LearnStatus status);
 
-  /// 获取未入链的碎片（不在任何裢路中的碎片）
+  /// 获取未入链的碎片（不在任何链路中的碎片）
   Future<List<Fragment>> getUnchained();
 
   /// 搜索碎片（标题/简介/标签/备注）

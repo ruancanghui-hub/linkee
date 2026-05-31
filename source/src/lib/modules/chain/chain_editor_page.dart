@@ -9,9 +9,9 @@ import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../domain/models/chain_color.dart';
 import 'chain_editor_controller.dart';
 
-/// 裢路创建/编辑页面
+/// 链路创建/编辑页面
 ///
-/// 把多个碎片排序串联成一条裢路。
+/// 把多个碎片排序串联成一条链路。
 class ChainEditorPage extends StatefulWidget {
   const ChainEditorPage({super.key});
 
@@ -73,7 +73,7 @@ class _ChainEditorPageState extends State<ChainEditorPage> {
       ),
       leadingWidth: 70,
       title: Text(
-        _isEditing ? '编辑裢路' : '新建裢路',
+        _isEditing ? '编辑链路' : '新建链路',
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
       ),
       centerTitle: true,
@@ -368,6 +368,7 @@ class _NodeListItem extends StatelessWidget {
           const SizedBox(width: 12),
           LianjiFragmentCover(
             coverUrl: node.coverUrl,
+            seedKey: node.fragmentId,
             platform: 'link',
             width: 48,
             height: 48,
@@ -593,6 +594,7 @@ class _BottomActions extends StatelessWidget {
                                     child: LianjiFragmentCover(
                                       coverUrl: frag.coverUrl,
                                       referer: frag.url,
+                                      seedKey: frag.id,
                                       platform: frag.platform.name,
                                       width: 56,
                                       height: 56,

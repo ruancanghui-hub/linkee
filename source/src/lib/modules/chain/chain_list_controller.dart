@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../../domain/models/chain.dart';
 import '../../domain/repositories/chain_repository.dart';
 
-/// 裢路列表 Controller
+/// 链路列表 Controller
 class ChainListController extends GetxController {
   ChainListController();
 
@@ -55,7 +55,7 @@ class ChainListController extends GetxController {
     chains.removeWhere((c) => c.id == id);
   }
 
-  /// 获取裢路节点数（异步，由 View 缓存）
+  /// 获取链路节点数（异步，由 View 缓存）
   Future<int> getNodeCount(String chainId) => _chainRepo.getNodeCount(chainId);
   Future<int> getCompletedCount(String chainId) => _chainRepo.getCompletedNodeCount(chainId);
 }

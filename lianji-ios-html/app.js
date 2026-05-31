@@ -5,6 +5,7 @@
   const phone = document.querySelector(".phone");
   const pages = document.querySelectorAll(".page");
   const tabs = document.querySelectorAll(".tabbar button");
+  const fallbackCover = "./assets/slices/fragment-default-cover.png";
 
   function showPage(name) {
     phone.dataset.activePage = name;
@@ -14,6 +15,19 @@
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => showPage(tab.dataset.target));
+  });
+
+  document.querySelectorAll(".memory-card[data-link-cover]").forEach((card) => {
+    const image = card.querySelector(".link-cover img");
+    if (!image) return;
+
+    const linkCover = card.dataset.linkCover?.trim();
+    image.src = linkCover || fallbackCover;
+    image.dataset.fallback = fallbackCover;
+    image.addEventListener("error", () => {
+      if (image.src.includes("fragment-default-cover.png")) return;
+      image.src = image.dataset.fallback;
+    });
   });
 
   document.querySelectorAll(".chip, .segmented button, .cat-tabs button").forEach((button) => {
