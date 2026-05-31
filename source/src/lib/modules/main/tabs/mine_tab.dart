@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../../core/services/check_in_service.dart';
 import '../../../core/services/study_stats_service.dart';
 import '../../../domain/models/learn_status.dart';
 import '../../../shared/theme/lianji_tokens.dart';
 import '../../../shared/utils/my_utils.dart';
+import '../../../core/services/cache_clear_service.dart';
+import '../../../shared/widgets/lianji_cache_clear_dialog.dart';
+import '../../../shared/widgets/lianji_check_in_card.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
-import '../../legal/legal_documents_pages.dart';
-import '../../profile/feedback_submit_page.dart';
+import '../../profile/lianji_feedback_page.dart';
+import '../../profile/lianji_privacy_page.dart';
 import '../../profile/lianji_profile_edit_page.dart';
 import 'mine_controller.dart';
 
@@ -40,22 +44,44 @@ class _MineTabState extends State<MineTab> {
       final info = await PackageInfo.fromPlatform();
       if (mounted) setState(() => _version = info.version);
     } catch (_) {
-      if (mounted) setState(() => _version = '1.0.0');
+      if (mounted) setState(() => _version = '1.3.5');
     }
     _estimateCache();
   }
 
   Future<void> _estimateCache() async {
-    final mb = (ImageCache().currentSizeBytes / (1024 * 1024)).toStringAsFixed(1);
-    if (mounted) setState(() => _cacheLabel = '${mb}MB');
+    final stats = await CacheClearService().estimate();
+    if (mounted) {
+      setState(() {
+        _cacheLabel = CacheClearService.formatBytes(stats.totalBytes);
+      });
+    }
   }
 
   Future<void> _clearCache() async {
-    final cache = PaintingBinding.instance.imageCache;
-    cache.clear();
-    cache.clearLiveImages();
-    await _estimateCache();
-    MyUtils.showToast('缓存已清理');
+    final service = CacheClearService();
+    final stats = await service.estimate();
+
+    if (!mounted) return;
+
+    final result = await showLianjiCacheClearDialog(
+      context,
+      stats: stats,
+      onConfirmClear: () => service.clear(),
+    );
+
+    if (!mounted || result == null) return;
+
+    final after = await service.estimate();
+    if (mounted) {
+      setState(() {
+        _cacheLabel = CacheClearService.formatBytes(after.totalBytes);
+      });
+    }
+    final msg = result.freedBytes > 0
+        ? '已释放 ${CacheClearService.formatBytes(result.freedBytes)}'
+        : '缓存已清理';
+    MyUtils.showToast(msg);
   }
 
   Future<void> _openProfileEdit() async {
@@ -113,15 +139,28 @@ class _MineTabState extends State<MineTab> {
                       ),
                       const SizedBox(height: 20),
                       _profileTile(),
+                      const SizedBox(height: 20),
+                      _sectionLabel('每日签到'),
+                      const SizedBox(height: 10),
+                      Obx(
+                        () => LianjiCheckInCard(
+                          key: ValueKey(_c.checkedInToday.value),
+                          state: CheckInState(
+                            checkedInToday: _c.checkedInToday.value,
+                            streakDays: _c.checkInStreak.value,
+                            totalDays: _c.checkInTotal.value,
+                            last7Days: _c.weekCheckFlags.toList(),
+                          ),
+                          onCheckIn: _c.performCheckIn,
+                        ),
+                      ),
                       if (stats != null) ...[
                         const SizedBox(height: 28),
                         _sectionLabel('学习数据'),
                         const SizedBox(height: 10),
-                        _statsGrid(stats),
+                        Obx(() => _statsGrid(stats)),
                         const SizedBox(height: 12),
                         _weekSummary(stats),
-                        const SizedBox(height: 12),
-                        _checkinCard(stats),
                       ],
                       const SizedBox(height: 28),
                       _sectionLabel('设置'),
@@ -228,7 +267,7 @@ class _MineTabState extends State<MineTab> {
     final items = [
       ('总收藏', '${stats.totalFragments}', '条'),
       ('学习次数', '${stats.sessionCount}', '次'),
-      ('连续打卡', '${stats.streakDays}', '天'),
+      ('连续打卡', '${_c.checkInStreak.value}', '天'),
       ('掌握率', '$masteryPct', '%'),
     ];
     return _AppleGroup(
@@ -285,53 +324,6 @@ class _MineTabState extends State<MineTab> {
     );
   }
 
-  Widget _checkinCard(StudyDashboardStats stats) {
-    final flags = stats.last7DayHasSession;
-    return _AppleGroup(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '本周打卡',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: LianjiTokens.ink,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(7, (i) {
-                final done = flags.length > i && flags[i];
-                final today = i == 6;
-                return Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: done || today
-                        ? LianjiTokens.pinkDeep
-                        : const Color(0xFFE8E8ED),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: done
-                        ? const LianjiHugeIcon('check', size: 16, color: Colors.white)
-                        : today
-                            ? const LianjiHugeIcon('sparkles', size: 14, color: Colors.white)
-                            : null,
-                  ),
-                );
-              }),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _settingsGroup(BuildContext context) {
     return Column(
       children: [
@@ -341,15 +333,17 @@ class _MineTabState extends State<MineTab> {
             _divider(),
             _ListRow(
               label: '意见反馈',
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const FeedbackSubmitPage()),
-              ),
+              onTap: () async {
+                await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(builder: (_) => const LianjiFeedbackPage()),
+                );
+              },
             ),
             _divider(),
             _ListRow(
               label: '隐私政策',
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const PrivacyPolicyPage()),
+                MaterialPageRoute(builder: (_) => const LianjiPrivacyPolicyPage()),
               ),
             ),
           ],

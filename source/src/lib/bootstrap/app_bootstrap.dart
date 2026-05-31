@@ -15,6 +15,7 @@ import '../infra/repositories/impl/hive_study_session_repository.dart';
 import '../core/services/study_stats_service.dart';
 import '../core/services/fragment_learn_service.dart';
 import '../core/services/local_profile_service.dart';
+import '../core/services/check_in_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +52,11 @@ void _registerRepositories() {
     final profile = LocalProfileService();
     Get.put(profile, permanent: true);
     profile.ensureInitialized();
+  }
+  if (!Get.isRegistered<CheckInService>()) {
+    final checkIn = CheckInService();
+    Get.put(checkIn, permanent: true);
+    checkIn.load();
   }
 }
 

@@ -9,10 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => '365 Till';
+  String get appTitle => '链记';
 
   @override
-  String get appNameShort => '365 Till';
+  String get appNameShort => '链记';
 
   @override
   String get commonCancel => 'Cancel';
@@ -141,7 +141,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionAbout => 'About';
 
   @override
-  String get settingsAboutApp => 'About 365 Till';
+  String get settingsAboutApp => 'About 链记';
 
   @override
   String settingsVersion(String version) {
@@ -183,7 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sidePanelOpenSettings => 'Open settings';
 
   @override
-  String get appBarTitleDays => '365 Till · Countdown';
+  String get appBarTitleDays => '链记 · Countdown';
 
   @override
   String get appBarTitleBook => 'Countdown book';
@@ -195,11 +195,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appBarTitleProfile => 'Profile';
 
   @override
-  String get appBarTitleDefault => '365 Till';
+  String get appBarTitleDefault => '链记';
 
   @override
   String appBarFiltered(String label) {
-    return '365 Till · $label only';
+    return '链记 · $label only';
   }
 
   @override
@@ -480,8 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'After confirmation, your mail app will open to send a deletion request to support.';
 
   @override
-  String get profileDeleteAccountEmailSubject =>
-      '365 Till account deletion request';
+  String get profileDeleteAccountEmailSubject => '链记 account deletion request';
 
   @override
   String get profileDeleteAccountEmailFallback =>
@@ -686,7 +685,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load the document. Please try again or restart the app.';
 
   @override
-  String get legalConsentTitle => 'Welcome to 365 Till';
+  String get legalConsentTitle => 'Welcome to 链记';
 
   @override
   String get legalConsentMessage =>
@@ -795,7 +794,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permNeedSystemNotifyBodyIos =>
-      'Notifications are off. Enable in Settings → 365 Till → Notifications.';
+      'Notifications are off. Enable in Settings → 链记 → Notifications.';
 
   @override
   String get permNeedSystemNotifyBodyGeneric =>
@@ -809,7 +808,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permNeedCalendarBodyIos =>
-      'Calendar access denied. Enable in Settings → 365 Till.';
+      'Calendar access denied. Enable in Settings → 链记.';
 
   @override
   String get permNeedCalendarBodyGeneric =>
@@ -820,7 +819,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permNeedRemindersBodyIos =>
-      'Reminders denied. Enable in Settings → 365 Till.';
+      'Reminders denied. Enable in Settings → 链记.';
 
   @override
   String get permNeedRemindersBodyGeneric =>
@@ -838,7 +837,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permNeedNotifyDetailBodyIos =>
-      'Notifications disabled. Enable in Settings → 365 Till → Notifications.';
+      'Notifications disabled. Enable in Settings → 链记 → Notifications.';
 
   @override
   String get permNeedNotifyDetailBodyGeneric =>
@@ -1052,7 +1051,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventShareIcsFilename => 'till365-event.ics';
 
   @override
-  String get eventShareText => '365 Till · event';
+  String get eventShareText => '链记 · event';
 
   @override
   String get eventShareWebFallback =>
@@ -1121,7 +1120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifChannelName => 'Event reminders';
 
   @override
-  String get notifChannelDescription => '365 Till';
+  String get notifChannelDescription => '链记';
 
   @override
   String notifBodyLine(String app, String title, String mode, String label) {
@@ -1144,7 +1143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportShareFilename => 'till365-events.png';
 
   @override
-  String get exportShareText => '365 Till · event list export';
+  String get exportShareText => '链记 · event list export';
 
   @override
   String exportFailWithError(String error) {
@@ -1189,8 +1188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exportFooterTagline =>
-      '365 Till · remember every day that matters';
+  String get exportFooterTagline => '链记 · remember every day that matters';
 
   @override
   String get exportSummaryCdToday => 'Countdown · Today';

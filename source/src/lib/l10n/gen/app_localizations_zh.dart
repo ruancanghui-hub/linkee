@@ -9,10 +9,10 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '365 Till';
+  String get appTitle => '链记';
 
   @override
-  String get appNameShort => '365 Till';
+  String get appNameShort => '链记';
 
   @override
   String get commonCancel => '取消';
@@ -134,7 +134,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSectionAbout => '关于';
 
   @override
-  String get settingsAboutApp => '关于 365 Till';
+  String get settingsAboutApp => '关于 链记';
 
   @override
   String settingsVersion(String version) {
@@ -175,7 +175,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sidePanelOpenSettings => '打开设置';
 
   @override
-  String get appBarTitleDays => '365 Till · 倒数日';
+  String get appBarTitleDays => '链记 · 倒数日';
 
   @override
   String get appBarTitleBook => '倒数本';
@@ -187,11 +187,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appBarTitleProfile => '我的';
 
   @override
-  String get appBarTitleDefault => '365 Till';
+  String get appBarTitleDefault => '链记';
 
   @override
   String appBarFiltered(String label) {
-    return '365 Till · 仅 $label';
+    return '链记 · 仅 $label';
   }
 
   @override
@@ -466,7 +466,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '确认后将拉起邮件发送到客服邮箱，我们会按隐私政策处理你的注销申请。';
 
   @override
-  String get profileDeleteAccountEmailSubject => '365 Till 账号注销申请';
+  String get profileDeleteAccountEmailSubject => '链记 账号注销申请';
 
   @override
   String get profileDeleteAccountEmailFallback =>
@@ -668,7 +668,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get legalMdLoadError => '文档加载失败，请稍后重试或重启应用。';
 
   @override
-  String get legalConsentTitle => '欢迎使用 365 Till';
+  String get legalConsentTitle => '欢迎使用 链记';
 
   @override
   String get legalConsentMessage =>
@@ -773,8 +773,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permNeedSystemNotifyTitle => '需要系统通知权限';
 
   @override
-  String get permNeedSystemNotifyBodyIos =>
-      '系统已关闭通知。请到「设置 → 365 Till → 通知」中开启。';
+  String get permNeedSystemNotifyBodyIos => '系统已关闭通知。请到「设置 → 链记 → 通知」中开启。';
 
   @override
   String get permNeedSystemNotifyBodyGeneric => '需要系统通知权限才能提醒重要日期。';
@@ -786,7 +785,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permNeedCalendarTitle => '需要日历访问权限';
 
   @override
-  String get permNeedCalendarBodyIos => '系统已拒绝日历权限。请到「设置 → 365 Till」中开启「日历」。';
+  String get permNeedCalendarBodyIos => '系统已拒绝日历权限。请到「设置 → 链记」中开启「日历」。';
 
   @override
   String get permNeedCalendarBodyGeneric => '将重要日期写入系统日历时，需要日历访问权限。';
@@ -795,8 +794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permNeedRemindersTitle => '需要提醒事项访问权限';
 
   @override
-  String get permNeedRemindersBodyIos =>
-      '系统已拒绝提醒事项权限。请到「设置 → 365 Till」中开启「提醒事项」。';
+  String get permNeedRemindersBodyIos => '系统已拒绝提醒事项权限。请到「设置 → 链记」中开启「提醒事项」。';
 
   @override
   String get permNeedRemindersBodyGeneric => '将日期同步到系统「提醒事项」时需要该权限。';
@@ -813,7 +811,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get permNeedNotifyDetailBodyIos =>
-      '系统已关闭通知或未再询问。请到「设置 → 365 Till → 通知」中开启，否则无法准时提醒。';
+      '系统已关闭通知或未再询问。请到「设置 → 链记 → 通知」中开启，否则无法准时提醒。';
 
   @override
   String get permNeedNotifyDetailBodyGeneric =>
@@ -1017,7 +1015,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get eventShareIcsFilename => 'till365-event.ics';
 
   @override
-  String get eventShareText => '365 Till · 事件';
+  String get eventShareText => '链记 · 事件';
 
   @override
   String get eventShareWebFallback => '网页版暂以文字分享（图片分享请用手机或桌面端）。';
@@ -1085,7 +1083,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifChannelName => '事件提醒';
 
   @override
-  String get notifChannelDescription => '365 Till';
+  String get notifChannelDescription => '链记';
 
   @override
   String notifBodyLine(String app, String title, String mode, String label) {
@@ -1107,7 +1105,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportShareFilename => 'till365-events.png';
 
   @override
-  String get exportShareText => '365 Till · 事件导出';
+  String get exportShareText => '链记 · 事件导出';
 
   @override
   String exportFailWithError(String error) {
@@ -1152,7 +1150,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get exportFooterTagline => '365 Till · 记录每一个重要日子';
+  String get exportFooterTagline => '链记 · 记录每一个重要日子';
 
   @override
   String get exportSummaryCdToday => '倒数日 · 就是今天';

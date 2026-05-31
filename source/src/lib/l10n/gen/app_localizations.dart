@@ -101,13 +101,13 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'365 Till'**
+  /// **'链记'**
   String get appTitle;
 
   /// No description provided for @appNameShort.
   ///
   /// In en, this message translates to:
-  /// **'365 Till'**
+  /// **'链记'**
   String get appNameShort;
 
   /// No description provided for @commonCancel.
@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutApp.
   ///
   /// In en, this message translates to:
-  /// **'About 365 Till'**
+  /// **'About 链记'**
   String get settingsAboutApp;
 
   /// No description provided for @settingsVersion.
@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @appBarTitleDays.
   ///
   /// In en, this message translates to:
-  /// **'365 Till · Countdown'**
+  /// **'链记 · Countdown'**
   String get appBarTitleDays;
 
   /// No description provided for @appBarTitleBook.
@@ -449,13 +449,13 @@ abstract class AppLocalizations {
   /// No description provided for @appBarTitleDefault.
   ///
   /// In en, this message translates to:
-  /// **'365 Till'**
+  /// **'链记'**
   String get appBarTitleDefault;
 
   /// No description provided for @appBarFiltered.
   ///
   /// In en, this message translates to:
-  /// **'365 Till · {label} only'**
+  /// **'链记 · {label} only'**
   String appBarFiltered(String label);
 
   /// No description provided for @deleteEventTitle.
@@ -971,7 +971,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileDeleteAccountEmailSubject.
   ///
   /// In en, this message translates to:
-  /// **'365 Till account deletion request'**
+  /// **'链记 account deletion request'**
   String get profileDeleteAccountEmailSubject;
 
   /// No description provided for @profileDeleteAccountEmailFallback.
@@ -1336,7 +1336,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalConsentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to 365 Till'**
+  /// **'Welcome to 链记'**
   String get legalConsentTitle;
 
   /// No description provided for @legalConsentMessage.
@@ -1540,7 +1540,7 @@ abstract class AppLocalizations {
   /// No description provided for @permNeedSystemNotifyBodyIos.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off. Enable in Settings → 365 Till → Notifications.'**
+  /// **'Notifications are off. Enable in Settings → 链记 → Notifications.'**
   String get permNeedSystemNotifyBodyIos;
 
   /// No description provided for @permNeedSystemNotifyBodyGeneric.
@@ -1564,7 +1564,7 @@ abstract class AppLocalizations {
   /// No description provided for @permNeedCalendarBodyIos.
   ///
   /// In en, this message translates to:
-  /// **'Calendar access denied. Enable in Settings → 365 Till.'**
+  /// **'Calendar access denied. Enable in Settings → 链记.'**
   String get permNeedCalendarBodyIos;
 
   /// No description provided for @permNeedCalendarBodyGeneric.
@@ -1582,7 +1582,7 @@ abstract class AppLocalizations {
   /// No description provided for @permNeedRemindersBodyIos.
   ///
   /// In en, this message translates to:
-  /// **'Reminders denied. Enable in Settings → 365 Till.'**
+  /// **'Reminders denied. Enable in Settings → 链记.'**
   String get permNeedRemindersBodyIos;
 
   /// No description provided for @permNeedRemindersBodyGeneric.
@@ -1612,7 +1612,7 @@ abstract class AppLocalizations {
   /// No description provided for @permNeedNotifyDetailBodyIos.
   ///
   /// In en, this message translates to:
-  /// **'Notifications disabled. Enable in Settings → 365 Till → Notifications.'**
+  /// **'Notifications disabled. Enable in Settings → 链记 → Notifications.'**
   String get permNeedNotifyDetailBodyIos;
 
   /// No description provided for @permNeedNotifyDetailBodyGeneric.
@@ -2008,7 +2008,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventShareText.
   ///
   /// In en, this message translates to:
-  /// **'365 Till · event'**
+  /// **'链记 · event'**
   String get eventShareText;
 
   /// No description provided for @eventShareWebFallback.
@@ -2140,7 +2140,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifChannelDescription.
   ///
   /// In en, this message translates to:
-  /// **'365 Till'**
+  /// **'链记'**
   String get notifChannelDescription;
 
   /// No description provided for @notifBodyLine.
@@ -2176,7 +2176,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportShareText.
   ///
   /// In en, this message translates to:
-  /// **'365 Till · event list export'**
+  /// **'链记 · event list export'**
   String get exportShareText;
 
   /// No description provided for @exportFailWithError.
@@ -2242,7 +2242,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportFooterTagline.
   ///
   /// In en, this message translates to:
-  /// **'365 Till · remember every day that matters'**
+  /// **'链记 · remember every day that matters'**
   String get exportFooterTagline;
 
   /// No description provided for @exportSummaryCdToday.

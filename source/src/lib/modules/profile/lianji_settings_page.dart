@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../core/services/cache_clear_service.dart';
 import '../../core/services/local_profile_service.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/utils/my_utils.dart';
+import '../../shared/widgets/lianji_cache_clear_dialog.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../shared/widgets/lianji_pressable.dart';
 import '../legal/legal_documents_pages.dart';
@@ -40,16 +42,29 @@ class _LianjiSettingsPageState extends State<LianjiSettingsPage> {
   }
 
   Future<void> _estimateCache() async {
-    final mb = (ImageCache().currentSizeBytes / (1024 * 1024)).toStringAsFixed(1);
-    if (mounted) setState(() => _cacheLabel = '${mb}MB');
+    final stats = await CacheClearService().estimate();
+    if (mounted) {
+      setState(() => _cacheLabel = CacheClearService.formatBytes(stats.totalBytes));
+    }
   }
 
   Future<void> _clearCache() async {
-    final cache = PaintingBinding.instance.imageCache;
-    cache.clear();
-    cache.clearLiveImages();
+    final service = CacheClearService();
+    final stats = await service.estimate();
+    if (!mounted) return;
+
+    final result = await showLianjiCacheClearDialog(
+      context,
+      stats: stats,
+      onConfirmClear: () => service.clear(),
+    );
+    if (!mounted || result == null) return;
+
     await _estimateCache();
-    MyUtils.showToast('缓存已清理');
+    final msg = result.freedBytes > 0
+        ? '已释放 ${CacheClearService.formatBytes(result.freedBytes)}'
+        : '缓存已清理';
+    MyUtils.showToast(msg);
   }
 
   @override

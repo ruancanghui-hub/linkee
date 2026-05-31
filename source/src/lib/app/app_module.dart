@@ -1,6 +1,4 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_modular/flutter_modular.dart';
-import 'package:get/get.dart';
 
 import '../core/services/app_service.dart';
 import '../domain/repositories/fragment_repository.dart';
@@ -15,8 +13,6 @@ import '../modules/share/share_module.dart';
 import '../modules/splash/splash_module.dart';
 import '../modules/fragment/fragment_module.dart';
 import '../modules/chain/chain_module.dart';
-import '../shared/constants/my_constants.dart';
-import '../shared/utils/sp_utils.dart';
 import 'routes/app_routes.dart';
 
 class AppModule extends Module {
@@ -34,10 +30,8 @@ class AppModule extends Module {
 
   @override
   void routes(r) {
-    final rootTarget = SpUtils.getBool(MyConstants.storageSplashPageShowed)
-        ? AppRoutes.main
-        : AppRoutes.splash;
-    r.redirect('/', to: rootTarget);
+    // 每次冷启动先展示 3 秒启动页
+    r.redirect('/', to: AppRoutes.splash);
     r.module('/splash', module: SplashModule());
     r.module('/main', module: MainModule());
     r.module('/share', module: ShareModule());

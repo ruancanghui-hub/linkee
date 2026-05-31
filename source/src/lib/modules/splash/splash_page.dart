@@ -6,14 +6,12 @@ import 'package:get/get.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import 'splash_controller.dart';
 
-const Duration _minSplash = Duration(seconds: 3);
+const Duration _splashDuration = Duration(seconds: 3);
 
 /// 启动页口号
 const _kAppName = '链记';
-const _kTaglines = [
-  '收藏链接，串成你的学习之路',
-  '把碎片连成线，把收藏变成成长',
-];
+const _kTaglineMain = '收藏链接，串成你的学习之路';
+const _kTaglineSub = '碎片收藏 · 链路学习 · 本地安心存';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -32,7 +30,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   late final Animation<Offset> _taglineSlide;
 
   DateTime? _started;
-  var _taglineIndex = 0;
+  late final AnimationController _subCtrl;
+  late final Animation<double> _subFade;
 
   @override
   void initState() {
@@ -43,46 +42,49 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
     _fadeCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 800),
     );
     _taglineCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2200),
+      duration: const Duration(milliseconds: 1000),
+    );
+    _subCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
     );
 
     _fadeIn = CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOutCubic);
     _titleSlide = Tween<Offset>(
-      begin: const Offset(0, 0.08),
+      begin: const Offset(0, 0.1),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOutCubic));
 
     _taglineFade = CurvedAnimation(
       parent: _taglineCtrl,
-      curve: const Interval(0.0, 0.35, curve: Curves.easeOut),
-      reverseCurve: const Interval(0.65, 1.0, curve: Curves.easeIn),
+      curve: Curves.easeOut,
     );
     _taglineSlide = Tween<Offset>(
-      begin: const Offset(0, 0.12),
+      begin: const Offset(0, 0.15),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _taglineCtrl,
-      curve: const Interval(0.0, 0.4, curve: Curves.easeOutCubic),
+      curve: Curves.easeOutCubic,
     ));
+    _subFade = CurvedAnimation(
+      parent: _subCtrl,
+      curve: const Interval(0.3, 1.0, curve: Curves.easeOut),
+    );
 
     _fadeCtrl.forward();
-    _taglineCtrl.forward();
-    _taglineCtrl.addStatusListener((status) {
-      if (status == AnimationStatus.completed && mounted) {
-        Future.delayed(const Duration(milliseconds: 1200), () {
-          if (!mounted) return;
-          setState(() => _taglineIndex = (_taglineIndex + 1) % _kTaglines.length);
-          _taglineCtrl.forward(from: 0);
-        });
-      }
+    Future.delayed(const Duration(milliseconds: 350), () {
+      if (mounted) _taglineCtrl.forward();
+    });
+    Future.delayed(const Duration(milliseconds: 700), () {
+      if (mounted) _subCtrl.forward();
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Timer(_minSplash, _tryFinish);
+      Timer(_splashDuration, _tryFinish);
     });
   }
 
@@ -90,6 +92,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   void dispose() {
     _fadeCtrl.dispose();
     _taglineCtrl.dispose();
+    _subCtrl.dispose();
     Get.delete<SplashController>(force: true);
     super.dispose();
   }
@@ -97,8 +100,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   void _tryFinish() {
     if (!mounted || !_controller.bootstrapComplete.value) return;
     final elapsed = DateTime.now().difference(_started!);
-    if (elapsed < _minSplash) {
-      Timer(_minSplash - elapsed, _tryFinish);
+    if (elapsed < _splashDuration) {
+      Timer(_splashDuration - elapsed, _tryFinish);
       return;
     }
     unawaited(_controller.onSplashSequenceComplete());
@@ -163,15 +166,28 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           child: SlideTransition(
                             position: _taglineSlide,
                             child: Text(
-                              _kTaglines[_taglineIndex],
+                              _kTaglineMain,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                color: LianjiTokens.ink.withValues(alpha: 0.78),
-                                height: 1.45,
-                                letterSpacing: 0.3,
+                                fontSize: 19,
+                                fontWeight: FontWeight.w700,
+                                color: LianjiTokens.ink.withValues(alpha: 0.88),
+                                height: 1.4,
                               ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        FadeTransition(
+                          opacity: _subFade,
+                          child: Text(
+                            _kTaglineSub,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: LianjiTokens.muted,
+                              letterSpacing: 0.5,
                             ),
                           ),
                         ),

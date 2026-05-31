@@ -240,7 +240,7 @@ class _SingleEventCapturePageState extends State<_SingleEventCapturePage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      '365 Till',
+                      '链记',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
                         fontSize: 13,
