@@ -119,14 +119,33 @@ class MyUtils {
   static BuildContext? get _rootContext =>
       Modular.routerDelegate.navigatorKey.currentContext;
 
-  static void showToast(String msg, {bool isLongTime = false}) {
-    final ctx = _rootContext;
+  static void showToast(String msg, {bool isLongTime = false, BuildContext? context}) {
+    final ctx = context ?? _rootContext;
     if (ctx == null) return;
-    TDToast.showText(
-      msg,
-      context: ctx,
-      duration: Duration(milliseconds: isLongTime ? 2500 : 1500),
-    );
+
+    final messenger = ScaffoldMessenger.maybeOf(ctx);
+    if (messenger != null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            duration: Duration(milliseconds: isLongTime ? 2500 : 1500),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      return;
+    }
+
+    try {
+      TDToast.showText(
+        msg,
+        context: ctx,
+        duration: Duration(milliseconds: isLongTime ? 2500 : 1500),
+      );
+    } catch (_) {
+      // Modular 子路由可能没有 Overlay，忽略 toast 失败
+    }
   }
 
   static String getImage(String imageName, {String format = 'png'}) {

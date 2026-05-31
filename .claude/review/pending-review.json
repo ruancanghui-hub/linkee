@@ -1,7 +1,7 @@
 {
   "review_required": true,
-  "updated_at": "2026-05-31",
-  "reason": "链记 HTML 1:1 迁入 source/src Flutter 工程",
+  "updated_at": "2026-05-31T20:04:48",
+  "reason": "代码/配置文件已变更。请在停止前运行 code-review。",
   "files": [
     "source/src/pubspec.yaml",
     "source/src/lib/app/app_module.dart",
@@ -24,6 +24,31 @@
     "source/src/lib/shared/widgets/lianji_memory_card.dart",
     "source/src/lib/shared/widgets/lianji_segmented.dart",
     "source/src/lib/shared/widgets/lianji_huge_icon.dart",
-    "source/src/lib/shared/widgets/lianji_pressable.dart"
+    "source/src/lib/shared/widgets/lianji_pressable.dart",
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/source/src/android/app/src/main/kotlin/com/till365/till365/MainActivity.kt",
+      "tool": "Write",
+      "time": "2026-05-31T18:50:54"
+    },
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/source/src/supabase/functions/resolve_link/index.ts",
+      "tool": "Write",
+      "time": "2026-05-31T18:51:18"
+    },
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/source/src/ios/Runner/ShareBridgePlugin.swift",
+      "tool": "Write",
+      "time": "2026-05-31T18:53:14"
+    },
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/source/src/ios/LianjiShareExtension/ShareViewController.swift",
+      "tool": "Write",
+      "time": "2026-05-31T18:53:17"
+    },
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/source/src/ios/Runner/AppDelegate.swift",
+      "tool": "Write",
+      "time": "2026-05-31T18:53:21"
+    }
   ]
 }

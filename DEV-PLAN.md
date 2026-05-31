@@ -4,131 +4,377 @@
 负责人：dev-builder
 最后更新：2026-05-31
 
+## 0. 文档权威说明
+
+| 文档 | 用途 |
+|---|---|
+| `Product-Spec.md` | 功能需求的唯一权威来源 |
+| `Design-Brief.md` | UI/交互规范的唯一权威来源 |
+| `docs/页面/*.md` | 具体页面设计稿 |
+| `docs/《链记》APP UI设计规范0.md` | 色彩/字体/IP 规范 |
+| `PRODUCT-MODEL.md` | 产品判断和数据模型 |
+
+---
+
 ## 1. 当前进度锚点
 
 当前阶段：阶段 1 · 基础搭建
-当前任务：P1-T1 项目脚手架（Flutter + GetX + flutter_modular）
-下一步操作：P1-T2 核心数据模型（Fragment / ChainRoute）
+当前任务：P1-T2 核心数据模型（Fragment / Chain / ChainNode / StudySession）
+下一步操作：P1-T3 主界面骨架（收藏 Tab / 学习 Tab 增强）
 
-## 2. 源文档
+---
 
-| 文档 | 状态 | 备注 |
-| --- | --- | --- |
-| `PRODUCT-MODEL.md` | 活跃 | 产品思维内核和可复用判断。 |
-| `Product-Spec.md` | 草稿 | 产品需求的唯一权威来源。 |
-| `Design-Brief.md` | 草稿 | 视觉和交互的唯一权威来源。 |
-| `docs/参考工程/` | 活跃 | Flutter + GetX + flutter_modular 架构参考。 |
-| `DEV-PLAN.md` | 进行中 | 执行计划和进度锚点。 |
-
-## 3. 技术栈
+## 2. 技术栈
 
 | 层级 | 选择 | 原因 | 状态 |
-| --- | --- | --- | --- |
-| 前端 | Flutter 3 | 跨平台 iOS 优先 | 已确定 |
-| 状态 / 路由 | GetX + flutter_modular | 对齐参考工程 | 已接入 |
-| 存储 | TBD | 本地 SQLite / Hive 待定 | 草稿 |
-| 测试 | flutter_test | 官方测试框架 | 草稿 |
-| 构建 / 部署 | flutter build ios | 模拟器 / 真机 | 可用 |
+|---|---|---|---|
+| 跨端框架 | Flutter 3 | 跨平台 iOS 优先 | ✅ 已确定 |
+| 状态管理 | GetX + flutter_modular | 对齐参考工程架构 | ✅ 已接入 |
+| 本地存储 | Hive | 轻量、支持复杂对象、本地优先 | 待接入 |
+| 路由 | GetX 路由（`GetMaterialApp`） | 与 modular 集成 | ✅ 已接入 |
+| 网络 | Dio + dio_cookie_manager | 链接解析 API 调用 | ✅ 已接入 |
+| 分享 | share_plus | 系统分享能力 | ✅ 已接入 |
+| 外部跳转 | url_launcher | 打开原链接 | ✅ 已接入 |
+| 图标 | hugeicons ^1.1.7 | 统一线性风格 | ✅ 已接入 |
+| 主题 | 自定义 LianjiTheme | 粉色系 iOS + IP | ✅ 部分完成 |
+| 测试 | flutter_test | 官方测试框架 | ✅ 已确定 |
+| 构建 | `flutter build ios --simulator --no-codesign` | iOS 模拟器构建 | ✅ 可用 |
 
-## 4. 项目结构
+---
 
-```text
+## 3. 现有项目结构
+
+```
 lib/
-├── main.dart                 # 入口 → bootstrap
+├── main.dart                         # 入口 → app_bootstrap
 ├── bootstrap/
-│   └── app_bootstrap.dart    # ModularApp 启动
+│   └── app_bootstrap.dart            # ModularApp 启动
 ├── app/
-│   ├── app_module.dart       # 根模块 DI + 路由
-│   ├── app_widget.dart       # MaterialApp.router
-│   └── routes/app_routes.dart
-├── core/
-│   ├── services/             # 全局服务
-│   └── navigation/           # 路由观察者
-├── modules/
-│   ├── main/                 # 四 Tab 主界面
-│   │   ├── main_module.dart
-│   │   ├── main_page.dart
+│   ├── app_module.dart               # 根模块 DI + 路由注册
+│   ├── app_widget.dart               # GetMaterialApp
+│   └── routes/
+│       └── app_routes.dart           # 路由定义
+├── core/                             # 跨领域公共服务
+│   ├── services/                    # 通知、分享、用户配置等
+│   ├── date/                         # 日期工具
+│   ├── locale/                       # 国际化
+│   └── ...
+├── infra/                            # 数据层
+│   ├── network/                      # Dio API 封装
+│   └── repositories/                 # Repository 模式
+├── modules/                          # 功能模块（按页面/特性）
+│   ├── main/                         # 四 Tab 主界面
+│   │   ├── main_page.dart           # 底部 TabBar 容器
 │   │   ├── main_controller.dart
-│   │   └── tabs/             # 收藏 / 学习 / 搜索 / 我的
-│   └── not_found/
+│   │   ├── main_module.dart
+│   │   └── tabs/
+│   │       ├── home_tab.dart         # 收藏 Tab（待改造）
+│   │       ├── study_tab.dart        # 学习 Tab（待改造）
+│   │       ├── search_tab.dart       # 搜索 Tab（待改造）
+│   │       └── mine_tab.dart         # 我的 Tab（待改造）
+│   ├── fragment/                     # 【待创建】碎片管理
+│   ├── chain/                        # 【待创建】裢路管理
+│   ├── chain_learn/                  # 【待创建】学习模式
+│   └── ...
 ├── shared/
-│   ├── theme/                # LianjiTheme + 设计稿缩放
-│   ├── widgets/              # TabBar 等共用组件
+│   ├── theme/                        # 主题系统
+│   │   ├── lianji_theme.dart        # 粉色主题配置
+│   │   ├── lianji_tokens.dart        # 设计 Token
+│   │   ├── lianji_typography.dart    # 字体层级
+│   │   └── ...
+│   ├── widgets/                      # 通用组件
+│   │   ├── lianji_pressable.dart     # 按钮组件
+│   │   ├── lianji_segmented.dart     # Segmented Control
+│   │   ├── lianji_tabbar.dart        # TabBar
+│   │   ├── lianji_search_pill.dart   # 搜索条
+│   │   └── ...
 │   └── utils/
-└── infra/                    # （待建）Repository / Network
+└── domain/                           # 【待创建】领域层
+    ├── models/                       # 实体类（Fragment, Chain, ChainNode, StudySession）
+    └── repositories/                  # Repository 接口定义
 ```
 
-## 5. 阶段
+---
 
-### 阶段 0：产品与设计基础
+## 4. 阶段
 
-目标：将想法转化为可执行的产品、设计和开发文档。
+### 阶段 0：产品与设计基础 ✅ 已完成
 
-| 任务 | 负责 Skill | 交付物 | 验证方式 | 状态 |
-| --- | --- | --- | --- | --- |
-| P0-T1 | product-spec-builder | `Product-Spec.md` | 需求有验收标准 | 待开始 |
-| P0-T2 | design-brief-builder | `Design-Brief.md` | 设计规则足够具体 | 待开始 |
-| P0-T3 | design-maker | 设计稿或替代设计说明 | UI 状态已覆盖 | 部分完成 |
+目标：将想法转化为可执行的产品、设计文档。
+
+| 任务 | 交付物 | 状态 |
+|---|---|---|
+| P0-T1 | `Product-Spec.md` — 结构化需求 + 验收标准 | ✅ 已完成 |
+| P0-T2 | `Design-Brief.md` — UI/交互规范 | ✅ 已完成 |
+| P0-T3 | `docs/页面/*.md` — 12 个页面设计稿 | ✅ 已完成 |
 
 ### 阶段 1：基础搭建
 
-目标：创建最小可用的产品骨架。
+目标：创建最小可用骨架，包含数据模型和四 Tab 基础框架。
 
-| 任务 | 负责 Skill | 交付物 | 验证方式 | 状态 |
-| --- | --- | --- | --- | --- |
-| P1-T1 | dev-builder | 项目脚手架 | 应用可本地启动 | **已完成** |
-| P1-T2 | dev-builder | 核心数据模型 | 类型/测试通过 | 待开始 |
-| P1-T3 | dev-builder | 主界面骨架 | 与设计稿视觉对比 | 进行中 |
+| 任务 | 交付物 | 验证方式 | 依赖 | 状态 |
+|---|---|---|---|---|
+| P1-T1 | 项目脚手架 + 主题系统 | 应用可本地启动 | — | ✅ 已完成 |
+| P1-T2 | **核心数据模型** | 类型检查 + 单元测试 | P0 | **进行中** |
+| P1-T3 | 四 Tab 骨架（收藏/学习/搜索/我的） | 视觉对比设计稿 | P1-T1 | 待开始 |
+| P1-T4 | 本地存储层（Fragment/Chain CRUD） | 集成测试 | P1-T2 | 待开始 |
 
-### 阶段 2：核心流程
+#### P1-T2 详细任务：核心数据模型
 
-目标：实现主要的用户价值闭环。
+**涉及文件（新建）**：
 
-| 任务 | 负责 Skill | 交付物 | 验证方式 | 状态 |
-| --- | --- | --- | --- | --- |
-| P2-T1 | dev-builder | 核心流程步骤 1 | 功能测试/手动检查 | 待开始 |
-| P2-T2 | dev-builder | 核心流程步骤 2 | 功能测试/手动检查 | 待开始 |
-| P2-T3 | code-review | 任务级审查 | Stage 1 和 Stage 2 通过 | 待开始 |
+```
+lib/domain/models/
+├── fragment.dart          # Fragment 实体 + LearnStatus enum
+├── chain.dart             # Chain 实体 + ChainColor enum
+├── chain_node.dart        # ChainNode 实体
+├── study_session.dart     # StudySession 实体
+└── platform.dart          # Platform enum
 
-### 阶段 3：加固与发布
+lib/infra/repositories/
+├── fragment_repository.dart
+├── chain_repository.dart
+└── study_session_repository.dart
+```
 
-目标：准备可用的发布版本。
+**验收标准**：
+- [ ] Fragment 模型包含所有字段（id, url, title, description, coverUrl, platform, tags, note, learnStatus, openCount, createdAt, updatedAt）
+- [ ] Chain 模型包含所有字段（id, title, description, coverColor, isPublic, shareToken, createdAt, updatedAt）
+- [ ] ChainNode 模型包含所有字段（id, chainId, fragmentId, order, nodeNote）
+- [ ] StudySession 模型包含所有字段（id, chainId?, fragmentId, nodeId?, note, duration, createdAt）
+- [ ] 所有 enum 有完整值：LearnStatus (unlearned/learning/mastered)、Platform (bilibili/zhihu/wechat/weibo/xiaohongshu/web/other)、ChainColor (pink/purple/blue/green/orange/yellow)
+- [ ] 数据模型通过 Dart 类型检查（无 `dynamic` 滥用）
+- [ ] Repository 接口定义完整（create/read/update/delete/list）
 
-| 任务 | 负责 Skill | 交付物 | 验证方式 | 状态 |
-| --- | --- | --- | --- | --- |
-| P3-T1 | bug-fixer | 已知 bug 修复 | 回归检查通过 | 待开始 |
-| P3-T2 | code-review | 阶段级审查 | 集成检查通过 | 待开始 |
-| P3-T3 | release-builder | 发布构建和说明 | 构建产物可运行 | 待开始 |
+#### P1-T3 详细任务：四 Tab 骨架
 
-## 6. 审查策略
+**涉及文件（改造）**：
+- `lib/modules/main/tabs/home_tab.dart` → 改造为收藏 Tab
+- `lib/modules/main/tabs/study_tab.dart` → 改造为学习 Tab
+- `lib/modules/main/tabs/search_tab.dart` → 搜索 Tab
+- `lib/modules/main/tabs/mine_tab.dart` → 我的 Tab
 
-- 每个涉及代码变更的任务都需要 Stage 1 和 Stage 2 审查。
-- Stage 1 检查 Spec 和设计一致性。
-- Stage 2 检查代码质量、可维护性、安全性和测试。
-- Stage 2 的修复必须重新回到 Stage 1。
+**改造范围**：
+- 按设计稿重写 Tab 内容，移除旧的日历/纪念日代码
+- Tab 图标切换为 Hugeicons
+- 底部 TabBar 样式对齐 Design-Brief
+- 空态组件（IP 表情 + 引导文案）
+- 骨架屏 Shimmer 组件
 
-## 7. 验证命令
+**验收标准**：
+- [ ] 四个 Tab 均能切换，内容与设计稿一致
+- [ ] 收藏 Tab 显示：Hero + 搜索条 + 裢路横向滚动 + Segment + 碎片列表
+- [ ] 学习 Tab 显示：进行中裢路大卡 + KPI + 待续节点
+- [ ] 搜索 Tab：有搜索框，支持跳转
+- [ ] 我的 Tab：基础信息 + 设置入口
+- [ ] 无现有旧代码残留（事件/纪念日相关）
+- [ ] `flutter analyze lib/` 无 error
 
-| 用途 | 命令 | 提交前必须执行 |
-| --- | --- | --- |
-| 安装 | `flutter pub get` | 否 |
-| 静态分析 | `flutter analyze lib/` | 是 |
-| 测试 | `flutter test` | 是 |
-| iOS 构建 | `flutter build ios --simulator --no-codesign` | 是 |
-| 运行 | `flutter run` | 否 |
+### 阶段 2：核心流程（MVP）
 
-## 8. 风险
+目标：实现完整的用户价值闭环（分享保存 → 碎片管理 → 裢路 CRUD → 学习模式）。
+
+| 任务 | 交付物 | 验证方式 | 依赖 | 状态 |
+|---|---|---|---|---|
+| P2-T1 | 分享保存弹窗（FR-001） | 功能测试 | P1-T4 | 待开始 |
+| P2-T2 | 碎片详情页（FR-002） | 功能测试 | P1-T4 | 待开始 |
+| P2-T3 | 裢路列表 + 创建编辑页（FR-003） | 功能测试 | P1-T4 | 待开始 |
+| P2-T4 | 裢路详情页（FR-004） | 功能测试 | P2-T3 | 待开始 |
+| P2-T5 | 裢路学习模式（FR-005） | 功能测试 | P2-T4 | 待开始 |
+| P2-T6 | 记录学习心得（FR-006）+ 打开原链接（FR-007） | 功能测试 | P2-T5 | 待开始 |
+| P2-T7 | 加入裢路选择器（FR-008） | 功能测试 | P2-T3 | 待开始 |
+
+#### P2-T1 详细任务：分享保存弹窗
+
+**路由**：`ShareSaveSheet`（Bottom Sheet，半屏）
+
+**验收标准**：
+- [ ] 骨架屏 + IP 加载动画 +「正在抓取标题与封面…」
+- [ ] 解析成功后显示：封面 + 标题 + 来源平台 + 时间
+- [ ] 解析失败时：保留 URL + 手动输入标题 +「仍要保存」
+- [ ] 单选：仅碎片 / 加入已有裢路 / 新建裢路
+- [ ] 标签 Chip 可编辑
+- [ ] 保存按钮：全宽粉，正常 / 禁用 / loading 三态
+- [ ] 保存成功后 Toast「已保存到链记」
+
+#### P2-T2 详细任务：碎片详情页
+
+**路由**：`/fragment/:id`
+
+**验收标准**：
+- [ ] Hero 封面 16:9 + 平台 Pill
+- [ ] 标题（3行）+ 简介（4行可展开）+ 标签 Chip + 原链接
+- [ ] 双 CTA：「打开原链接」（主）+「加入裢路」（次）
+- [ ] KPI 三格：打开次数 / 最近打开 / 掌握状态
+- [ ] 所属裢路列表（若有）+ 学习记录时间线
+- [ ] 吸底「+ 记录本次学习」
+- [ ] 右更多菜单：编辑 / 删除 / 复制链接
+
+#### P2-T3 详细任务：裢路列表 + 创建编辑页
+
+**路由**：`/chains` + `/chain/edit/:id?`
+
+**裢路列表验收标准**：
+- [ ] 统计条：总条数 + 总节点数
+- [ ] 排序下拉：最近更新 / 创建时间 / 进度
+- [ ] 裢路卡片：封面渐变 + 节点数角标 + 标题描述 + 彩虹进度条 + 迷你链可视化
+- [ ] + 新建按钮
+- [ ] 长按快捷菜单：编辑 / 分享 / 删除
+- [ ] 空态：IP「困困哒」+ 引导文案
+
+**创建/编辑页验收标准**：
+- [ ] 顶栏：取消 / 编辑裢路 / 保存
+- [ ] 封面颜色选择器：6 色圆形
+- [ ] 标题输入（1-30字）+ 简介 TextArea
+- [ ] 节点列表：序号①②③ + 封面 + 标题 + 拖拽手柄 + 删除
+- [ ] 节点间彩虹虚线连接
+- [ ] 节点说明（可选）
+- [ ] 底部添加：从收藏选择 / 粘贴链接
+- [ ] 校验：标题必填、节点≥2、节点≤50
+- [ ] 拖拽排序实时更新序号
+
+#### P2-T4 详细任务：裢路详情页
+
+**路由**：`/chain/:id`
+
+**验收标准**：
+- [ ] Hero：渐变封面 + 标题 + 简介 + 进度环（百分比）
+- [ ] 双 CTA：「继续学习」/「从头开始」（根据进度）+「编辑裢路」
+- [ ] 链路地图：竖向时间轴，节点间彩虹实线 + 链环
+- [ ] 节点行：序号圆（已学=实心粉/当前=脉冲/未学=空心）+ 封面 + 标题 + 状态 Pill
+- [ ] 当前节点高亮浅粉底
+- [ ] 底部数据：总学习次数 + 最近学习时间
+- [ ] 点击节点 → 碎片详情
+
+#### P2-T5 详细任务：裢路学习模式
+
+**路由**：`/chain/learn/:chainId`
+
+**验收标准**：
+- [ ] 全屏无 Tab Bar
+- [ ] 顶栏：退出（二次确认）+ 节点 N/M + 跳过本节
+- [ ] 彩虹进度条（4pt 全宽）
+- [ ] 当前节点：节标题 + 封面大图 + 平台 + 简介
+- [ ] 节点过渡说明卡片（若有）
+- [ ] 「打开原内容学习」：跳转外链，返回后保持状态
+- [ ] 掌握程度 Segmented：`未学` `初学` `复盘` `已掌握`
+- [ ] 「记录心得」+「下一节 →」
+- [ ] 最后一节完成 → confetti + IP 点赞 + 完成页
+- [ ] 退出时 Toast「进度已保存」
+
+#### P2-T6 详细任务：记录心得 + 打开原链接
+
+**记录心得 Modal**：
+- [ ] 显示当前节点/碎片名
+- [ ] TextArea：min 120pt，placeholder，500 字上限
+- [ ] 勾选「标记本节为已掌握」
+- [ ] 保存（空内容可保存）+ 跳过
+- [ ] 保存后写入时间线
+
+**打开原链接**：
+- [ ] url_launcher 跳转外部 APP/浏览器
+- [ ] 成功打开后 openCount +1
+- [ ] URL 失效时 Toast「链接已失效」
+
+#### P2-T7 详细任务：加入裢路选择器
+
+**路由**：Bottom Sheet Modal（覆盖碎片详情 / 编辑裢路）
+
+**验收标准**：
+- [ ] 半屏 Sheet，拖拽条
+- [ ] 「+ 新建裢路并加入」虚线按钮
+- [ ] 已有裢路列表：Radio + 封面 + 名 + 节点数
+- [ ] 插入位置：追加到末尾 / 选择位置
+- [ ] 确认按钮：全宽粉，未选时禁用
+- [ ] 成功后 Toast「已加入」+ 关闭
+
+### 阶段 3：增强体验
+
+目标：完善搜索、数据展示和个人中心。
+
+| 任务 | 交付物 | 验证方式 | 依赖 | 状态 |
+|---|---|---|---|---|
+| P3-T1 | 收藏首页完整实现（FR-009） | 手动验证 | P2-T2 | 待开始 |
+| P3-T2 | 学习首页完整实现（FR-010） | 手动验证 | P2-T5 | 待开始 |
+| P3-T3 | 全局搜索增强 | 手动验证 | P2-T2 | 待开始 |
+| P3-T4 | 本地存储加密/数据迁移 | 集成测试 | P1-T4 | 待开始 |
+
+### 阶段 4：分享闭环（P1）
+
+| 任务 | 交付物 | 验证方式 | 依赖 | 状态 |
+|---|---|---|---|---|
+| P4-T1 | 分享裢路预览 + 他人查看页 | 功能测试 | P2-T4 | 待开始 |
+
+### 阶段 5：加固与发布
+
+| 任务 | 交付物 | 验证方式 | 依赖 | 状态 |
+|---|---|---|---|---|
+| P5-T1 | 已知 bug 修复 + 回归检查 | 测试通过 | P2 全部 | 待开始 |
+| P5-T2 | 阶段级集成审查 | Stage 1 + Stage 2 | P5-T1 | 待开始 |
+| P5-T3 | 发布构建 + RELEASE.md | 构建产物可运行 | P5-T2 | 待开始 |
+
+---
+
+## 5. 代码规范
+
+### 5.1 命名规则
+
+| 类型 | 规则 | 示例 |
+|---|---|---|
+| 文件 | 小写下划线 | `fragment_repository.dart` |
+| 类 | 大驼峰 | `class FragmentModel` |
+| 枚举值 | 全小写下划线 | `LearnStatus.unlearned` |
+| 常量 | 全大写下划线 | `MAX_NODE_COUNT = 50` |
+| GetX Controller | `XxxController` | `FragmentController` |
+| 路由命名 | `/fragment/:id` | — |
+
+### 5.2 组件分层
+
+| 层级 | 规则 |
+|---|---|
+| `shared/widgets/` | 无状态展示组件，可在任意模块复用 |
+| `modules/xxx/` | 页面 + Controller，仅限本模块 |
+| `domain/models/` | 纯数据模型，无 UI 依赖 |
+| `infra/` | 网络 + Repository，无 UI 依赖 |
+
+### 5.3 禁止事项
+
+- **禁止**：在 `domain/models/` 中引入任何 UI 依赖（`flutter/material.dart`）
+- **禁止**：在 `infra/` 中直接使用 `GetX` 状态管理
+- **禁止**：在 Controller 中直接写业务逻辑，必须调用 Repository
+- **禁止**：提交带有 `TODO` / `FIXME` 的代码（除非有对应的 Issue）
+
+---
+
+## 6. 验证命令
+
+| 用途 | 命令 | 提交前必须 |
+|---|---|---|
+| 安装依赖 | `flutter pub get` | 否 |
+| 静态分析 | `flutter analyze lib/` | **是** |
+| 类型检查 | `dart analyze lib/` | 是 |
+| 单元测试 | `flutter test` | 是 |
+| iOS 模拟器构建 | `flutter build ios --simulator --no-codesign` | 是 |
+| 完整分析（含警告） | `flutter analyze lib/ --fatal-infos` | 是 |
+
+**当前分析状态**：`flutter analyze lib/` 应为 0 error。
+
+---
+
+## 7. 风险
 
 | 风险 | 影响 | 缓解措施 |
-| --- | --- | --- |
-| 产品模型缺失 | 在没有产品判断的情况下写代码 | 在 Product Spec 之前运行 product-model-builder。 |
-| 需求太模糊 | 返工 | 编码前运行 product-spec-builder。 |
-| 设计稿缺失 | UI 不一致 | 创建设计稿或记录替代方案。 |
-| 长上下文漂移 | 错误假设 | 每个阶段开始时重新读取文档。 |
+|---|---|---|
+| P1-T3 改造可能影响现有 Tab 功能 | 中 | 先备份，再改造，每次改完 `flutter analyze` |
+| 分享 Extension iOS 权限受限 | 高 | MVP 阶段先做 App 内粘贴链接作为兜底 |
+| Hive 迁移困难 | 中 | 数据模型变更时设计迁移脚本 |
+| 长上下文导致代码不一致 | 高 | 每个 Task 前重新读取 Product-Spec + Design-Brief |
 
-## 9. 变更记录
+---
+
+## 8. 变更记录
 
 | 日期 | 变更内容 | 原因 |
-| --- | --- | --- |
-| 2026-05-31 | lib/ 重构为 GetX + flutter_modular 分层 | 对齐 docs/参考工程/ 架构 |
-| TBD | 初始框架 | Harness 初始化 |
+|---|---|---|
+| 2026-05-31 | 文档全面填实（Product-Spec + Design-Brief + PRODUCT-MODEL） | 用户启动产品开发 |
+| 2026-05-31 | DEV-PLAN.md 全面重构，对齐产品需求和实际代码 | 文档和代码脱节 |

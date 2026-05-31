@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 const double lianjiDesignWidth = 853.0;
 
 /// Tab 栏区域高度（Apple 风格固定 pt）
-const double lianjiTabBarHeight = 52.0;
+const double lianjiTabBarHeight = 56.0;
 const double lianjiTabBarBottom = 8.0;
 const double lianjiHomeIndicatorBottom = 6.0;
 const double lianjiHomeIndicatorHeight = 5.0;

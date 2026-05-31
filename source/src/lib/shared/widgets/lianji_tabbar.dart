@@ -24,17 +24,17 @@ class LianjiTabBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.82),
+            color: Colors.white.withValues(alpha: 0.88),
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: const Color(0xFFE0E0E0)),
+            border: Border.all(color: const Color(0xFFE8E8ED)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.06),
-                blurRadius: 16,
+                blurRadius: 20,
                 offset: const Offset(0, -2),
               ),
             ],
@@ -42,6 +42,7 @@ class LianjiTabBar extends StatelessWidget {
           child: Row(
             children: List.generate(4, (index) {
               final active = currentIndex == index;
+              final tint = active ? LianjiTokens.pinkDeep : const Color(0xFF8E8E93);
               return Expanded(
                 child: Material(
                   color: Colors.transparent,
@@ -49,55 +50,36 @@ class LianjiTabBar extends StatelessWidget {
                     onTap: () => onTap(index),
                     borderRadius: BorderRadius.circular(20),
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      padding: const EdgeInsets.symmetric(vertical: 6),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
                         color: active
-                            ? const Color(0xFFFF6FA8).withValues(alpha: 0.18)
+                            ? LianjiTokens.pinkDeep.withValues(alpha: 0.14)
                             : Colors.transparent,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (index == 3)
-                            ClipOval(
-                              child: Image.asset(
-                                LianjiAssets.ipAvatar,
-                                width: 24,
-                                height: 24,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => LianjiHugeIcon(
-                                  'user',
-                                  size: 22,
-                                  color: active
-                                      ? LianjiTokens.pinkDeep
-                                      : const Color(0xFF9B95B8),
-                                ),
-                              ),
-                            )
-                          else
-                            LianjiHugeIcon(
-                              _icons[index],
-                              size: 22,
-                              color: active
-                                  ? LianjiTokens.pinkDeep
-                                  : const Color(0xFF9B95B8),
-                            ),
-                          const SizedBox(height: 2),
+                          LianjiHugeIcon(
+                            _icons[index],
+                            size: active ? 26 : 24,
+                            color: tint,
+                          ),
+                          const SizedBox(height: 4),
                           Text(
                             _labels[index],
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.lianjiCaption(
-                              color: active
-                                  ? LianjiTokens.pinkDeep
-                                  : const Color(0xFF9B95B8),
-                            ).copyWith(
-                              fontSize: 11,
-                              height: 1.1,
-                              fontWeight: FontWeight.w600,
+                            style: TextStyle(
+                              fontSize: LianjiTypography.caption,
+                              height: 1.15,
+                              letterSpacing: -0.08,
+                              fontWeight:
+                                  active ? FontWeight.w600 : FontWeight.w500,
+                              color: tint,
                             ),
                           ),
                         ],

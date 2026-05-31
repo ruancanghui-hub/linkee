@@ -49,8 +49,11 @@ class MineTab extends StatelessWidget {
       child: Row(
         children: [
           Container(
+            width: context.ls(120),
+            height: context.ls(120),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
+              color: LianjiTokens.pinkSoft,
               border: Border.all(color: Colors.white, width: context.ls(4)),
               boxShadow: [
                 BoxShadow(
@@ -60,12 +63,11 @@ class MineTab extends StatelessWidget {
                 ),
               ],
             ),
-            child: ClipOval(
-              child: Image.asset(
-                LianjiAssets.ipAvatar,
-                width: context.ls(120),
-                height: context.ls(120),
-                fit: BoxFit.cover,
+            child: Center(
+              child: LianjiHugeIcon(
+                'user',
+                size: context.ls(56),
+                color: LianjiTokens.pinkDeep,
               ),
             ),
           ),

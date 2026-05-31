@@ -1,7 +1,7 @@
-# 裢记 · 页面设计文档目录
+# 链记 · 页面设计文档目录
 
 > 核心心智：**碎片是点，裢路是线** — 把分享的链接整理成可学习、可复盘的完整笔记路线，并分享给他人。  
-> 设计规范：[《裢记》APP UI设计规范.md](../《裢记》APP UI设计规范.md)  
+> 设计规范：[《链记》APP UI设计规范.md](../《链记》APP UI设计规范.md)  
 > 全局画幅：**9:16 · 1080×1920** · Hugeicons 统一图标
 
 ---
@@ -38,7 +38,7 @@
 | 连成裢路 | 碎片详情 / 收藏列表 → 加入裢路 → 编辑裢路 → 保存 |
 | 自己学习 | 裢路详情 → 裢路学习模式 → 记录心得 |
 | 分享给别人 | 裢路详情 → 分享预览 → 生成链接/卡片 |
-| 别人查看 | 打开分享链接 → 他人查看裢路 → 可选「保存到我的裢记」 |
+| 别人查看 | 打开分享链接 → 他人查看裢路 → 可选「保存到我的链记」 |
 
 ---
 
@@ -65,7 +65,7 @@
 ## image2 通用后缀（每页文档末尾均有完整提示词）
 
 ```text
-mobile app UI, 9:16 vertical 1080x1920, Lianji 裢记 app, kawaii cute iOS style,
+mobile app UI, 9:16 vertical 1080x1920, Lianji 链记 app, kawaii cute iOS style,
 soft pink #FFB6C1 primary, warm cream background, SF Pro PingFang Chinese UI,
 Hugeicons stroke icons unified style, hamster IP mascot subtle, rounded cards 20pt,
 no watermark, ultra sharp, professional product design

@@ -13,5 +13,17 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     CalendarExportPlugin.register(engineBridge: engineBridge)
+    ShareBridgePlugin.register(engineBridge: engineBridge)
+  }
+
+  override func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+  ) -> Bool {
+    if let shareUrl = ShareBridgePlugin.extractShareUrl(from: url) {
+      ShareBridgePlugin.storePendingShareUrl(shareUrl)
+    }
+    return super.application(app, open: url, options: options)
   }
 }

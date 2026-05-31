@@ -22,11 +22,8 @@ class LianjiHugeIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = lianjiHugeIconData(name);
+    final icon = lianjiHugeIconData(name) ?? lianjiHugeIconFallback();
     final scaledSize = size;
-    if (icon == null) {
-      return Icon(Icons.circle_outlined, size: scaledSize, color: color);
-    }
     return HugeIcon(
       icon: icon,
       size: scaledSize,

@@ -60,13 +60,17 @@ dependencies:
   flutter_timezone: ^5.0.2
   tdesign_flutter: ^0.2.7
   google_fonts: ^6.2.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
   flutter_svg: ^2.0.17
   video_player: ^2.9.5
   add_2_calendar: ^3.0.1
   flutter_markdown: ^0.7.7+1
   in_app_purchase: ^3.2.3
-  home_widget: ^0.9.1
+  home_widget: ^0.8.1
   hugeicons: ^1.1.7
+  receive_sharing_intent: ^1.8.1
+  html: ^0.15.6
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-/* 裢记 iOS 骨架 — 页面交互 + Hugeicons 挂载 */
+/* 链记 iOS 骨架 — 页面交互 + Hugeicons 挂载 */
 (function () {
   if (window.HGI) HGI.mount();
 

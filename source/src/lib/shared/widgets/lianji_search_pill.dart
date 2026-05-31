@@ -44,14 +44,109 @@ class LianjiSearchPill extends StatelessWidget {
                 placeholder,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.lianjiBody(color: LianjiTokens.mutedLight),
+                style: TextStyle(
+                  fontSize: LianjiTypography.body,
+                  color: LianjiTokens.mutedLight,
+                ),
               ),
             ),
-            Container(width: 1, height: 20, color: const Color(0xFFE0E0E0)),
-            const SizedBox(width: 12),
-            const LianjiHugeIcon('scan', size: 20, color: Color(0xFF8F88AC)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 可输入的搜索框（搜索 Tab）
+class LianjiSearchField extends StatefulWidget {
+  const LianjiSearchField({
+    super.key,
+    required this.controller,
+    required this.focusNode,
+    required this.placeholder,
+    required this.onSubmitted,
+    required this.onClear,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final String placeholder;
+  final ValueChanged<String> onSubmitted;
+  final VoidCallback onClear;
+
+  @override
+  State<LianjiSearchField> createState() => _LianjiSearchFieldState();
+}
+
+class _LianjiSearchFieldState extends State<LianjiSearchField> {
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_onTextChanged);
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_onTextChanged);
+    super.dispose();
+  }
+
+  void _onTextChanged() => setState(() {});
+
+  @override
+  Widget build(BuildContext context) {
+    final hasText = widget.controller.text.isNotEmpty;
+    return Container(
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE0E0E0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          const LianjiHugeIcon('search', size: 20, color: Color(0xFF8F88AC)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: widget.controller,
+              focusNode: widget.focusNode,
+              textInputAction: TextInputAction.search,
+              onSubmitted: widget.onSubmitted,
+              style: TextStyle(
+                fontSize: LianjiTypography.body,
+                color: LianjiTokens.ink,
+              ),
+              decoration: InputDecoration(
+                hintText: widget.placeholder,
+                hintStyle: TextStyle(
+                  fontSize: LianjiTypography.body,
+                  color: LianjiTokens.mutedLight,
+                ),
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+            ),
+          ),
+          if (hasText)
+            LianjiPressable(
+              onTap: widget.onClear,
+              borderRadius: 12,
+              child: const Padding(
+                padding: EdgeInsets.all(4),
+                child: LianjiHugeIcon('close', size: 18, color: LianjiTokens.muted),
+              ),
+            ),
+        ],
       ),
     );
   }
