@@ -73,4 +73,7 @@ abstract final class LianjiAssets {
   static const ipTabSearch = 'assets/images/lianji/搜索.png';
   static const ipTabStudy = 'assets/images/lianji/学习.png';
   static const ipTabProfile = 'assets/images/lianji/我的.png';
+
+  /// 启动页全屏插画
+  static const launchImage = 'assets/images/lanuch.png';
 }

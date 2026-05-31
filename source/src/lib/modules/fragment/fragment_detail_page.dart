@@ -8,6 +8,7 @@ import '../../shared/utils/my_utils.dart';
 import '../../shared/widgets/lianji_fragment_cover.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../shared/widgets/lianji_pressable.dart';
+import '../../shared/widgets/study_note_sheet.dart';
 import '../../domain/models/fragment.dart';
 import '../../domain/models/study_session.dart';
 import 'fragment_detail_controller.dart';
@@ -396,6 +397,23 @@ class _BodySection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
+          Obx(() {
+            final f = c.fragment.value ?? fragment;
+            return LearnStatusSegmented(
+              value: f.learnStatus,
+              onChanged: c.updateLearnStatus,
+            );
+          }),
+          const SizedBox(height: 16),
+          _PrimaryButton(
+            label: '记录心得',
+            icon: 'edit',
+            onTap: () async {
+              final saved = await showStudyNoteSheet(context, fragment: fragment);
+              if (saved) await c.refresh();
+            },
+          ),
+          const SizedBox(height: 10),
           _PrimaryButton(
             label: '打开原链接',
             icon: 'external-link',

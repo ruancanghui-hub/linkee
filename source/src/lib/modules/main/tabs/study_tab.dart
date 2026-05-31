@@ -1,253 +1,132 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
+import 'package:get/get.dart';
 
+import '../../../core/services/study_stats_service.dart';
+import '../../../domain/models/learn_status.dart';
 import '../../../shared/theme/lianji_layout.dart';
 import '../../../shared/theme/lianji_tokens.dart';
 import '../../../shared/widgets/lianji_hero.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
+import '../../main/main_controller.dart';
+import 'study_controller.dart';
 
 /// 学习首页 Tab
-///
-/// 以链路学习为中心：展示进行中的链路、待续节点、学习数据。
-class StudyTab extends StatelessWidget {
+class StudyTab extends StatefulWidget {
   const StudyTab({super.key});
 
-  // TODO(P1-T4): 替换为真实数据
-  static const _inProgressChain = _InProgressChainData(
-    title: 'Python 入门路线',
-    subtitle: '把 Python 入门视频串成系统路线',
-    nodeCount: 8,
-    learnedCount: 3,
-    nextTitle: '第 4 节：变量与数据类型',
-    color: LianjiTokens.purple,
-  );
+  @override
+  State<StudyTab> createState() => _StudyTabState();
+}
 
-  static const _pendingNodes = [
-    _PendingNode('第 4 节', '变量与数据类型', 1),
-    _PendingNode('第 5 节', '条件与循环', 2),
-    _PendingNode('第 6 节', '函数基础', 3),
-  ];
+class _StudyTabState extends State<StudyTab> {
+  late final StudyController _c;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = Get.put(StudyController());
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: lianjiTabScrollPadding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const LianjiHeroSection(
-            title: '学习',
-            subtitle: '今天也来复习一下吧～',
-            imageAsset: LianjiAssets.ipTabStudy,
-          ),
-          SizedBox(height: 18),
-
-          // 进行中的链路大卡
-          _InProgressChainCard(data: _inProgressChain),
-          SizedBox(height: 18),
-
-          // KPI 四格
-          _KpiGrid(),
-          SizedBox(height: 18),
-
-          // 待续节点横向滚动
-          _PendingNodesSection(nodes: _pendingNodes),
-          SizedBox(height: 18),
-
-          // 学习记录时间线
-          _LearningTimeline(),
-          SizedBox(height: 24),
-        ],
-      ),
-    );
+    return Obx(() {
+      if (_c.isLoading.value && _c.dashboard.value == null) {
+        return const Center(
+          child: CircularProgressIndicator(color: LianjiTokens.pinkDeep),
+        );
+      }
+      final stats = _c.dashboard.value;
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          return RefreshIndicator(
+            onRefresh: _c.loadData,
+            color: LianjiTokens.pinkDeep,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              padding: lianjiTabScrollPadding,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const LianjiHeroSection(
+                      title: '学习',
+                      subtitle: '今天也来复习一下吧～',
+                      imageAsset: LianjiAssets.ipTabStudy,
+                    ),
+                    const SizedBox(height: 18),
+                    if (stats?.inProgressChain != null)
+                      _InProgressChainCard(data: stats!.inProgressChain!)
+                    else
+                      _EmptyChainHint(onGoHome: () => Get.find<MainController>().switchTab(0)),
+                    const SizedBox(height: 18),
+                    if (stats != null) _KpiGrid(stats: stats),
+                    const SizedBox(height: 18),
+                    if (stats != null && stats.pendingNodes.isNotEmpty)
+                      _PendingNodesSection(nodes: stats.pendingNodes),
+                    const SizedBox(height: 18),
+                    _LearningTimeline(entries: stats?.timeline ?? const []),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    });
   }
 }
 
-// ---------------------------------------------------------------------------
-// 数据模型
-// ---------------------------------------------------------------------------
+class _EmptyChainHint extends StatelessWidget {
+  const _EmptyChainHint({required this.onGoHome});
 
-class _InProgressChainData {
-  final String title;
-  final String subtitle;
-  final int nodeCount;
-  final int learnedCount;
-  final String nextTitle;
-  final Color color;
-
-  const _InProgressChainData({
-    required this.title,
-    required this.subtitle,
-    required this.nodeCount,
-    required this.learnedCount,
-    required this.nextTitle,
-    required this.color,
-  });
-
-  double get progress => nodeCount > 0 ? learnedCount / nodeCount : 0.0;
-}
-
-class _PendingNode {
-  final String label;
-  final String title;
-  final int index;
-
-  const _PendingNode(this.label, this.title, this.index);
-}
-
-// ---------------------------------------------------------------------------
-// 进行中的链路大卡
-// ---------------------------------------------------------------------------
-
-class _InProgressChainCard extends StatelessWidget {
-  const _InProgressChainCard({required this.data});
-
-  final _InProgressChainData data;
+  final VoidCallback onGoHome;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: context.lsSymmetric(horizontal: 20, vertical: 20),
+      width: double.infinity,
+      padding: context.lsSymmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [
-            data.color.withValues(alpha: 0.12),
-            data.color.withValues(alpha: 0.04),
-          ],
-        ),
+        color: Colors.white,
         borderRadius: context.lsRadius(LianjiTokens.radiusLg),
-        border: Border.all(color: data.color.withValues(alpha: 0.25)),
-        boxShadow: context.lsCardShadow(),
+        border: Border.all(color: LianjiTokens.stroke),
       ),
-      child: Row(
+      child: Column(
         children: [
-          // 封面
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              borderRadius: context.lsRadius(16),
-              gradient: LinearGradient(
-                colors: [
-                  data.color.withValues(alpha: 0.35),
-                  data.color.withValues(alpha: 0.15),
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: data.color.withValues(alpha: 0.2),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Center(
-              child: LianjiHugeIcon(
-                'link',
-                size: 36,
-                color: data.color.withValues(alpha: 0.9),
-              ),
+          const LianjiHugeIcon('route', size: 40, color: LianjiTokens.muted),
+          const SizedBox(height: 12),
+          Text(
+            '还没有进行中的链路',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: LianjiTokens.ink,
             ),
           ),
-          SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // 标签
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: data.color.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '进行中的链路',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: data.color,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  data.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: LianjiTokens.ink,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                // 进度条
-                Container(
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: data.color.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: data.progress,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: data.color,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '已学 ${data.learnedCount}/${data.nodeCount} · ${data.nextTitle}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: data.color,
-                  ),
-                ),
-              ],
-            ),
+          const SizedBox(height: 6),
+          Text(
+            '去收藏 Tab 创建链路，开始学习之旅',
+            style: TextStyle(fontSize: 14, color: LianjiTokens.muted),
           ),
-          SizedBox(width: 12),
-          // 继续走链按钮
+          const SizedBox(height: 16),
           LianjiPressable(
-            borderRadius: 24,
+            onTap: onGoHome,
+            borderRadius: 20,
             child: Container(
-              padding: context.lsSymmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
-                color: data.color,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: data.color.withValues(alpha: 0.35),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                color: LianjiTokens.pinkDeep,
+                borderRadius: BorderRadius.circular(20),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '继续',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                    ),
-                  ),
-                  SizedBox(width: 4),
-                  const LianjiHugeIcon('arrow-right-01', size: 16, color: Colors.white),
-                ],
+              child: const Text(
+                '去收藏',
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -257,22 +136,205 @@ class _InProgressChainCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// KPI 四格
-// ---------------------------------------------------------------------------
+class _InProgressChainCard extends StatelessWidget {
+  const _InProgressChainCard({required this.data});
+
+  final InProgressChainSummary data;
+
+  Color get color => Color(data.accentColor);
+
+  @override
+  Widget build(BuildContext context) {
+    return LianjiPressable(
+      onTap: () => Modular.to.pushNamed('/chain/${data.chainId}'),
+      borderRadius: LianjiTokens.radiusLg,
+      child: Container(
+        padding: context.lsSymmetric(horizontal: 20, vertical: 20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [
+              color.withValues(alpha: 0.12),
+              color.withValues(alpha: 0.04),
+            ],
+          ),
+          borderRadius: context.lsRadius(LianjiTokens.radiusLg),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
+          boxShadow: context.lsCardShadow(),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                borderRadius: context.lsRadius(16),
+                gradient: LinearGradient(
+                  colors: [
+                    color.withValues(alpha: 0.35),
+                    color.withValues(alpha: 0.15),
+                  ],
+                ),
+              ),
+              child: Center(
+                child: LianjiHugeIcon(
+                  'link',
+                  size: 36,
+                  color: color.withValues(alpha: 0.9),
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      '进行中的链路',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    data.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: LianjiTokens.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: LinearProgressIndicator(
+                      value: data.progress,
+                      minHeight: 4,
+                      backgroundColor: color.withValues(alpha: 0.2),
+                      color: color,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '已学 ${data.learnedCount}/${data.nodeCount} · ${data.nextTitle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            LianjiPressable(
+              onTap: () {
+                final q = data.nextNodeId != null ? '?nodeId=${data.nextNodeId}' : '';
+                Modular.to.pushNamed('/chain/learn/${data.chainId}$q');
+              },
+              borderRadius: 24,
+              child: Container(
+                padding: context.lsSymmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '继续',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    LianjiHugeIcon('arrow-right-01', size: 16, color: Colors.white),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _KpiGrid extends StatelessWidget {
+  const _KpiGrid({required this.stats});
+
+  final StudyDashboardStats stats;
+
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _KpiTile('总收藏', '28', '条碎片', 'book', LianjiTokens.pinkDeep, Color(0xFFFFF0F7))),
-        SizedBox(width: 10),
-        Expanded(child: _KpiTile('学习次数', '18', '次', 'timer', LianjiTokens.purple, const Color(0xFFF7F0FF))),
-        SizedBox(width: 10),
-        Expanded(child: _KpiTile('已掌握', '5', '条', 'check-circle', LianjiTokens.green, Color(0xFFDFF3DF))),
-        SizedBox(width: 10),
-        Expanded(child: _KpiTile('进行中', '2', '条链路', 'link', LianjiTokens.blue, Color(0xFFEDF6FF))),
+        Expanded(
+          child: _KpiTile(
+            '总收藏',
+            '${stats.totalFragments}',
+            '条碎片',
+            'book',
+            LianjiTokens.pinkDeep,
+            const Color(0xFFFFF0F7),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _KpiTile(
+            '学习次数',
+            '${stats.sessionCount}',
+            '次',
+            'timer',
+            LianjiTokens.purple,
+            const Color(0xFFF7F0FF),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _KpiTile(
+            '连续打卡',
+            '${stats.streakDays}',
+            '天',
+            'calendar',
+            LianjiTokens.green,
+            const Color(0xFFDFF3DF),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: LianjiPressable(
+            onTap: stats.inProgressChain != null
+                ? () => Modular.to.pushNamed('/chain/${stats.inProgressChain!.chainId}')
+                : null,
+            borderRadius: 16,
+            child: _KpiTile(
+              '进行中',
+              '${stats.inProgressChainCount}',
+              '条链路',
+              'link',
+              LianjiTokens.blue,
+              const Color(0xFFEDF6FF),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -308,7 +370,7 @@ class _KpiTile extends StatelessWidget {
             ),
             child: Center(child: LianjiHugeIcon(icon, size: 18, color: color)),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             label,
             textAlign: TextAlign.center,
@@ -343,45 +405,32 @@ class _KpiTile extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// 待续节点横向滚动
-// ---------------------------------------------------------------------------
-
 class _PendingNodesSection extends StatelessWidget {
   const _PendingNodesSection({required this.nodes});
 
-  final List<_PendingNode> nodes;
+  final List<PendingNodeSummary> nodes;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Text(
-            '待续节点',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: LianjiTokens.ink,
-            ),
+        Text(
+          '待续节点',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: LianjiTokens.ink,
           ),
         ),
+        const SizedBox(height: 12),
         SizedBox(
           height: 100,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: nodes.length,
-            separatorBuilder: (_, __) => SizedBox(width: 12),
-            itemBuilder: (context, i) {
-              final node = nodes[i];
-              return _PendingNodeCard(
-                label: node.label,
-                title: node.title,
-                index: node.index,
-              );
-            },
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, i) => _PendingNodeCard(node: nodes[i], index: i),
           ),
         ),
       ],
@@ -390,14 +439,9 @@ class _PendingNodesSection extends StatelessWidget {
 }
 
 class _PendingNodeCard extends StatelessWidget {
-  const _PendingNodeCard({
-    required this.label,
-    required this.title,
-    required this.index,
-  });
+  const _PendingNodeCard({required this.node, required this.index});
 
-  final String label;
-  final String title;
+  final PendingNodeSummary node;
   final int index;
 
   static const _colors = [
@@ -411,6 +455,9 @@ class _PendingNodeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LianjiPressable(
+      onTap: () => Modular.to.pushNamed(
+        '/chain/learn/${node.chainId}?nodeId=${node.nodeId}',
+      ),
       borderRadius: 16,
       child: Container(
         width: 160,
@@ -419,13 +466,6 @@ class _PendingNodeCard extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.25)),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.08),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -438,7 +478,7 @@ class _PendingNodeCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                label,
+                node.label,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -447,7 +487,7 @@ class _PendingNodeCard extends StatelessWidget {
               ),
             ),
             Text(
-              title,
+              node.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -456,18 +496,16 @@ class _PendingNodeCard extends StatelessWidget {
                 color: LianjiTokens.ink,
               ),
             ),
-            Row(
-              children: [
-                const Spacer(),
-                Text(
-                  '继续 ›',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                  ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                '继续 ›',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: color,
                 ),
-              ],
+              ),
             ),
           ],
         ),
@@ -476,208 +514,170 @@ class _PendingNodeCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// 学习记录时间线
-// ---------------------------------------------------------------------------
-
 class _LearningTimeline extends StatelessWidget {
+  const _LearningTimeline({required this.entries});
+
+  final List<StudyTimelineEntry> entries;
+
   @override
   Widget build(BuildContext context) {
     return _Panel(
       title: '学习记录',
       icon: 'book',
-      child: Column(
-        children: [
-          _TimelineRow(
-            icon: 'play',
-            iconBg: LianjiTokens.purple,
-            title: '学习了 3 个节点',
-            pill: '初学',
-            pillBg: const Color(0xFFEADCFF),
-            pillFg: const Color(0xFF8F55E9),
-            subtitle: '第 1-3 节：环境搭建与变量基础',
-            time: '今天 10:30',
-          ),
-          const SizedBox(height: 12),
-          _TimelineRow(
-            icon: 'refresh',
-            iconBg: LianjiTokens.orange,
-            title: '复盘了 2 个节点',
-            pill: '复盘',
-            pillBg: const Color(0xFFFFEAD8),
-            pillFg: const Color(0xFFF17616),
-            subtitle: '第 1 节：Python 环境搭建',
-            time: '昨天 19:45',
-          ),
-          const SizedBox(height: 12),
-          _TimelineRow(
-            icon: 'check-circle',
-            iconBg: LianjiTokens.green,
-            title: '掌握了 1 个节点',
-            pill: '已掌握',
-            pillBg: const Color(0xFFDFF3DF),
-            pillFg: const Color(0xFF3DA84A),
-            subtitle: 'Python 入门路线 · 第 1 节',
-            time: '05-28 20:20',
-          ),
-        ],
-      ),
+      child: entries.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                '暂无学习记录，走链或记录心得后会出现在这里',
+                style: TextStyle(fontSize: 14, color: LianjiTokens.muted),
+              ),
+            )
+          : Column(
+              children: [
+                for (var i = 0; i < entries.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 12),
+                  _TimelineRow(entry: entries[i], isLast: i == entries.length - 1),
+                ],
+              ],
+            ),
     );
   }
 }
 
 class _TimelineRow extends StatelessWidget {
-  const _TimelineRow({
-    required this.icon,
-    required this.iconBg,
-    required this.title,
-    required this.pill,
-    required this.pillBg,
-    required this.pillFg,
-    required this.subtitle,
-    required this.time,
-  });
+  const _TimelineRow({required this.entry, required this.isLast});
 
-  final String icon;
-  final Color iconBg;
-  final String title;
-  final String pill;
-  final Color pillBg;
-  final Color pillFg;
-  final String subtitle;
-  final String time;
+  final StudyTimelineEntry entry;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 时间线节点
-          Column(
-            children: [
-              Container(
-                width: 10,
-                height: 10,
-                margin: const EdgeInsets.only(top: 6),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: iconBg,
+    final style = _statusStyle(entry.status);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              margin: const EdgeInsets.only(top: 6),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: style.$1),
+            ),
+            if (!isLast)
+              Container(width: 2, height: 60, color: LianjiTokens.stroke),
+          ],
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: LianjiTokens.stroke),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: style.$1.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: LianjiHugeIcon(style.$2, size: 20, color: style.$1),
+                  ),
                 ),
-              ),
-              Container(
-                width: 2,
-                height: 60,
-                color: LianjiTokens.stroke,
-              ),
-            ],
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: LianjiTokens.stroke),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: iconBg.withValues(alpha: 0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: LianjiHugeIcon(icon, size: 20, color: iconBg),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                title,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: LianjiTokens.ink,
-                                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              entry.title,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: LianjiTokens.ink,
                               ),
                             ),
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: pillBg,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                pill,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: pillFg,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: LianjiTokens.muted,
                           ),
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: style.$3,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              entry.status.displayName,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: style.$4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        entry.subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 13, color: LianjiTokens.muted),
+                      ),
+                    ],
                   ),
-                  Text(
-                    time,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: LianjiTokens.mutedLight,
-                      fontWeight: FontWeight.w600,
-                    ),
+                ),
+                Text(
+                  _formatTime(entry.createdAt),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: LianjiTokens.mutedLight,
+                    fontWeight: FontWeight.w600,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
+  }
+
+  (Color, String, Color, Color) _statusStyle(LearnStatus s) {
+    switch (s) {
+      case LearnStatus.mastered:
+        return (LianjiTokens.green, 'check-circle', const Color(0xFFDFF3DF), const Color(0xFF3DA84A));
+      case LearnStatus.reviewing:
+        return (LianjiTokens.orange, 'refresh', const Color(0xFFFFEAD8), const Color(0xFFF17616));
+      case LearnStatus.learning:
+        return (LianjiTokens.purple, 'play', const Color(0xFFEADCFF), const Color(0xFF8F55E9));
+      case LearnStatus.unlearned:
+        return (LianjiTokens.muted, 'book', LianjiTokens.stroke, LianjiTokens.muted);
+    }
+  }
+
+  String _formatTime(DateTime dt) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(dt.year, dt.month, dt.day);
+    final hm = '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
+    if (day == today) return '今天 $hm';
+    final yesterday = today.subtract(const Duration(days: 1));
+    if (day == yesterday) return '昨天 $hm';
+    return '${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')} $hm';
   }
 }
 
-// ---------------------------------------------------------------------------
-// 通用 Panel
-// ---------------------------------------------------------------------------
-
 class _Panel extends StatelessWidget {
-  const _Panel({
-    required this.title,
-    required this.icon,
-    required this.child,
-  });
+  const _Panel({required this.title, required this.icon, required this.child});
 
   final String title;
   final String icon;
@@ -700,7 +700,7 @@ class _Panel extends StatelessWidget {
           Row(
             children: [
               LianjiHugeIcon(icon, size: 22, color: LianjiTokens.pinkDeep),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Text(
                 title,
                 style: TextStyle(

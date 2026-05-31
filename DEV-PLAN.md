@@ -18,9 +18,20 @@
 
 ## 1. 当前进度锚点
 
-当前阶段：阶段 1 · 基础搭建
-当前任务：P1-T2 核心数据模型（Fragment / Chain / ChainNode / StudySession）
-下一步操作：P1-T3 主界面骨架（收藏 Tab / 学习 Tab 增强）
+当前阶段：阶段 2 · 核心功能
+当前任务：P1-T3/T4 学习 Tab + 我的 Tab 真实数据接线
+下一步操作：P2 链路学习模式增强（完成屏动效、分享）
+
+### 2026-05-31 更新
+
+- ✅ `StudyStatsService`：聚合 Fragment/Chain/Session KPI、待续节点、时间线、近 7 日统计
+- ✅ `StudyController` + `study_tab.dart`：Hive 真实数据、空态、继续走链导航
+- ✅ `ChainLearnPage` + `/chain/learn/:id` 路由：逐节学习、掌握度、记录心得、完成屏
+- ✅ `StudyNoteSheet`：首次写入 `StudySession`，联动 Tab 刷新
+- ✅ `LocalProfileService` + `MineController` + `mine_tab.dart`：本地昵称/统计/图表/打卡
+- ✅ `LianjiProfileEditPage` / `LianjiSettingsPage`：资料编辑、反馈、隐私、关于、清缓存
+- ✅ 碎片详情：掌握度 Segmented + 记录心得入口
+- ✅ `study_stats_service_test.dart` 单元测试
 
 ---
 

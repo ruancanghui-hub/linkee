@@ -10,6 +10,7 @@ import '../../domain/repositories/chain_repository.dart';
 import '../../domain/repositories/study_session_repository.dart';
 import '../../core/services/incoming_share_coordinator.dart';
 import '../../core/services/link_metadata_service.dart';
+import '../../core/services/fragment_learn_service.dart';
 import '../../shared/utils/my_utils.dart';
 
 /// 碎片详情页 Controller
@@ -74,8 +75,7 @@ class FragmentDetailController extends GetxController {
   Future<void> updateLearnStatus(LearnStatus status) async {
     final f = fragment.value;
     if (f == null) return;
-    final updated = f.copyWith(learnStatus: status);
-    fragment.value = await _fragmentRepo.update(updated);
+    fragment.value = await Get.find<FragmentLearnService>().updateLearnStatus(f, status);
   }
 
   /// 复制链接

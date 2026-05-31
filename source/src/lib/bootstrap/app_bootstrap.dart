@@ -12,6 +12,9 @@ import '../domain/repositories/study_session_repository.dart';
 import '../infra/repositories/impl/hive_fragment_repository.dart';
 import '../infra/repositories/impl/hive_chain_repository.dart';
 import '../infra/repositories/impl/hive_study_session_repository.dart';
+import '../core/services/study_stats_service.dart';
+import '../core/services/fragment_learn_service.dart';
+import '../core/services/local_profile_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +40,18 @@ void _registerRepositories() {
   Get.put<FragmentRepository>(fragmentRepo, permanent: true);
   Get.put<ChainRepository>(chainRepo, permanent: true);
   Get.put<StudySessionRepository>(sessionRepo, permanent: true);
+
+  if (!Get.isRegistered<StudyStatsService>()) {
+    Get.put(StudyStatsService(), permanent: true);
+  }
+  if (!Get.isRegistered<FragmentLearnService>()) {
+    Get.put(FragmentLearnService(), permanent: true);
+  }
+  if (!Get.isRegistered<LocalProfileService>()) {
+    final profile = LocalProfileService();
+    Get.put(profile, permanent: true);
+    profile.ensureInitialized();
+  }
 }
 
 /// Hive 与 GetX 就绪后确保默认链路。
