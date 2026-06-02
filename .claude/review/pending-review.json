@@ -1,6 +1,6 @@
 {
   "review_required": true,
-  "updated_at": "2026-05-31T21:44:08",
+  "updated_at": "2026-06-02T22:05:51",
   "reason": "代码/配置文件已变更。请在停止前运行 code-review。",
   "files": [
     "source/src/pubspec.yaml",

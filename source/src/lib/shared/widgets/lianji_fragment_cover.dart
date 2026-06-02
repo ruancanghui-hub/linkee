@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/fragment.dart';
@@ -110,6 +112,7 @@ class LianjiFragmentCover extends StatelessWidget {
     this.backgroundColor,
     this.gradient,
     this.showIpOnFallback = false,
+    this.fallbackImagePath,
   });
 
   final String? coverUrl;
@@ -126,19 +129,30 @@ class LianjiFragmentCover extends StatelessWidget {
   final Color? backgroundColor;
   final Gradient? gradient;
   final bool showIpOnFallback;
+  /// 网络封面失败时的本地兜底图（如系统分享图片）
+  final String? fallbackImagePath;
 
   @override
   Widget build(BuildContext context) {
     final hasCover = coverUrl != null && coverUrl!.trim().isNotEmpty;
+    final hasFallbackImage =
+        fallbackImagePath != null && fallbackImagePath!.trim().isNotEmpty;
+    final cover = coverUrl?.trim() ?? '';
+    final useFileCover = hasCover && !_looksLikeRemoteUrl(cover);
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: SizedBox(
         width: width,
         height: height,
-        child: hasCover ? _networkCover() : _ipFallback(),
+        child: hasCover
+            ? (useFileCover ? _fileCover(cover) : _networkCover())
+            : (hasFallbackImage ? _fileCover(fallbackImagePath!.trim()) : _ipFallback()),
       ),
     );
   }
+
+  bool _looksLikeRemoteUrl(String value) =>
+      value.startsWith('http://') || value.startsWith('https://');
 
   Widget _networkCover() {
     final headers = <String, String>{};
@@ -151,11 +165,28 @@ class LianjiFragmentCover extends StatelessWidget {
       height: height,
       fit: BoxFit.cover,
       headers: headers.isEmpty ? null : headers,
-      errorBuilder: (_, __, ___) => _ipFallback(),
+      errorBuilder: (_, __, ___) {
+        final fallback = fallbackImagePath?.trim();
+        if (fallback != null && fallback.isNotEmpty) {
+          return _fileCover(fallback);
+        }
+        return _ipFallback();
+      },
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
         return _ipFallback();
       },
+    );
+  }
+
+  Widget _fileCover(String path) {
+    final file = File(path);
+    return Image.file(
+      file,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => _ipFallback(),
     );
   }
 

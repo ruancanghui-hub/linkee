@@ -25,6 +25,8 @@ class _SearchTabState extends State<SearchTab> {
   late final LianjiSearchController _sc;
   late final MainController _main;
   Worker? _pendingWorker;
+  Worker? _focusWorker;
+  Worker? _tabWorker;
 
   @override
   void initState() {
@@ -37,6 +39,8 @@ class _SearchTabState extends State<SearchTab> {
         _main.pendingSearchQuery.value = null;
       }
     });
+    _focusWorker = ever(_main.pendingSearchFocus, (_) => _tryFocusIfNeeded());
+    _tabWorker = ever(_main.currentIndex, (_) => _tryFocusIfNeeded());
     final pending = _main.pendingSearchQuery.value;
     if (pending != null && pending.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -44,13 +48,30 @@ class _SearchTabState extends State<SearchTab> {
         _main.pendingSearchQuery.value = null;
       });
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _tryFocusIfNeeded();
+    });
   }
 
   @override
   void dispose() {
     _pendingWorker?.dispose();
+    _focusWorker?.dispose();
+    _tabWorker?.dispose();
     Get.delete<LianjiSearchController>(tag: 'main_search');
     super.dispose();
+  }
+
+  void _tryFocusIfNeeded() {
+    if (!mounted) return;
+    if (!_main.pendingSearchFocus.value) return;
+    if (_main.currentIndex.value != 2) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      FocusScope.of(context).requestFocus(_sc.focusNode);
+      _main.pendingSearchFocus.value = false;
+    });
   }
 
   @override

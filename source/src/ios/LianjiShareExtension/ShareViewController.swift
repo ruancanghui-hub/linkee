@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 private let appGroupId = "group.com.nightelf.365till"
 private let pendingShareKey = "pending_share_url"
+private let pendingSharePayloadKey = "pending_share_payload"
 
 /// 链记 Share Extension：接收链接写入 App Group 并唤起主 App。
 class ShareViewController: UIViewController {
@@ -18,43 +19,96 @@ class ShareViewController: UIViewController {
     }
 
     let providers = extensionItem.attachments ?? []
-    for provider in providers {
-      if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
-        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { [weak self] item, _ in
-          DispatchQueue.main.async {
-            if let url = item as? URL {
-              self?.deliver(url.absoluteString)
-            } else {
-              self?.finish()
-            }
-          }
-        }
-        return
-      }
-      if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
-        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] item, _ in
-          DispatchQueue.main.async {
-            if let text = item as? String {
-              self?.deliver(text)
-            } else {
-              self?.finish()
-            }
-          }
-        }
-        return
-      }
-    }
-    finish()
-  }
-
-  private func deliver(_ text: String) {
-    guard let url = ShareViewController.extractUrl(from: text) else {
+    if providers.isEmpty {
       finish()
       return
     }
-    storePendingShareUrl(url)
-    if let encoded = url.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+
+    let group = DispatchGroup()
+    let lock = NSLock()
+    var capturedUrl: String?
+    var capturedText: String?
+    var capturedImagePath: String?
+
+    for provider in providers {
+      if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
+        group.enter()
+        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { item, _ in
+          defer { group.leave() }
+          if let value = item as? URL {
+            lock.lock()
+            if capturedUrl == nil {
+              capturedUrl = value.absoluteString
+            }
+            lock.unlock()
+          }
+        }
+      }
+
+      if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
+        group.enter()
+        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { item, _ in
+          defer { group.leave() }
+          if let value = item as? String, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            lock.lock()
+            if capturedText == nil {
+              capturedText = value
+            }
+            if capturedUrl == nil, let extracted = ShareViewController.extractUrl(from: value) {
+              capturedUrl = extracted
+            }
+            lock.unlock()
+          }
+        }
+      }
+
+      if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+        group.enter()
+        provider.loadItem(forTypeIdentifier: UTType.image.identifier, options: nil) { [weak self] item, _ in
+          defer { group.leave() }
+          guard let self else { return }
+          let copied = self.persistImage(item)
+          if let copiedPath = copied {
+            lock.lock()
+            if capturedImagePath == nil {
+              capturedImagePath = copiedPath
+            }
+            lock.unlock()
+          }
+        }
+      }
+    }
+
+    group.notify(queue: .main) { [weak self] in
+      self?.deliver(url: capturedUrl, text: capturedText, imagePath: capturedImagePath)
+    }
+  }
+
+  private func deliver(url: String?, text: String?, imagePath: String?) {
+    let normalizedUrl: String?
+    if let value = url?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty {
+      normalizedUrl = value
+    } else if let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      normalizedUrl = ShareViewController.extractUrl(from: text)
+    } else {
+      normalizedUrl = nil
+    }
+    let normalizedText = text?.trimmingCharacters(in: .whitespacesAndNewlines)
+    let normalizedImage = imagePath?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+    if normalizedUrl == nil &&
+        (normalizedText == nil || normalizedText!.isEmpty) &&
+        (normalizedImage == nil || normalizedImage!.isEmpty) {
+      finish()
+      return
+    }
+
+    storePendingPayload(url: normalizedUrl, text: normalizedText, imagePath: normalizedImage)
+    if let normalizedUrl,
+       let encoded = normalizedUrl.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
        let openUrl = URL(string: "lianji://share?url=\(encoded)") {
+      openHostApp(openUrl)
+    } else if let openUrl = URL(string: "lianji://share") {
       openHostApp(openUrl)
     }
     finish()
@@ -98,9 +152,61 @@ class ShareViewController: UIViewController {
     extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
   }
 
-  private func storePendingShareUrl(_ url: String) {
+  private func persistImage(_ item: NSSecureCoding?) -> String? {
+    if let fileUrl = item as? URL {
+      return copyImageToSharedContainer(from: fileUrl)
+    }
+    if let image = item as? UIImage {
+      return writeImageDataToSharedContainer(data: image.jpegData(compressionQuality: 0.92))
+    }
+    return nil
+  }
+
+  private func copyImageToSharedContainer(from fileUrl: URL) -> String? {
+    guard fileUrl.isFileURL else { return nil }
+    do {
+      let data = try Data(contentsOf: fileUrl)
+      return writeImageDataToSharedContainer(data: data)
+    } catch {
+      return nil
+    }
+  }
+
+  private func writeImageDataToSharedContainer(data: Data?) -> String? {
+    guard let data else { return nil }
+    guard let groupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else {
+      return nil
+    }
+    let sharedDir = groupUrl.appendingPathComponent("shared", isDirectory: true)
+    do {
+      try FileManager.default.createDirectory(
+        at: sharedDir,
+        withIntermediateDirectories: true,
+        attributes: nil
+      )
+      let filename = "share_\(Int(Date().timeIntervalSince1970 * 1000)).jpg"
+      let target = sharedDir.appendingPathComponent(filename)
+      try data.write(to: target, options: .atomic)
+      return target.path
+    } catch {
+      return nil
+    }
+  }
+
+  private func storePendingPayload(url: String?, text: String?, imagePath: String?) {
     guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
-    defaults.set(url, forKey: pendingShareKey)
+    var payload: [String: String] = [:]
+    if let url, !url.isEmpty {
+      payload["url"] = url
+      defaults.set(url, forKey: pendingShareKey)
+    }
+    if let text, !text.isEmpty { payload["text"] = text }
+    if let imagePath, !imagePath.isEmpty { payload["imagePath"] = imagePath }
+    guard !payload.isEmpty else { return }
+    if let data = try? JSONSerialization.data(withJSONObject: payload, options: []),
+       let raw = String(data: data, encoding: .utf8) {
+      defaults.set(raw, forKey: pendingSharePayloadKey)
+    }
     defaults.synchronize()
   }
 }

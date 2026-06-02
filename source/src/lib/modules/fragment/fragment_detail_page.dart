@@ -17,21 +17,41 @@ import 'fragment_detail_controller.dart';
 ///
 /// 展示单条碎片的完整信息与学习数据，
 /// 提供「打开原链」和「加入链路」两大核心动作。
-class FragmentDetailPage extends StatelessWidget {
+class FragmentDetailPage extends StatefulWidget {
   const FragmentDetailPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final c = Modular.get<FragmentDetailController>();
+  State<FragmentDetailPage> createState() => _FragmentDetailPageState();
+}
 
-    // 从路由参数获取 ID
+class _FragmentDetailPageState extends State<FragmentDetailPage> {
+  late final FragmentDetailController c;
+  String? _loadedFragmentId;
+
+  @override
+  void initState() {
+    super.initState();
+    c = Modular.get<FragmentDetailController>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadFromRouteIfNeeded();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadFromRouteIfNeeded();
+  }
+
+  void _loadFromRouteIfNeeded() {
     final fragmentId = Modular.args.params['id'] ?? '';
-    if (fragmentId.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        c.load(fragmentId);
-      });
-    }
+    if (fragmentId.isEmpty || fragmentId == _loadedFragmentId) return;
+    _loadedFragmentId = fragmentId;
+    c.load(fragmentId);
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       body: Obx(() {
