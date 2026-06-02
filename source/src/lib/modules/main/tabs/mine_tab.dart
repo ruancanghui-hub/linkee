@@ -14,6 +14,7 @@ import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
 import '../../profile/lianji_feedback_page.dart';
 import '../../profile/lianji_privacy_page.dart';
+import '../../legal/legal_documents_pages.dart';
 import '../../profile/lianji_profile_edit_page.dart';
 import 'mine_controller.dart';
 
@@ -338,6 +339,13 @@ class _MineTabState extends State<MineTab> {
                   MaterialPageRoute(builder: (_) => const LianjiFeedbackPage()),
                 );
               },
+            ),
+            _divider(),
+            _ListRow(
+              label: '用户协议',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const TermsOfServicePage()),
+              ),
             ),
             _divider(),
             _ListRow(

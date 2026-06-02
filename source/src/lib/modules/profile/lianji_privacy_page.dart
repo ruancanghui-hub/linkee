@@ -14,11 +14,16 @@ class LianjiPrivacyPolicyPage extends StatefulWidget {
 
 class _LianjiPrivacyPolicyPageState extends State<LianjiPrivacyPolicyPage> {
   late Future<String> _load;
+  Locale? _loadedLocale;
 
   @override
-  void initState() {
-    super.initState();
-    _load = rootBundle.loadString(LegalAssetPaths.privacyZh);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context);
+    if (_loadedLocale != locale) {
+      _loadedLocale = locale;
+      _load = rootBundle.loadString(LegalAssetPaths.privacyPath(locale));
+    }
   }
 
   @override
@@ -29,9 +34,11 @@ class _LianjiPrivacyPolicyPageState extends State<LianjiPrivacyPolicyPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: LianjiTokens.ink,
-        title: const Text(
-          '隐私政策',
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+        title: Text(
+          LegalAssetPaths.useChineseMarkdown(Localizations.localeOf(context))
+              ? '隐私政策'
+              : 'Privacy Policy',
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
         ),
       ),
       body: FutureBuilder<String>(

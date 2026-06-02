@@ -44,9 +44,16 @@ Lianji is a **local-first** app for saving links and building learning chains. C
 
 The App may use system share, in-app browser / URL opening, and network requests for link previews. Those services have their own policies. We do not sell your personal information.
 
-## 6. Your Rights
+## 6. Your Rights and Data Deletion
 
-You may edit or delete your data in the App, clear cache, or uninstall to remove all local data. Contact us via in-app Feedback.
+You may:
+
+- Edit or delete fragments, chains, and study records in the App
+- Clear cache under **Mine → Clear cache**
+- **Uninstall the App** to remove all local data on your device
+- Contact us via in-app Feedback
+
+**Deletion paths**: delete individual items in the App → clear cache → uninstall (removes all local data).
 
 ## 7. Children
 
@@ -58,7 +65,7 @@ We may update this policy. Material changes will be communicated in the App when
 
 ## 9. Contact
 
-Questions? Use **Feedback** in the App.
+Questions? Use **Feedback** in the App or email **ruancanghui@163.com**.
 
 ---
 

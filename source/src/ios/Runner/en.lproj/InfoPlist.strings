@@ -1,6 +1,2 @@
 /* Localized Info.plist - English */
-"CFBundleDisplayName" = "365 Till";
-"NSCalendarsUsageDescription" = "365 Till needs access to your calendar to save important dates and show them in the Calendar app.";
-"NSCalendarsWriteOnlyAccessUsageDescription" = "365 Till adds events to your calendar so you can view and get alerts for important dates. (Calendar write access is required on iOS 17 and later.)";
-"NSRemindersUsageDescription" = "365 Till needs access to Reminders to sync important dates to the Reminders app.";
-"NSUserNotificationsUsageDescription" = "365 Till sends notifications to remind you about your important dates.";
+"CFBundleDisplayName" = "LinKee";

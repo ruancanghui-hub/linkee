@@ -10,7 +10,6 @@ import '../../shared/widgets/lianji_cache_clear_dialog.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../shared/widgets/lianji_pressable.dart';
 import '../legal/legal_documents_pages.dart';
-import 'feedback_submit_page.dart';
 import 'lianji_profile_edit_page.dart';
 
 /// 链记设置页（本地优先，无登录依赖）
@@ -111,6 +110,15 @@ class _LianjiSettingsPageState extends State<LianjiSettingsPage> {
                 bg: LianjiTokens.greenSoft,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const PrivacyPolicyPage()),
+                ),
+              ),
+              _SettingsItem(
+                icon: 'book',
+                label: '用户协议',
+                color: LianjiTokens.blue,
+                bg: LianjiTokens.blueSoft,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const TermsOfServicePage()),
                 ),
               ),
             ],

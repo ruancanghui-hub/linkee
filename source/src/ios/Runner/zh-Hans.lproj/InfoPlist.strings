@@ -1,6 +1,2 @@
 /* Localized Info.plist - 简体中文 */
-"CFBundleDisplayName" = "365 Till";
-"NSCalendarsUsageDescription" = "365 Till 需要访问日历，以便将重要日期写入系统日历并在日历 App 中提醒。";
-"NSCalendarsWriteOnlyAccessUsageDescription" = "365 Till 需要向日历添加事件，以便在系统日历中查看与提醒重要日期。（iOS 17 起写入日历需单独说明）";
-"NSRemindersUsageDescription" = "365 Till 需要访问提醒事项，以便将重要日期同步到系统「提醒事项」应用。";
-"NSUserNotificationsUsageDescription" = "365 Till 需要向您发送重要日期的提醒通知。";
+"CFBundleDisplayName" = "链记";

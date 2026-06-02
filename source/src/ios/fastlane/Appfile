@@ -1,4 +1,4 @@
-app_identifier(ENV.fetch("IOS_BUNDLE_ID", "com.nightelf.365till"))
+app_identifier(ENV.fetch("IOS_BUNDLE_ID", "com.nightelf.linkee"))
 apple_id(ENV.fetch("FASTLANE_APPLE_ID", "bfqiwbifj@163.com"))
 team_id(ENV.fetch("IOS_TEAM_ID", "JH8478GAY6"))
 

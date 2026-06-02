@@ -102,7 +102,7 @@ bundle exec fastlane release  # 提交 App Store（默认不自动提交审核�
 
 ## 上架前检查（简要）
 
-- **权限**：Android 13+ 通知权限已在 [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml) 声明；iOS 日历/通知/提醒等用途说明见 [Info.plist](ios/Runner/Info.plist)，并已通过 [en.lproj / zh-Hans.lproj 的 InfoPlist.strings](ios/Runner/) 做中英本地化（系统弹窗不读 Flutter ARB）。提交 App Store 前请在 Xcode 归档检查 **Privacy** 与依赖自带的 Privacy Manifest（各 Pod 已可能包含清单）。详细自检见 [docs/APP_STORE_REVIEW_CHECKLIST.md](docs/APP_STORE_REVIEW_CHECKLIST.md)。
+- **权限**：Android 13+ 通知权限已在 [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml) 声明；iOS 日历/通知/提醒等用途说明见 [Info.plist](ios/Runner/Info.plist)，并已通过 [en.lproj / zh-Hans.lproj 的 InfoPlist.strings](ios/Runner/) 做中英本地化（系统弹窗不读 Flutter ARB）。提交 App Store 前请在 Xcode 归档检查 **Privacy** 与依赖自带的 Privacy Manifest（各 Pod 已可能包含清单）。详细自检见 [docs/APP_STORE_REVIEW_CHECKLIST.md](../../docs/APP_STORE_REVIEW_CHECKLIST.md)。
 - **合规**：设置内提供隐私政策、用户协议与意见反馈入口（[lib/modules/legal/legal_documents_pages.dart](lib/modules/legal/legal_documents_pages.dart)）；发布前请将反馈邮箱与正文替换为正式内容，并准备商店隐私问卷（若使用 Supabase 同步账号与事件数据）。
 - **构建**：`flutter build apk` / `flutter build appbundle` / `flutter build ipa`；生产环境勿将 `service_role` 写入客户端。
 - **真机**：验证本地通知调度、点击通知进入详情、冷启动、关闭通知总开关后不再响铃。

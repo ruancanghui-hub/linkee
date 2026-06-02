@@ -22,18 +22,25 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.nightelf.lianji</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lianji</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCalendarsUsageDescription</key>
-	<string>链记需要访问日历以导出学习提醒（可选）。</string>
-	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>链记可将学习提醒写入系统日历（可选）。</string>
-	<key>NSRemindersUsageDescription</key>
-	<string>链记需要访问提醒事项以同步学习提醒（可选）。</string>
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>链记会发送学习提醒通知。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -73,19 +80,6 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.nightelf.lianji</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>lianji</string>
-			</array>
-		</dict>
 	</array>
 </dict>
 </plist>
