@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -47,7 +48,22 @@ class LinkMetadataService {
   /// 将 OG 相对路径转为绝对 URL（//cdn、/path/img.jpg 等）
   static String? absolutizeImageUrl(String? imageUrl, String pageUrl) {
     if (imageUrl == null || imageUrl.trim().isEmpty) return null;
-    final trimmed = imageUrl.trim();
+    var trimmed = imageUrl.trim();
+
+    // 去掉 B站特有的图片后缀参数（如 @100w_100h_1c.png）
+    // 支持 b23.tv 短链接和完整 bilibili 链接
+    // 也检查图片 URL 本身是否来自 B站 CDN
+    if (trimmed.contains('@') &&
+        (pageUrl.contains('bilibili') ||
+            pageUrl.contains('hdslb') ||
+            pageUrl.contains('b23.tv') ||
+            trimmed.contains('hdslb.com'))) {
+      final atIndex = trimmed.lastIndexOf('@');
+      if (atIndex > 0) {
+        trimmed = trimmed.substring(0, atIndex);
+      }
+    }
+
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       return trimmed;
     }
@@ -63,11 +79,14 @@ class LinkMetadataService {
   }
 
   Future<LinkMetadata> resolve(String url) async {
+    debugPrint('LinkMetadataService.resolve: url=$url');
     final platform = Platform.fromUrl(url);
     final client = await _resolveClientOg(url, platform);
+    debugPrint('LinkMetadataService: client result - title=${client?.title}, coverUrl=${client?.coverUrl}');
     if (client != null && client.title.isNotEmpty) return client;
 
     final server = await _resolveSupabase(url, platform);
+    debugPrint('LinkMetadataService: server result - title=${server?.title}, coverUrl=${server?.coverUrl}');
     if (server != null && server.title.isNotEmpty) return server;
 
     return LinkMetadata(
@@ -84,6 +103,7 @@ class LinkMetadataService {
         options: Options(responseType: ResponseType.plain, validateStatus: (s) => s != null && s < 500),
       );
       final body = res.data;
+      debugPrint('LinkMetadataService: HTTP response status=${res.statusCode}, body length=${body?.length ?? 0}');
       if (body == null || body.isEmpty) return null;
       final doc = html_parser.parse(body);
       String? meta(String property) {
@@ -97,7 +117,9 @@ class LinkMetadataService {
           doc.querySelector('title')?.text.trim();
       final description = meta('og:description') ?? meta('twitter:description') ?? meta('description');
       final coverRaw = meta('og:image') ?? meta('twitter:image');
+      debugPrint('LinkMetadataService: raw meta - title=$title, coverRaw=$coverRaw');
       final cover = absolutizeImageUrl(coverRaw, url);
+      debugPrint('LinkMetadataService: absolutized cover=$cover');
 
       if (title == null || title.isEmpty) return null;
       return LinkMetadata(

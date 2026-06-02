@@ -109,6 +109,7 @@ class ShareSaveController extends GetxController {
       }
 
       final meta = await _metadata.resolve(url.value);
+      debugPrint('ShareSaveController: meta resolved - title=${meta.title}, coverUrl=${meta.coverUrl}, platform=${meta.platform}');
       final mergedDescription = [
         meta.description?.trim() ?? '',
         sourceText.value.trim(),
@@ -122,6 +123,7 @@ class ShareSaveController extends GetxController {
         platform: meta.platform,
         tags: [_inferTag(url.value, meta.platform)],
       );
+      debugPrint('ShareSaveController: fragment created - coverUrl=${fragment.coverUrl}, sourceImagePath=${sourceImagePath.value}');
 
       parsedFragment.value = fragment;
       editTitle.value = fragment.title;

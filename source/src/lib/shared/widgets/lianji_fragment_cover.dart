@@ -155,28 +155,53 @@ class LianjiFragmentCover extends StatelessWidget {
       value.startsWith('http://') || value.startsWith('https://');
 
   Widget _networkCover() {
-    final headers = <String, String>{};
-    if (referer != null && referer!.trim().isNotEmpty) {
-      headers['Referer'] = referer!.trim();
-    }
-    return Image.network(
-      coverUrl!,
+    final headers = _buildImageHeaders();
+    return _RetryNetworkCover(
+      imageUrl: coverUrl!,
+      headers: headers,
       width: width,
       height: height,
-      fit: BoxFit.cover,
-      headers: headers.isEmpty ? null : headers,
-      errorBuilder: (_, __, ___) {
+      placeholder: _ipFallback(),
+      fallback: () {
         final fallback = fallbackImagePath?.trim();
         if (fallback != null && fallback.isNotEmpty) {
           return _fileCover(fallback);
         }
         return _ipFallback();
       },
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return _ipFallback();
-      },
     );
+  }
+
+  Map<String, String>? _buildImageHeaders() {
+    final cover = coverUrl?.trim() ?? '';
+    if (cover.isEmpty) return null;
+
+    final headers = <String, String>{};
+    final ref = referer?.trim() ?? '';
+    if (ref.isNotEmpty) {
+      headers['Referer'] = _normalizeReferer(cover, ref);
+    } else {
+      final host = Uri.tryParse(cover)?.host.toLowerCase() ?? '';
+      // B站封面图在部分设备/网络下需要可接受的 Referer
+      if (host.contains('hdslb.com')) {
+        headers['Referer'] = 'https://www.bilibili.com';
+      }
+    }
+    headers['User-Agent'] =
+        'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Mobile Safari/537.36';
+    headers['Accept'] = 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8';
+    return headers.isEmpty ? null : headers;
+  }
+
+  String _normalizeReferer(String imageUrl, String currentReferer) {
+    final imageHost = Uri.tryParse(imageUrl)?.host.toLowerCase() ?? '';
+    final refererHost = Uri.tryParse(currentReferer)?.host.toLowerCase() ?? '';
+    if (imageHost.contains('hdslb.com')) {
+      if (refererHost.contains('b23.tv') || refererHost.isEmpty) {
+        return 'https://www.bilibili.com';
+      }
+    }
+    return currentReferer;
   }
 
   Widget _fileCover(String path) {
@@ -206,6 +231,66 @@ class LianjiFragmentCover extends StatelessWidget {
       seedKey: seedKey ?? referer,
       imageScale: _fallbackIpScale,
       showIp: showIpOnFallback,
+    );
+  }
+}
+
+class _RetryNetworkCover extends StatefulWidget {
+  const _RetryNetworkCover({
+    required this.imageUrl,
+    required this.headers,
+    required this.width,
+    required this.height,
+    required this.placeholder,
+    required this.fallback,
+  });
+
+  final String imageUrl;
+  final Map<String, String>? headers;
+  final double width;
+  final double height;
+  final Widget placeholder;
+  final Widget Function() fallback;
+
+  @override
+  State<_RetryNetworkCover> createState() => _RetryNetworkCoverState();
+}
+
+class _RetryNetworkCoverState extends State<_RetryNetworkCover> {
+  int _attempt = 0;
+  bool _finalFailed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_finalFailed) return widget.fallback();
+
+    final url = _attempt == 0
+        ? widget.imageUrl
+        : '${widget.imageUrl}${widget.imageUrl.contains('?') ? '&' : '?'}retry=$_attempt';
+
+    return Image.network(
+      url,
+      width: widget.width,
+      height: widget.height,
+      fit: BoxFit.cover,
+      headers: widget.headers,
+      gaplessPlayback: true,
+      frameBuilder: (context, child, frame, _) {
+        if (frame == null) return widget.placeholder;
+        return child;
+      },
+      errorBuilder: (context, error, stack) {
+        if (_attempt < 1) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _attempt += 1);
+          });
+          return widget.placeholder;
+        }
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _finalFailed = true);
+        });
+        return widget.placeholder;
+      },
     );
   }
 }
