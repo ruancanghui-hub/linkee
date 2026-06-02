@@ -71,7 +71,6 @@ class MineController extends GetxController {
     final ok = await _checkIn.checkInToday();
     if (ok) {
       await _loadCheckIn();
-      dashboard.value = await _stats.loadDashboard();
       MyUtils.showToast('签到成功 · 连续 ${checkInStreak.value} 天');
     } else if (_checkIn.state.checkedInToday) {
       MyUtils.showToast('今日已签到');
