@@ -5,6 +5,7 @@ import '../../core/services/default_chain_service.dart';
 import '../../core/services/image_ocr_service.dart';
 import '../../core/services/incoming_share_coordinator.dart';
 import '../../core/services/link_metadata_service.dart';
+import '../../core/services/share_image_store.dart';
 import '../../domain/models/chain.dart';
 import '../../domain/models/chain_node.dart';
 import '../../domain/models/fragment.dart';
@@ -20,17 +21,20 @@ class ShareSaveController extends GetxController {
     LinkMetadataService? metadataService,
     DefaultChainService? defaultChainService,
     ImageOcrService? imageOcrService,
+    ShareImageStore? shareImageStore,
   })  : _fragmentRepo = fragmentRepo ?? Get.find<FragmentRepository>(),
         _chainRepo = chainRepo ?? Get.find<ChainRepository>(),
         _metadata = metadataService ?? LinkMetadataService(),
         _defaultChain = defaultChainService ?? DefaultChainService(),
-        _imageOcr = imageOcrService ?? ImageOcrService();
+        _imageOcr = imageOcrService ?? ImageOcrService(),
+        _shareImageStore = shareImageStore ?? ShareImageStore();
 
   final FragmentRepository _fragmentRepo;
   final ChainRepository _chainRepo;
   final LinkMetadataService _metadata;
   final DefaultChainService _defaultChain;
   final ImageOcrService _imageOcr;
+  final ShareImageStore _shareImageStore;
 
   final url = ''.obs;
   final parseState = ParseState.loading.obs;
@@ -119,7 +123,7 @@ class ShareSaveController extends GetxController {
         url: url.value,
         title: meta.title,
         description: mergedDescription.isEmpty ? null : mergedDescription,
-        coverUrl: meta.coverUrl ?? (sourceImagePath.value.trim().isNotEmpty ? sourceImagePath.value.trim() : null),
+        coverUrl: meta.coverUrl,
         platform: meta.platform,
         tags: [_inferTag(url.value, meta.platform)],
       );
@@ -181,9 +185,6 @@ class ShareSaveController extends GetxController {
         url: '',
         title: normalizedTitle,
         description: descText.isEmpty ? null : descText,
-        coverUrl: sourceImagePath.value.trim().isEmpty
-            ? null
-            : sourceImagePath.value.trim(),
         platform: Platform.other,
         tags: const ['图片识别'],
       );
@@ -201,17 +202,21 @@ class ShareSaveController extends GetxController {
 
   String _inferTag(String url, Platform platform) {
     if (url.contains('bilibili')) return '视频';
+    if (url.contains('kuaishou')) return '视频';
     if (url.contains('zhihu') || url.contains('weixin')) return '知识';
     if (url.contains('weibo')) return '资讯';
     return platform.displayName;
   }
 
-  Fragment _buildFragmentForSave() {
+  Future<Fragment> _buildFragmentForSave() async {
     final base = parsedFragment.value;
     final title = editTitle.value.trim().isNotEmpty
         ? editTitle.value.trim()
         : (base?.title ?? LinkMetadataService.fallbackTitleFor(url.value));
     final desc = editDescription.value.trim();
+    final localCover = await _shareImageStore.persistIfNeeded(
+      sourceImagePath.value.trim().isNotEmpty ? sourceImagePath.value : null,
+    );
     return Fragment.create(
       url: url.value.trim().isEmpty
           ? 'local://share/${DateTime.now().millisecondsSinceEpoch}'
@@ -219,6 +224,7 @@ class ShareSaveController extends GetxController {
       title: title,
       description: desc.isEmpty ? base?.description : desc,
       coverUrl: base?.coverUrl,
+      localCoverPath: localCover,
       platform: url.value.trim().isEmpty
           ? Platform.other
           : Platform.fromUrl(url.value),
@@ -264,7 +270,7 @@ class ShareSaveController extends GetxController {
           existingFragment.value != null) {
         fragment = existingFragment.value!;
       } else {
-        fragment = _buildFragmentForSave();
+        fragment = await _buildFragmentForSave();
         if (fragment.title.isEmpty) {
           errorMessage.value = '标题不能为空';
           return false;

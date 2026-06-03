@@ -425,7 +425,7 @@ class _PendingNodesSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 100,
+          height: 118,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: nodes.length,
@@ -469,7 +469,7 @@ class _PendingNodeCard extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -486,6 +486,7 @@ class _PendingNodeCard extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 8),
             Text(
               node.title,
               maxLines: 2,
@@ -493,9 +494,11 @@ class _PendingNodeCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
+                height: 1.25,
                 color: LianjiTokens.ink,
               ),
             ),
+            const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerRight,
               child: Text(

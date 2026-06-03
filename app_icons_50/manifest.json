@@ -1,0 +1,763 @@
+{
+  "items": [
+    {
+      "index": 1,
+      "name": "微信",
+      "searchTerm": "微信",
+      "file": "01_微信.png",
+      "matchedTrackName": "微信",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.xin",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/0c/0d/350c0d91-c626-170f-0ed0-62e58ff2b5e8/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BE%AE%E4%BF%A1/id414478124?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 2,
+      "name": "QQ",
+      "searchTerm": "QQ",
+      "file": "02_QQ.png",
+      "matchedTrackName": "QQ",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.mqq",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/72/1b/79721b98-5e6c-dc3d-87d4-1fe1afb84f30/AppIcon-1-0-1x_U007epad-0-1-0-sRGB-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/qq/id444934666?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 3,
+      "name": "微博",
+      "searchTerm": "微博",
+      "file": "03_微博.png",
+      "matchedTrackName": "微博",
+      "sellerName": "SINA Corporation",
+      "bundleId": "com.sina.weibo",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/32/b0/c232b0e6-8c88-6ef5-3c6d-f32705a0b628/WeiboAppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BE%AE%E5%8D%9A/id350962117?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 4,
+      "name": "小红书",
+      "searchTerm": "小红书",
+      "file": "04_小红书.png",
+      "matchedTrackName": "小红书 – 世界杯直播",
+      "sellerName": "Xingin Information Technology (Shanghai) Co., Ltd",
+      "bundleId": "com.xingin.discover",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/28/82/19288238-556b-cc63-5ab5-d2ac00cd9bfd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E4%B8%96%E7%95%8C%E6%9D%AF%E7%9B%B4%E6%92%AD/id741292507?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 5,
+      "name": "企业微信",
+      "searchTerm": "企业微信",
+      "file": "05_企业微信.png",
+      "matchedTrackName": "企业微信",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.ww",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/f3/e1/6ef3e177-d47c-f550-cd1d-2d68d7cac114/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1/id1087897068?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 6,
+      "name": "钉钉",
+      "searchTerm": "钉钉",
+      "file": "06_钉钉.png",
+      "matchedTrackName": "钉钉",
+      "sellerName": "DingTalk Technology Co., Ltd.",
+      "bundleId": "com.laiwang.DingTalk",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/fc/02/7efc0230-aadd-292b-f6ef-303e9559aa5d/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%92%89%E9%92%89/id930368978?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 7,
+      "name": "B站",
+      "searchTerm": "哔哩哔哩",
+      "file": "07_B站.png",
+      "matchedTrackName": "哔哩哔哩-弹幕番剧直播高清视频",
+      "sellerName": "Shanghai Bilibili Animation Co.,Ltd",
+      "bundleId": "tv.danmaku.bilianime",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/09/6b/99/096b99b9-8b4d-6870-ca2e-ae7d4ddac553/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9-%E5%BC%B9%E5%B9%95%E7%95%AA%E5%89%A7%E7%9B%B4%E6%92%AD%E9%AB%98%E6%B8%85%E8%A7%86%E9%A2%91/id736536022?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 8,
+      "name": "支付宝",
+      "searchTerm": "支付宝",
+      "file": "08_支付宝.png",
+      "matchedTrackName": "支付宝-便捷生活，一点就好",
+      "sellerName": "Alipay (Hangzhou) Technology Co., Ltd.",
+      "bundleId": "com.alipay.iphoneclient",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/72/62/01726230-bad7-13cd-0591-fe45b4effe9e/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%94%AF%E4%BB%98%E5%AE%9D-%E4%BE%BF%E6%8D%B7%E7%94%9F%E6%B4%BB-%E4%B8%80%E7%82%B9%E5%B0%B1%E5%A5%BD/id333206289?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 9,
+      "name": "微信（含支付）",
+      "searchTerm": "微信",
+      "file": "09_微信（含支付）.png",
+      "matchedTrackName": "微信",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.xin",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/0c/0d/350c0d91-c626-170f-0ed0-62e58ff2b5e8/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BE%AE%E4%BF%A1/id414478124?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 10,
+      "name": "个人所得税",
+      "searchTerm": "个人所得税",
+      "file": "10_个人所得税.png",
+      "matchedTrackName": "个人所得税",
+      "sellerName": "State Administration of Taxation",
+      "bundleId": "cn.gov.tax.its",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/3f/17/183f171c-8faa-7ce7-0de6-523aa76722ca/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E4%B8%AA%E4%BA%BA%E6%89%80%E5%BE%97%E7%A8%8E/id1436002627?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 11,
+      "name": "淘宝",
+      "searchTerm": "淘宝",
+      "file": "11_淘宝.png",
+      "matchedTrackName": "淘宝-万能的淘宝！",
+      "sellerName": "Zhejiang Taobao Network Co.,Ltd",
+      "bundleId": "com.taobao.taobao4iphone",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/8f/f6/c08ff63d-7563-87f3-80e6-c458351997a4/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%B7%98%E5%AE%9D-%E4%B8%87%E8%83%BD%E7%9A%84%E6%B7%98%E5%AE%9D/id387682726?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "淘宝"
+    },
+    {
+      "index": 12,
+      "name": "拼多多",
+      "searchTerm": "拼多多",
+      "file": "12_拼多多.png",
+      "matchedTrackName": "拼多多 - 多多买菜，百亿补贴",
+      "sellerName": "Shanghai Xunmeng Information Technology Co., Ltd.",
+      "bundleId": "com.xunmeng.pinduoduo",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2d/7d/74/2d7d7407-bb9e-d852-6510-d4ef9aa34784/AppIcon-1x_U007emarketing-0-8-0-0-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%8B%BC%E5%A4%9A%E5%A4%9A-%E5%A4%9A%E5%A4%9A%E4%B9%B0%E8%8F%9C-%E7%99%BE%E4%BA%BF%E8%A1%A5%E8%B4%B4/id1044283059?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 13,
+      "name": "京东",
+      "searchTerm": "京东",
+      "file": "13_京东.png",
+      "matchedTrackName": "京东-又好又便宜",
+      "sellerName": "Beijing Jingdong Century Trading Co., Ltd.",
+      "bundleId": "com.360buy.jdmobile",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/c1/cb/42c1cb33-ec3e-08f8-af0d-c668c7521937/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E4%BA%AC%E4%B8%9C-%E5%8F%88%E5%A5%BD%E5%8F%88%E4%BE%BF%E5%AE%9C/id414245413?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 14,
+      "name": "闲鱼",
+      "searchTerm": "闲鱼",
+      "file": "14_闲鱼.png",
+      "matchedTrackName": "闲鱼 - 上闲鱼，赚一笔 !",
+      "sellerName": "Zhejiang Alibaba Xianyu Network Technology Co., Ltd.",
+      "bundleId": "com.taobao.fleamarket",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/de/58/6cde586c-f202-ef63-956c-7e36109222a3/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%97%B2%E9%B1%BC-%E4%B8%8A%E9%97%B2%E9%B1%BC-%E8%B5%9A%E4%B8%80%E7%AC%94/id510909506?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 15,
+      "name": "唯品会",
+      "searchTerm": "唯品会",
+      "file": "15_唯品会.png",
+      "matchedTrackName": "唯品会",
+      "sellerName": "Guangzhou Vipshop E-Commerce Co.,Ltd.",
+      "bundleId": "com.vipshop.iphone",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/30/de/9230debe-35ed-f880-0ebe-d32a6bcfa0a3/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%94%AF%E5%93%81%E4%BC%9A/id417200582?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 16,
+      "name": "得物",
+      "searchTerm": "得物",
+      "file": "16_得物.png",
+      "matchedTrackName": "得物 - 得到美好事物",
+      "sellerName": "Shanghai Dewu Information Group Co., Ltd.",
+      "bundleId": "com.siwuai.duapp",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/15/04/49/150449d3-6d19-c766-69ed-5504b63bb543/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BE%97%E7%89%A9-%E5%BE%97%E5%88%B0%E7%BE%8E%E5%A5%BD%E4%BA%8B%E7%89%A9/id1012871328?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 17,
+      "name": "美团优选",
+      "searchTerm": "美团优选",
+      "file": "17_美团优选.png",
+      "matchedTrackName": "美团-问美团，都安排",
+      "sellerName": "Sankuai Technology Co., Ltd.",
+      "bundleId": "com.meituan.imeituan",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/69/0b/79690b17-eebd-2863-8ac6-f3753c6b6a69/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%BE%8E%E5%9B%A2-%E9%97%AE%E7%BE%8E%E5%9B%A2-%E9%83%BD%E5%AE%89%E6%8E%92/id423084029?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "美团优选：App Store 未找到独立 iOS 应用，使用美团官方图标"
+    },
+    {
+      "index": 18,
+      "name": "抖音",
+      "searchTerm": "抖音",
+      "file": "18_抖音.png",
+      "matchedTrackName": "抖音",
+      "sellerName": "Beijing Douyin Technology Co., Ltd.",
+      "bundleId": "com.ss.iphone.ugc.Aweme",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/f2/44/c0f244ff-77c1-f5c7-f230-c3795d0f731b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%8A%96%E9%9F%B3/id1142110895?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 19,
+      "name": "抖音极速版",
+      "searchTerm": "抖音极速版",
+      "file": "19_抖音极速版.png",
+      "matchedTrackName": "抖音极速版",
+      "sellerName": "Beijing Douyin Technology Co., Ltd.",
+      "bundleId": "com.ss.iphone.ugc.aweme.lite",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/2a/4e/622a4eff-5fcf-a6d5-31f1-860571049009/AppIcon_Lite-0-0-1x_U007emarketing-0-0-0-7-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%8A%96%E9%9F%B3%E6%9E%81%E9%80%9F%E7%89%88/id1477031443?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 20,
+      "name": "快手",
+      "searchTerm": "快手",
+      "file": "20_快手.png",
+      "matchedTrackName": "快手",
+      "sellerName": "Beijing Kwai Technology Co., Ltd.",
+      "bundleId": "com.jiangjia.gif",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/12/36/91123665-9ee4-a87c-8ab6-d7220d07b9ca/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BF%AB%E6%89%8B/id440948110?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 21,
+      "name": "快手极速版",
+      "searchTerm": "快手极速版",
+      "file": "21_快手极速版.png",
+      "matchedTrackName": "快手极速版",
+      "sellerName": "Beijing Huayi Huilong Network Technology Co., Ltd.",
+      "bundleId": "com.kuaishou.nebula",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4d/65/de/4d65de67-63fd-b0f4-d4ce-58fe7bcd4917/AppIconNebula-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%BF%AB%E6%89%8B%E6%9E%81%E9%80%9F%E7%89%88/id1472502819?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 22,
+      "name": "腾讯视频",
+      "searchTerm": "腾讯视频",
+      "file": "22_腾讯视频.png",
+      "matchedTrackName": "腾讯视频-《桃花坞6》社交实验回归",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.live4iphone",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/37/c1/99/37c199a9-8b20-a0ab-e681-a04102ed059f/AppIcon-0-0-1x_U007epad-0-1-0-0-P3-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E8%85%BE%E8%AE%AF%E8%A7%86%E9%A2%91-%E6%A1%83%E8%8A%B1%E5%9D%9E6-%E7%A4%BE%E4%BA%A4%E5%AE%9E%E9%AA%8C%E5%9B%9E%E5%BD%92/id458318329?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 23,
+      "name": "爱奇艺",
+      "searchTerm": "爱奇艺",
+      "file": "23_爱奇艺.png",
+      "matchedTrackName": "爱奇艺-《灵魂摆渡·十年》如约归来",
+      "sellerName": "Beijing Qiyi Century Science & Technology Co.,LTD.",
+      "bundleId": "com.qiyi.iphone",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/f7/88/64f78897-26ae-df73-730d-799a130533ef/AppIcon-0-1x_U007ephone-0-0-0-1-0-0-sRGB-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%88%B1%E5%A5%87%E8%89%BA-%E7%81%B5%E9%AD%82%E6%91%86%E6%B8%A1-%E5%8D%81%E5%B9%B4-%E5%A6%82%E7%BA%A6%E5%BD%92%E6%9D%A5/id393765873?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 24,
+      "name": "优酷",
+      "searchTerm": "优酷",
+      "file": "24_优酷.png",
+      "matchedTrackName": "优酷视频-《翘楚》全网独播",
+      "sellerName": "Youku.com Inc.",
+      "bundleId": "com.youku.YouKu",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/95/8d/74/958d7456-1366-e535-597b-67488d680a8d/AppIcon-0-0-1x_U007emarketing-0-9-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E4%BC%98%E9%85%B7%E8%A7%86%E9%A2%91-%E7%BF%98%E6%A5%9A-%E5%85%A8%E7%BD%91%E7%8B%AC%E6%92%AD/id336141475?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 25,
+      "name": "QQ音乐",
+      "searchTerm": "QQ音乐",
+      "file": "25_QQ音乐.png",
+      "matchedTrackName": "QQ音乐 - 听我想听",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.QQMusic",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/77/aa/a377aa43-d0b9-d5ee-4786-e26f0464baa7/AppIcon-0-0-1x_U007ephone-0-0-0-1-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/qq%E9%9F%B3%E4%B9%90-%E5%90%AC%E6%88%91%E6%83%B3%E5%90%AC/id414603431?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 26,
+      "name": "网易云音乐",
+      "searchTerm": "网易云音乐",
+      "file": "26_网易云音乐.png",
+      "matchedTrackName": "网易云音乐-数亿音乐畅听",
+      "sellerName": "Hangzhou Netease Cloud Music Technology Co., Ltd.",
+      "bundleId": "com.netease.cloudmusic",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/98/f4/2c98f4f2-91ff-7866-f6a1-5b7edfaa01cd/appIconNew-0-1x_U007epad-0-1-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90-%E6%95%B0%E4%BA%BF%E9%9F%B3%E4%B9%90%E7%95%85%E5%90%AC/id590338362?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 27,
+      "name": "美团",
+      "searchTerm": "美团",
+      "file": "27_美团.png",
+      "matchedTrackName": "美团-问美团，都安排",
+      "sellerName": "Sankuai Technology Co., Ltd.",
+      "bundleId": "com.meituan.imeituan",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/69/0b/79690b17-eebd-2863-8ac6-f3753c6b6a69/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%BE%8E%E5%9B%A2-%E9%97%AE%E7%BE%8E%E5%9B%A2-%E9%83%BD%E5%AE%89%E6%8E%92/id423084029?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "美团"
+    },
+    {
+      "index": 28,
+      "name": "饿了么",
+      "searchTerm": "饿了么",
+      "file": "28_饿了么.png",
+      "matchedTrackName": "淘宝闪购-点外卖更优惠",
+      "sellerName": "Shanghai Rajax Information Technology Co., Ltd.",
+      "bundleId": "me.ele.ios.eleme",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/c6/ac/55c6ac3c-079c-2a8a-8154-2ec8dcc2ba06/AppIcon_new-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%B7%98%E5%AE%9D%E9%97%AA%E8%B4%AD-%E7%82%B9%E5%A4%96%E5%8D%96%E6%9B%B4%E4%BC%98%E6%83%A0/id507161324?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "饿了么：当前 iOS 结果显示为淘宝闪购，bundleId 仍为 me.ele.ios.eleme"
+    },
+    {
+      "index": 29,
+      "name": "高德地图",
+      "searchTerm": "高德地图",
+      "file": "29_高德地图.png",
+      "matchedTrackName": "高德地图-高德打车,导航公交地铁出行",
+      "sellerName": "AutoNavi Information Technology Co. Ltd.",
+      "bundleId": "com.autonavi.amap",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/07/84/6607847b-f4ac-9247-988a-eebad8233be4/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE-%E9%AB%98%E5%BE%B7%E6%89%93%E8%BD%A6-%E5%AF%BC%E8%88%AA%E5%85%AC%E4%BA%A4%E5%9C%B0%E9%93%81%E5%87%BA%E8%A1%8C/id461703208?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 30,
+      "name": "百度地图",
+      "searchTerm": "百度地图",
+      "file": "30_百度地图.png",
+      "matchedTrackName": "百度地图-智能导航，打车地铁公交更快出行",
+      "sellerName": "Beijing Baidu Netcom Science & Technology Co.,Ltd",
+      "bundleId": "com.baidu.map",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c9/bb/eb/c9bbeb6b-e380-c0ce-8d31-64026e182883/appIconLiquid-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE-%E6%99%BA%E8%83%BD%E5%AF%BC%E8%88%AA-%E6%89%93%E8%BD%A6%E5%9C%B0%E9%93%81%E5%85%AC%E4%BA%A4%E6%9B%B4%E5%BF%AB%E5%87%BA%E8%A1%8C/id452186370?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 31,
+      "name": "滴滴出行",
+      "searchTerm": "滴滴出行",
+      "file": "31_滴滴出行.png",
+      "matchedTrackName": "滴滴出行 - 打车骑车顺风车火车票租车代驾送货",
+      "sellerName": "Didi Chuxing (Beijing) Network Platform Technology Co., Ltd",
+      "bundleId": "com.xiaojukeji.didi",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/24/dd/1e/24dd1eb4-dea0-6055-9bb6-98e39dd18540/AppIcon_default-0-0-1x_U007emarketing-0-6-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%BB%B4%E6%BB%B4%E5%87%BA%E8%A1%8C-%E6%89%93%E8%BD%A6%E9%AA%91%E8%BD%A6%E9%A1%BA%E9%A3%8E%E8%BD%A6%E7%81%AB%E8%BD%A6%E7%A5%A8%E7%A7%9F%E8%BD%A6%E4%BB%A3%E9%A9%BE%E9%80%81%E8%B4%A7/id554499054?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 32,
+      "name": "携程旅行",
+      "searchTerm": "携程旅行",
+      "file": "32_携程旅行.png",
+      "matchedTrackName": "携程旅行-订酒店机票火车票",
+      "sellerName": "Shanghai Ctrip Commerce Co.,Ltd",
+      "bundleId": "ctrip.com",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fc/84/39/fc843977-78a5-6e68-cbaf-ca033ae182be/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%90%BA%E7%A8%8B%E6%97%85%E8%A1%8C-%E8%AE%A2%E9%85%92%E5%BA%97%E6%9C%BA%E7%A5%A8%E7%81%AB%E8%BD%A6%E7%A5%A8/id379395415?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 33,
+      "name": "飞猪",
+      "searchTerm": "飞猪",
+      "file": "33_飞猪.png",
+      "matchedTrackName": "飞猪旅行-机票酒店火车票门票轻松预订",
+      "sellerName": "Hangzhou Taomei Aviation Service Co., Ltd.",
+      "bundleId": "com.taobao.travel",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/b5/49/f2b54929-bbf9-b4da-bac5-620b772c2792/AppIcon-0-1x_U007emarketing-0-11-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%A3%9E%E7%8C%AA%E6%97%85%E8%A1%8C-%E6%9C%BA%E7%A5%A8%E9%85%92%E5%BA%97%E7%81%AB%E8%BD%A6%E7%A5%A8%E9%97%A8%E7%A5%A8%E8%BD%BB%E6%9D%BE%E9%A2%84%E8%AE%A2/id453691481?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 34,
+      "name": "同程旅行",
+      "searchTerm": "同程旅行",
+      "file": "34_同程旅行.png",
+      "matchedTrackName": "同程旅行-订酒店机票火车票,低价打车",
+      "sellerName": "Tongcheng Network Technology Co., Ltd.",
+      "bundleId": "com.tongcheng.iphone",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/3e/72/be3e7209-545e-4ade-a5d6-bd9997e22561/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%90%8C%E7%A8%8B%E6%97%85%E8%A1%8C-%E8%AE%A2%E9%85%92%E5%BA%97%E6%9C%BA%E7%A5%A8%E7%81%AB%E8%BD%A6%E7%A5%A8-%E4%BD%8E%E4%BB%B7%E6%89%93%E8%BD%A6/id475966832?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 35,
+      "name": "百度",
+      "searchTerm": "百度",
+      "file": "35_百度.png",
+      "matchedTrackName": "百度-AI智能搜索",
+      "sellerName": "Beijing Baidu Netcom Science & Technology Co.,Ltd",
+      "bundleId": "com.baidu.BaiduMobile",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bd/13/73/bd137330-1beb-9de5-60ee-11f66c79adf8/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%99%BE%E5%BA%A6-ai%E6%99%BA%E8%83%BD%E6%90%9C%E7%B4%A2/id382201985?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "百度"
+    },
+    {
+      "index": 36,
+      "name": "今日头条",
+      "searchTerm": "今日头条",
+      "file": "36_今日头条.png",
+      "matchedTrackName": "今日头条",
+      "sellerName": "Beijing Douyin Information Service Co., Ltd.",
+      "bundleId": "com.ss.iphone.article.News",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ea/ba/e5/eabae576-94df-f5e3-fc3b-d5c1d3c58ecf/AppIcon-News-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E4%BB%8A%E6%97%A5%E5%A4%B4%E6%9D%A1/id529092160?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 37,
+      "name": "夸克",
+      "searchTerm": "夸克",
+      "file": "37_夸克.png",
+      "matchedTrackName": "夸克-AI旗舰应用",
+      "sellerName": "Guangzhou Dongyue Information Technology Co., Ltd.",
+      "bundleId": "com.quark.browser",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f0/03/22/f0032281-fc0a-f97a-4273-1e6b335b9314/AppIcon-0-0-1x_U007ephone-0-11-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%A4%B8%E5%85%8B-ai%E6%97%97%E8%88%B0%E5%BA%94%E7%94%A8/id1160172628?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 38,
+      "name": "WPS",
+      "searchTerm": "WPS Office",
+      "file": "38_WPS.png",
+      "matchedTrackName": "WPS Office - 智能AI办公助手",
+      "sellerName": "Zhuhai Kingsoft Office Software Co.,Ltd",
+      "bundleId": "com.kingsoft.www.office.wpsoffice",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ee/79/2d/ee792d13-afa9-a798-49de-9f0bde16809f/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/wps-office-%E6%99%BA%E8%83%BDai%E5%8A%9E%E5%85%AC%E5%8A%A9%E6%89%8B/id599852710?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 39,
+      "name": "搜狗输入法",
+      "searchTerm": "搜狗输入法",
+      "file": "39_搜狗输入法.png",
+      "matchedTrackName": "搜狗输入法-语音变声斗图表情",
+      "sellerName": "Beijing Sogou Technology Development Co.,Ltd.",
+      "bundleId": "com.sogou.sogouinput",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/5b/00/665b00cf-1297-a2f3-5961-7e72325b5ccd/AppIcon-1x_U007emarketing-0-7-0-sRGB-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E6%90%9C%E7%8B%97%E8%BE%93%E5%85%A5%E6%B3%95-%E8%AF%AD%E9%9F%B3%E5%8F%98%E5%A3%B0%E6%96%97%E5%9B%BE%E8%A1%A8%E6%83%85/id917670924?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 40,
+      "name": "美图秀秀",
+      "searchTerm": "美图秀秀",
+      "file": "40_美图秀秀.png",
+      "matchedTrackName": "美图秀秀:视频/图片/Live人像精修工具",
+      "sellerName": "Xiamen Meitu Technology Co., Ltd.",
+      "bundleId": "com.meitu.mtxx",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/2a/5c/582a5ce7-addf-97e3-3dd5-1d0c69582161/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80-%E8%A7%86%E9%A2%91-%E5%9B%BE%E7%89%87-live%E4%BA%BA%E5%83%8F%E7%B2%BE%E4%BF%AE%E5%B7%A5%E5%85%B7/id416048305?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 41,
+      "name": "墨迹天气",
+      "searchTerm": "墨迹天气",
+      "file": "41_墨迹天气.png",
+      "matchedTrackName": "墨迹天气-让未知可先知",
+      "sellerName": "Beijing MojiFengyun Technology Co.,Ltd.",
+      "bundleId": "com.moji.MojiWeather",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/2e/e2/6b2ee210-708c-1494-2191-48cef8507e91/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%A2%A8%E8%BF%B9%E5%A4%A9%E6%B0%94-%E8%AE%A9%E6%9C%AA%E7%9F%A5%E5%8F%AF%E5%85%88%E7%9F%A5/id434209233?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 42,
+      "name": "顺丰速运",
+      "searchTerm": "顺丰速运",
+      "file": "42_顺丰速运.png",
+      "matchedTrackName": "顺丰速运-快递查寄收 不止是快",
+      "sellerName": "S.F. Express (Hong Kong) Limited",
+      "bundleId": "com.sf-express.waybillcn",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2e/13/88/2e1388b7-103a-0227-402e-872c2502dcaf/AppIcon-0-1x_U007ephone-0-1-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%A1%BA%E4%B8%B0%E9%80%9F%E8%BF%90-%E5%BF%AB%E9%80%92%E6%9F%A5%E5%AF%84%E6%94%B6-%E4%B8%8D%E6%AD%A2%E6%98%AF%E5%BF%AB/id899529698?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 43,
+      "name": "菜鸟",
+      "searchTerm": "菜鸟",
+      "file": "43_菜鸟.png",
+      "matchedTrackName": "菜鸟—快递物流轻松查寄取",
+      "sellerName": "Hangzhou Cainiao Logistics Information Technology Co., Ltd",
+      "bundleId": "com.cainiao.cnwireless",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/49/1c/53/491c5360-47eb-123a-dee4-d70cf05a5e3c/AppIcon-0-1x_U007epad-0-1-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E8%8F%9C%E9%B8%9F-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E8%BD%BB%E6%9D%BE%E6%9F%A5%E5%AF%84%E5%8F%96/id951610982?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 44,
+      "name": "金山文档",
+      "searchTerm": "金山文档",
+      "file": "44_金山文档.png",
+      "matchedTrackName": "金山文档",
+      "sellerName": "Zhuhai Kingsoft Office Software Co.,Ltd",
+      "bundleId": "com.kingsoft.www.office.wpsoffice.wpsdocuments",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/70/10/0870106e-708c-f736-b112-40bf19c63780/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E9%87%91%E5%B1%B1%E6%96%87%E6%A1%A3/id1398120225?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 45,
+      "name": "豆包",
+      "searchTerm": "豆包",
+      "file": "45_豆包.png",
+      "matchedTrackName": "豆包 - 随时帮忙的 AI 助手",
+      "sellerName": "Beijing Chuntian Zhiyun Technology Co., Ltd.",
+      "bundleId": "com.bot.doubao",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/d6/1e/08d61e3e-498a-e5ee-7073-5c6060102222/AppIcon-0-0-1x_U007epad-0-8-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E8%B1%86%E5%8C%85-%E9%9A%8F%E6%97%B6%E5%B8%AE%E5%BF%99%E7%9A%84-ai-%E5%8A%A9%E6%89%8B/id6459478672?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "豆包"
+    },
+    {
+      "index": 46,
+      "name": "通义千问",
+      "searchTerm": "通义千问",
+      "file": "46_通义千问.png",
+      "matchedTrackName": "千问 - 阿里AI助手",
+      "sellerName": "Shanghai Zhixin Puhui Technology Co., Ltd.",
+      "bundleId": "com.aliyun.ios.tongyi",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c7/1d/9d/c71d9d07-cdf3-cbf1-ccbe-fe7fd6a3807c/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%8D%83%E9%97%AE-%E9%98%BF%E9%87%8Cai%E5%8A%A9%E6%89%8B/id6466733523?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "通义千问/千问"
+    },
+    {
+      "index": 47,
+      "name": "腾讯元宝",
+      "searchTerm": "腾讯元宝",
+      "file": "47_腾讯元宝.png",
+      "matchedTrackName": "元宝-腾讯全能AI助手",
+      "sellerName": "Tencent Technology (Shenzhen) Company Limited",
+      "bundleId": "com.tencent.hunyuan.app.chat",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/5c/56/aa5c56e4-a29d-b83a-ab58-bb6a86555cdc/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%85%83%E5%AE%9D-%E8%85%BE%E8%AE%AF%E5%85%A8%E8%83%BDai%E5%8A%A9%E6%89%8B/id6480446430?uo=4",
+      "size": [
+        1024,
+        1024
+      ],
+      "correctionNote": "腾讯元宝"
+    },
+    {
+      "index": 48,
+      "name": "王者荣耀",
+      "searchTerm": "王者荣耀",
+      "file": "48_王者荣耀.png",
+      "matchedTrackName": "王者荣耀",
+      "sellerName": "Shenzhen Tencent Tianyou Technology Ltd",
+      "bundleId": "com.tencent.smoba",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/b5/ec/d4b5ecd8-f14f-04a8-b9a6-2e53ed9eade4/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80/id989673964?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 49,
+      "name": "和平精英",
+      "searchTerm": "和平精英",
+      "file": "49_和平精英.png",
+      "matchedTrackName": "和平精英",
+      "sellerName": "Shenzhen Tencent Tianyou Technology Ltd",
+      "bundleId": "com.tencent.tmgp.pubgmhd",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/4d/88/724d880d-fdd9-0f42-f7be-c7791e493b96/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1/id1321803705?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "index": 50,
+      "name": "原神",
+      "searchTerm": "原神",
+      "file": "50_原神.png",
+      "matchedTrackName": "原神·空月之歌",
+      "sellerName": "Shanghai miHoYo YingTie Technology Co., Ltd.",
+      "bundleId": "com.miHoYo.Yuanshen",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/b6/e4/27b6e435-c1df-2563-9eb1-73b99fadb1d0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/cn/app/%E5%8E%9F%E7%A5%9E-%E7%A9%BA%E6%9C%88%E4%B9%8B%E6%AD%8C/id1467190251?uo=4",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -32,9 +32,6 @@ class _FragmentDetailPageState extends State<FragmentDetailPage> {
   void initState() {
     super.initState();
     c = Modular.get<FragmentDetailController>();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _loadFromRouteIfNeeded();
-    });
   }
 
   @override
@@ -124,7 +121,12 @@ class _Content extends StatelessWidget {
         // 正文
         SliverToBoxAdapter(child: _BodySection(c: c, fragment: fragment)),
         // KPI
-        SliverToBoxAdapter(child: _KpiSection(fragment: fragment)),
+        SliverToBoxAdapter(
+          child: Obx(() {
+            final f = c.fragment.value ?? fragment;
+            return _KpiSection(fragment: f);
+          }),
+        ),
         // 所属链路
         SliverToBoxAdapter(child: _ChainsSection(c: c)),
         // 学习记录

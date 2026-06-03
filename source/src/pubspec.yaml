@@ -99,6 +99,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/lianji/
+    - assets/images/platform_icons/
     - assets/legal/
 
   # An image asset can refer to one or more resolution-specific "variants", see

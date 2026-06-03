@@ -116,9 +116,13 @@ class LinkMetadataService {
           meta('twitter:title') ??
           doc.querySelector('title')?.text.trim();
       final description = meta('og:description') ?? meta('twitter:description') ?? meta('description');
-      final coverRaw = meta('og:image') ?? meta('twitter:image');
+      final coverRaw = meta('og:image') ??
+          meta('twitter:image') ??
+          meta('twitter:image:src') ??
+          meta('image');
       debugPrint('LinkMetadataService: raw meta - title=$title, coverRaw=$coverRaw');
-      final cover = absolutizeImageUrl(coverRaw, url);
+      final cover = absolutizeImageUrl(coverRaw, url) ??
+          _extractEmbeddedCover(body, url);
       debugPrint('LinkMetadataService: absolutized cover=$cover');
 
       if (title == null || title.isEmpty) return null;
@@ -161,6 +165,37 @@ class LinkMetadataService {
     return raw.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
+  static String _decodeHtmlEntities(String raw) {
+    return raw
+        .replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'");
+  }
+
+  /// 部分平台（如快手 H5）不在 OG 里放封面，需从 SSR HTML 提取。
+  static String? _extractEmbeddedCover(String body, String url) {
+    final lower = url.toLowerCase();
+    if (!lower.contains('kuaishou') &&
+        !lower.contains('chenzhongtech') &&
+        !body.contains('yximgs.com')) {
+      return null;
+    }
+
+    final jpgPattern = RegExp(
+      r'https?://p\d+\.a\.yximgs\.com/upic/[^"\s<>]+\.jpg[^"\s<>]*',
+      caseSensitive: false,
+    );
+    final jpg = jpgPattern.firstMatch(body)?.group(0);
+    if (jpg != null) return _decodeHtmlEntities(jpg);
+
+    final anyUpic = RegExp(
+      r'https?://[^"\s<>]*yximgs\.com/upic/[^"\s<>]+\.(?:jpg|jpeg|webp)[^"\s<>]*',
+      caseSensitive: false,
+    );
+    final fallback = anyUpic.firstMatch(body)?.group(0);
+    return fallback == null ? null : _decodeHtmlEntities(fallback);
+  }
+
   static String fallbackTitleFor(String url) =>
       _fallbackTitle(url, Platform.fromUrl(url));
 
@@ -172,6 +207,7 @@ class LinkMetadataService {
     if (lower.contains('weibo')) return '微博内容收藏';
     if (lower.contains('xiaohongshu') || lower.contains('xhslink')) return '小红书笔记收藏';
     if (lower.contains('douyin')) return '抖音内容收藏';
+    if (lower.contains('kuaishou')) return '快手内容收藏';
 
     try {
       final uri = Uri.parse(url);

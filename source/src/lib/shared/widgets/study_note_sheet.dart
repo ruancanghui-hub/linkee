@@ -242,24 +242,27 @@ class LearnStatusSegmented extends StatelessWidget {
           final active = s == value;
           return Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: LianjiPressable(
-              onTap: () => onChanged(s),
-              borderRadius: 20,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
-                  color: active ? LianjiTokens.pinkSoft : Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: active ? LianjiTokens.pinkDeep : LianjiTokens.stroke,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () => onChanged(s),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: active ? LianjiTokens.pinkSoft : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: active ? LianjiTokens.pinkDeep : LianjiTokens.stroke,
+                    ),
                   ),
-                ),
-                child: Text(
-                  s.displayName,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: active ? LianjiTokens.pinkDeep : LianjiTokens.muted,
+                  child: Text(
+                    s.displayName,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: active ? LianjiTokens.pinkDeep : LianjiTokens.muted,
+                    ),
                   ),
                 ),
               ),

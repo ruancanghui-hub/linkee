@@ -19,6 +19,7 @@ class FragmentAdapter extends TypeAdapter<Fragment> {
       title: fields[2] as String,
       description: fields[3] as String?,
       coverUrl: fields[4] as String?,
+      localCoverPath: fields[12] as String?,
       platform: fields[5] as dynamic, // Platform enum
       tags: (fields[6] as List).cast<String>(),
       note: fields[7] as String?,
@@ -32,7 +33,7 @@ class FragmentAdapter extends TypeAdapter<Fragment> {
   @override
   void write(BinaryWriter writer, Fragment obj) {
     writer
-      ..writeByte(12)
+      ..writeByte(13)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -56,6 +57,8 @@ class FragmentAdapter extends TypeAdapter<Fragment> {
       ..writeByte(10)
       ..write(obj.createdAt)
       ..writeByte(11)
-      ..write(obj.updatedAt);
+      ..write(obj.updatedAt)
+      ..writeByte(12)
+      ..write(obj.localCoverPath);
   }
 }

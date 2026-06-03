@@ -11,17 +11,34 @@ import 'chain_learn_complete_view.dart';
 import 'chain_learn_controller.dart';
 
 /// 链路学习模式页（P0）
-class ChainLearnPage extends StatelessWidget {
+class ChainLearnPage extends StatefulWidget {
   const ChainLearnPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final c = Modular.get<ChainLearnController>();
-    final chainId = Modular.args.params['id'] ?? '';
-    if (chainId.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => c.load(chainId));
-    }
+  State<ChainLearnPage> createState() => _ChainLearnPageState();
+}
 
+class _ChainLearnPageState extends State<ChainLearnPage> {
+  late final ChainLearnController c;
+  String? _loadedChainId;
+
+  @override
+  void initState() {
+    super.initState();
+    c = Modular.get<ChainLearnController>();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final chainId = Modular.args.params['id'] ?? '';
+    if (chainId.isEmpty || chainId == _loadedChainId) return;
+    _loadedChainId = chainId;
+    c.load(chainId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       appBar: AppBar(
@@ -71,13 +88,16 @@ class _LearnBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fragment = c.currentFragment;
-    final node = c.currentNode;
-    if (fragment == null || node == null) {
-      return const Center(child: Text('暂无节点'));
-    }
+    return Obx(() {
+      final index = c.currentIndex.value;
+      final fragment = c.currentFragment;
+      final node = c.currentNode;
+      if (fragment == null || node == null) {
+        return const Center(child: Text('暂无节点'));
+      }
 
-    return SingleChildScrollView(
+      return SingleChildScrollView(
+      key: ValueKey('chain-learn-$index-${fragment.id}'),
       padding: const EdgeInsets.only(bottom: 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -221,7 +241,7 @@ class _LearnBody extends StatelessWidget {
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Text(
-                            c.currentIndex.value >= c.nodes.length - 1 ? '完成' : '下一节',
+                            index >= c.nodes.length - 1 ? '完成' : '下一节',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
@@ -246,5 +266,6 @@ class _LearnBody extends StatelessWidget {
         ],
       ),
     );
+    });
   }
 }

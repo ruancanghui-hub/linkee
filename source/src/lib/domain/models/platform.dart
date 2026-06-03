@@ -31,6 +31,10 @@ enum Platform {
       return Platform.xiaohongshu;
     } else if (lower.contains('douyin.com') || lower.contains('bytedance.com')) {
       return Platform.other; // 抖音暂归为其他
+    } else if (lower.contains('kuaishou.com') ||
+        lower.contains('kuaishou.cn') ||
+        lower.contains('chenzhongtech.com')) {
+      return Platform.other;
     }
     return Platform.web;
   }

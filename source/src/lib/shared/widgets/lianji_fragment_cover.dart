@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../domain/models/fragment.dart';
+import '../platform/platform_icon_resolver.dart';
 import '../theme/lianji_tokens.dart';
 import 'fragment_cover_background.dart';
 import 'lianji_huge_icon.dart';
@@ -113,6 +114,7 @@ class LianjiFragmentCover extends StatelessWidget {
     this.gradient,
     this.showIpOnFallback = false,
     this.fallbackImagePath,
+    this.localCoverPath,
   });
 
   final String? coverUrl;
@@ -131,9 +133,23 @@ class LianjiFragmentCover extends StatelessWidget {
   final bool showIpOnFallback;
   /// 网络封面失败时的本地兜底图（如系统分享图片）
   final String? fallbackImagePath;
+  /// 分享原图，优先于 [coverUrl] 展示
+  final String? localCoverPath;
 
   @override
   Widget build(BuildContext context) {
+    final local = localCoverPath?.trim();
+    if (local != null && local.isNotEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: _fileCover(local),
+        ),
+      );
+    }
+
     final hasCover = coverUrl != null && coverUrl!.trim().isNotEmpty;
     final hasFallbackImage =
         fallbackImagePath != null && fallbackImagePath!.trim().isNotEmpty;
@@ -146,7 +162,7 @@ class LianjiFragmentCover extends StatelessWidget {
         height: height,
         child: hasCover
             ? (useFileCover ? _fileCover(cover) : _networkCover())
-            : (hasFallbackImage ? _fileCover(fallbackImagePath!.trim()) : _ipFallback()),
+            : (hasFallbackImage ? _fileCover(fallbackImagePath!.trim()) : _platformOrIpFallback()),
       ),
     );
   }
@@ -161,13 +177,13 @@ class LianjiFragmentCover extends StatelessWidget {
       headers: headers,
       width: width,
       height: height,
-      placeholder: _ipFallback(),
+      placeholder: _platformOrIpFallback(),
       fallback: () {
         final fallback = fallbackImagePath?.trim();
         if (fallback != null && fallback.isNotEmpty) {
           return _fileCover(fallback);
         }
-        return _ipFallback();
+        return _platformOrIpFallback();
       },
     );
   }
@@ -185,6 +201,8 @@ class LianjiFragmentCover extends StatelessWidget {
       // B站封面图在部分设备/网络下需要可接受的 Referer
       if (host.contains('hdslb.com')) {
         headers['Referer'] = 'https://www.bilibili.com';
+      } else if (host.contains('yximgs.com')) {
+        headers['Referer'] = 'https://www.kuaishou.com/';
       }
     }
     headers['User-Agent'] =
@@ -211,7 +229,39 @@ class LianjiFragmentCover extends StatelessWidget {
       width: width,
       height: height,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => _ipFallback(),
+      errorBuilder: (_, __, ___) => _platformOrIpFallback(),
+    );
+  }
+
+  Widget _platformOrIpFallback() {
+    final asset = PlatformIconResolver.resolve(
+      url: referer,
+      platformName: platform,
+    );
+    return _platformIconCover(asset);
+  }
+
+  Widget _platformIconCover(String assetPath) {
+    final iconSize = (width < height ? width : height) * 0.52;
+    return Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F3F6),
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      child: Center(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(iconSize * 0.22),
+          child: Image.asset(
+            assetPath,
+            width: iconSize,
+            height: iconSize,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => _ipFallback(),
+          ),
+        ),
+      ),
     );
   }
 
@@ -303,9 +353,8 @@ class LianjiFragmentHeroCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final coverUrl = fragment.coverUrl;
-    final hasCover = coverUrl != null && coverUrl.trim().isNotEmpty;
-    final referer = fragment.url;
+    final hasVisual = (fragment.localCoverPath?.trim().isNotEmpty == true) ||
+        (fragment.coverUrl?.trim().isNotEmpty == true);
 
     return SizedBox(
       width: double.infinity,
@@ -313,20 +362,18 @@ class LianjiFragmentHeroCover extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (hasCover)
-            Image.network(
-              coverUrl,
-              fit: BoxFit.cover,
-              headers: referer.isNotEmpty ? {'Referer': referer} : null,
-              errorBuilder: (_, __, ___) => _heroFallback(),
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
-                return _heroFallback();
-              },
-            )
-          else
-            _heroFallback(),
-          if (hasCover)
+          LianjiFragmentCover(
+            coverUrl: fragment.coverUrl,
+            localCoverPath: fragment.localCoverPath,
+            referer: fragment.url,
+            seedKey: fragment.id,
+            platform: fragment.platform.name,
+            width: double.infinity,
+            height: 220,
+            borderRadius: 0,
+            showIpOnFallback: false,
+          ),
+          if (hasVisual)
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -363,13 +410,4 @@ class LianjiFragmentHeroCover extends StatelessWidget {
     );
   }
 
-  Widget _heroFallback() {
-    return LianjiIpPlaceholder(
-      width: double.infinity,
-      height: 220,
-      borderRadius: 0,
-      seedKey: fragment.id,
-      showIp: false,
-    );
-  }
 }

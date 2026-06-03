@@ -76,4 +76,7 @@ abstract final class LianjiAssets {
 
   /// 启动页全屏插画
   static const launchImage = 'assets/images/lanuch.png';
+
+  /// 平台 App 图标（来自 app_icons_50，无链接封面时展示）
+  static const platformIconsDir = 'assets/images/platform_icons/';
 }

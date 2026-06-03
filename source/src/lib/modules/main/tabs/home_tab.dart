@@ -474,6 +474,7 @@ class _FragmentCard extends StatelessWidget {
               height: 80,
               child: LianjiFragmentCover(
                 coverUrl: fragment.coverUrl,
+                localCoverPath: fragment.localCoverPath,
                 referer: fragment.url,
                 seedKey: fragment.id,
                 platform: fragment.platform.name,

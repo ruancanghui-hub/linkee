@@ -11,6 +11,8 @@ class Fragment {
   final String title;
   final String? description;
   final String? coverUrl;
+  /// 分享带入的本地封面（优先于 [coverUrl] 展示）
+  final String? localCoverPath;
   final Platform platform;
   final List<String> tags;
   final String? note;
@@ -25,6 +27,7 @@ class Fragment {
     required this.title,
     this.description,
     this.coverUrl,
+    this.localCoverPath,
     required this.platform,
     this.tags = const [],
     this.note,
@@ -40,6 +43,7 @@ class Fragment {
     required String title,
     String? description,
     String? coverUrl,
+    String? localCoverPath,
     Platform? platform,
     List<String>? tags,
     String? note,
@@ -51,6 +55,7 @@ class Fragment {
       title: title,
       description: description,
       coverUrl: coverUrl,
+      localCoverPath: localCoverPath,
       platform: platform ?? Platform.fromUrl(url),
       tags: tags ?? [],
       note: note,
@@ -67,6 +72,7 @@ class Fragment {
       title: json['title'] as String,
       description: json['description'] as String?,
       coverUrl: json['coverUrl'] as String?,
+      localCoverPath: json['localCoverPath'] as String?,
       platform: Platform.values.firstWhere(
         (e) => e.name == json['platform'],
         orElse: () => Platform.web,
@@ -91,6 +97,7 @@ class Fragment {
       'title': title,
       'description': description,
       'coverUrl': coverUrl,
+      'localCoverPath': localCoverPath,
       'platform': platform.name,
       'tags': tags,
       'note': note,
@@ -108,6 +115,7 @@ class Fragment {
     String? title,
     String? description,
     String? coverUrl,
+    String? localCoverPath,
     Platform? platform,
     List<String>? tags,
     String? note,
@@ -122,6 +130,7 @@ class Fragment {
       title: title ?? this.title,
       description: description ?? this.description,
       coverUrl: coverUrl ?? this.coverUrl,
+      localCoverPath: localCoverPath ?? this.localCoverPath,
       platform: platform ?? this.platform,
       tags: tags ?? this.tags,
       note: note ?? this.note,

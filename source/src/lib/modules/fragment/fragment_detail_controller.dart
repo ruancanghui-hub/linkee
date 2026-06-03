@@ -58,15 +58,20 @@ class FragmentDetailController extends GetxController {
     sessions.assignAll(result);
   }
 
-  /// 无封面时懒解析 OG 图并持久化
+  /// 无封面时懒解析 OG 图并持久化（仅用最新碎片，避免覆盖用户刚改的学习状态）
   Future<void> _maybeResolveCover(Fragment f) async {
+    if (f.localCoverPath != null && f.localCoverPath!.trim().isNotEmpty) return;
     if (f.coverUrl != null && f.coverUrl!.trim().isNotEmpty) return;
     if (f.url.trim().isEmpty) return;
     try {
       final meta = await _metadata.resolve(f.url);
       final cover = meta.coverUrl;
       if (cover == null || cover.trim().isEmpty) return;
-      final updated = f.copyWith(coverUrl: cover);
+      final latest = await _fragmentRepo.getById(f.id);
+      if (latest == null) return;
+      if (latest.coverUrl != null && latest.coverUrl!.trim().isNotEmpty) return;
+      if (_fragmentId != f.id) return;
+      final updated = latest.copyWith(coverUrl: cover);
       fragment.value = await _fragmentRepo.update(updated);
     } catch (_) {}
   }
@@ -74,8 +79,14 @@ class FragmentDetailController extends GetxController {
   /// 更新学习状态
   Future<void> updateLearnStatus(LearnStatus status) async {
     final f = fragment.value;
-    if (f == null) return;
-    fragment.value = await Get.find<FragmentLearnService>().updateLearnStatus(f, status);
+    if (f == null || f.learnStatus == status) return;
+    fragment.value = f.copyWith(learnStatus: status);
+    try {
+      fragment.value =
+          await Get.find<FragmentLearnService>().updateLearnStatus(f, status);
+    } catch (_) {
+      fragment.value = f;
+    }
   }
 
   /// 复制链接
