@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/fragment.dart';
@@ -110,6 +112,7 @@ class LianjiFragmentCover extends StatelessWidget {
     this.backgroundColor,
     this.gradient,
     this.showIpOnFallback = false,
+    this.fallbackImagePath,
   });
 
   final String? coverUrl;
@@ -126,36 +129,89 @@ class LianjiFragmentCover extends StatelessWidget {
   final Color? backgroundColor;
   final Gradient? gradient;
   final bool showIpOnFallback;
+  /// 网络封面失败时的本地兜底图（如系统分享图片）
+  final String? fallbackImagePath;
 
   @override
   Widget build(BuildContext context) {
     final hasCover = coverUrl != null && coverUrl!.trim().isNotEmpty;
+    final hasFallbackImage =
+        fallbackImagePath != null && fallbackImagePath!.trim().isNotEmpty;
+    final cover = coverUrl?.trim() ?? '';
+    final useFileCover = hasCover && !_looksLikeRemoteUrl(cover);
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: SizedBox(
         width: width,
         height: height,
-        child: hasCover ? _networkCover() : _ipFallback(),
+        child: hasCover
+            ? (useFileCover ? _fileCover(cover) : _networkCover())
+            : (hasFallbackImage ? _fileCover(fallbackImagePath!.trim()) : _ipFallback()),
       ),
     );
   }
 
+  bool _looksLikeRemoteUrl(String value) =>
+      value.startsWith('http://') || value.startsWith('https://');
+
   Widget _networkCover() {
+    final headers = _buildImageHeaders();
+    return _RetryNetworkCover(
+      imageUrl: coverUrl!,
+      headers: headers,
+      width: width,
+      height: height,
+      placeholder: _ipFallback(),
+      fallback: () {
+        final fallback = fallbackImagePath?.trim();
+        if (fallback != null && fallback.isNotEmpty) {
+          return _fileCover(fallback);
+        }
+        return _ipFallback();
+      },
+    );
+  }
+
+  Map<String, String>? _buildImageHeaders() {
+    final cover = coverUrl?.trim() ?? '';
+    if (cover.isEmpty) return null;
+
     final headers = <String, String>{};
-    if (referer != null && referer!.trim().isNotEmpty) {
-      headers['Referer'] = referer!.trim();
+    final ref = referer?.trim() ?? '';
+    if (ref.isNotEmpty) {
+      headers['Referer'] = _normalizeReferer(cover, ref);
+    } else {
+      final host = Uri.tryParse(cover)?.host.toLowerCase() ?? '';
+      // B站封面图在部分设备/网络下需要可接受的 Referer
+      if (host.contains('hdslb.com')) {
+        headers['Referer'] = 'https://www.bilibili.com';
+      }
     }
-    return Image.network(
-      coverUrl!,
+    headers['User-Agent'] =
+        'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Mobile Safari/537.36';
+    headers['Accept'] = 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8';
+    return headers.isEmpty ? null : headers;
+  }
+
+  String _normalizeReferer(String imageUrl, String currentReferer) {
+    final imageHost = Uri.tryParse(imageUrl)?.host.toLowerCase() ?? '';
+    final refererHost = Uri.tryParse(currentReferer)?.host.toLowerCase() ?? '';
+    if (imageHost.contains('hdslb.com')) {
+      if (refererHost.contains('b23.tv') || refererHost.isEmpty) {
+        return 'https://www.bilibili.com';
+      }
+    }
+    return currentReferer;
+  }
+
+  Widget _fileCover(String path) {
+    final file = File(path);
+    return Image.file(
+      file,
       width: width,
       height: height,
       fit: BoxFit.cover,
-      headers: headers.isEmpty ? null : headers,
       errorBuilder: (_, __, ___) => _ipFallback(),
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return _ipFallback();
-      },
     );
   }
 
@@ -175,6 +231,66 @@ class LianjiFragmentCover extends StatelessWidget {
       seedKey: seedKey ?? referer,
       imageScale: _fallbackIpScale,
       showIp: showIpOnFallback,
+    );
+  }
+}
+
+class _RetryNetworkCover extends StatefulWidget {
+  const _RetryNetworkCover({
+    required this.imageUrl,
+    required this.headers,
+    required this.width,
+    required this.height,
+    required this.placeholder,
+    required this.fallback,
+  });
+
+  final String imageUrl;
+  final Map<String, String>? headers;
+  final double width;
+  final double height;
+  final Widget placeholder;
+  final Widget Function() fallback;
+
+  @override
+  State<_RetryNetworkCover> createState() => _RetryNetworkCoverState();
+}
+
+class _RetryNetworkCoverState extends State<_RetryNetworkCover> {
+  int _attempt = 0;
+  bool _finalFailed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_finalFailed) return widget.fallback();
+
+    final url = _attempt == 0
+        ? widget.imageUrl
+        : '${widget.imageUrl}${widget.imageUrl.contains('?') ? '&' : '?'}retry=$_attempt';
+
+    return Image.network(
+      url,
+      width: widget.width,
+      height: widget.height,
+      fit: BoxFit.cover,
+      headers: widget.headers,
+      gaplessPlayback: true,
+      frameBuilder: (context, child, frame, _) {
+        if (frame == null) return widget.placeholder;
+        return child;
+      },
+      errorBuilder: (context, error, stack) {
+        if (_attempt < 1) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _attempt += 1);
+          });
+          return widget.placeholder;
+        }
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _finalFailed = true);
+        });
+        return widget.placeholder;
+      },
     );
   }
 }

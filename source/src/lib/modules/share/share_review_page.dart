@@ -3,6 +3,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
+import '../../core/services/incoming_share_coordinator.dart';
 import 'share_review_widgets.dart';
 import 'share_save_controller.dart';
 
@@ -22,9 +23,18 @@ class _ShareReviewPageState extends State<ShareReviewPage> {
     super.initState();
     _c = Modular.get<ShareSaveController>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final payload = IncomingShareCoordinator.instance.consumePendingPayload();
       final url = Modular.args.queryParams['url'];
-      if (url != null && url.isNotEmpty) {
-        _c.initWithUrl(Uri.decodeComponent(url));
+      final routeUrl = url != null && url.isNotEmpty ? Uri.decodeComponent(url) : null;
+      if (routeUrl != null || payload != null) {
+        _c.initWithPayload(
+          ShareImportPayload(
+            url: routeUrl ?? payload?.url,
+            text: payload?.text,
+            imagePath: payload?.imagePath,
+          ),
+        );
+        return;
       }
     });
   }

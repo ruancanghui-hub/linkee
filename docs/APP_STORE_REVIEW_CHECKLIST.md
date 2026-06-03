@@ -127,8 +127,8 @@ LinKee · Save links, build your learning path.
 
 | 类型 | 要求 |
 |------|------|
-| 隐私政策 URL | 托管 [docs/legal-site/](./legal-site/) 至 HTTPS；应用内亦有全文 |
-| 技术支持 URL | 含联系说明；邮箱 `ruancanghui@163.com` |
+| 隐私政策 URL | 已部署见 [legal-site](./legal-site/) → `https://ruancanghui-hub.github.io/linkee/privacy.html` |
+| 技术支持 URL | `https://ruancanghui-hub.github.io/linkee/index.html` |
 | 营销 URL | 可选 |
 
 ---

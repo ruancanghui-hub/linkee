@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../core/services/default_chain_service.dart';
+import '../../core/services/image_ocr_service.dart';
 import '../../core/services/incoming_share_coordinator.dart';
 import '../../core/services/link_metadata_service.dart';
+import '../../domain/models/chain.dart';
 import '../../domain/models/chain_node.dart';
 import '../../domain/models/fragment.dart';
 import '../../domain/models/platform.dart';
@@ -16,15 +19,18 @@ class ShareSaveController extends GetxController {
     ChainRepository? chainRepo,
     LinkMetadataService? metadataService,
     DefaultChainService? defaultChainService,
+    ImageOcrService? imageOcrService,
   })  : _fragmentRepo = fragmentRepo ?? Get.find<FragmentRepository>(),
         _chainRepo = chainRepo ?? Get.find<ChainRepository>(),
         _metadata = metadataService ?? LinkMetadataService(),
-        _defaultChain = defaultChainService ?? DefaultChainService();
+        _defaultChain = defaultChainService ?? DefaultChainService(),
+        _imageOcr = imageOcrService ?? ImageOcrService();
 
   final FragmentRepository _fragmentRepo;
   final ChainRepository _chainRepo;
   final LinkMetadataService _metadata;
   final DefaultChainService _defaultChain;
+  final ImageOcrService _imageOcr;
 
   final url = ''.obs;
   final parseState = ParseState.loading.obs;
@@ -37,8 +43,21 @@ class ShareSaveController extends GetxController {
   final isSaving = false.obs;
   final errorMessage = ''.obs;
   final defaultChainTitle = DefaultChainService.defaultTitle.obs;
+  final chains = <Chain>[].obs;
+  final selectedChainId = ''.obs;
+  final selectedChainTitle = ''.obs;
+  final sourceText = ''.obs;
+  final sourceImagePath = ''.obs;
+  final ocrPreview = ''.obs;
 
-  void initWithUrl(String inputUrl) {
+  void initWithUrl(
+    String inputUrl, {
+    String? incomingText,
+    String? incomingImagePath,
+  }) {
+    sourceText.value = incomingText?.trim() ?? '';
+    sourceImagePath.value = incomingImagePath?.trim() ?? '';
+    ocrPreview.value = '';
     if (url.value == inputUrl &&
         parseState.value != ParseState.loading &&
         parseState.value != ParseState.saved) {
@@ -48,6 +67,22 @@ class ShareSaveController extends GetxController {
     parse();
   }
 
+  Future<void> initWithPayload(ShareImportPayload payload) async {
+    final payloadUrl = payload.url?.trim() ?? '';
+    if (payloadUrl.isNotEmpty) {
+      initWithUrl(
+        payloadUrl,
+        incomingText: payload.text,
+        incomingImagePath: payload.imagePath,
+      );
+      return;
+    }
+    sourceText.value = payload.text?.trim() ?? '';
+    sourceImagePath.value = payload.imagePath?.trim() ?? '';
+    ocrPreview.value = '';
+    await parseFromTextOrImage();
+  }
+
   Future<void> parse() async {
     parseState.value = ParseState.loading;
     errorMessage.value = '';
@@ -55,6 +90,8 @@ class ShareSaveController extends GetxController {
     parsedFragment.value = null;
 
     try {
+      await _loadChains();
+
       final existing = await _fragmentRepo.findByUrl(url.value);
       if (existing != null) {
         existingFragment.value = existing;
@@ -62,15 +99,31 @@ class ShareSaveController extends GetxController {
         return;
       }
 
+      String? ocrText;
+      if (sourceImagePath.value.trim().isNotEmpty) {
+        final result = await _imageOcr.recognize(sourceImagePath.value.trim());
+        if (result.lines.isNotEmpty) {
+          ocrPreview.value = result.lines.take(8).join('\n');
+        }
+        ocrText = result.fullText.trim().isNotEmpty ? result.fullText.trim() : null;
+      }
+
       final meta = await _metadata.resolve(url.value);
+      debugPrint('ShareSaveController: meta resolved - title=${meta.title}, coverUrl=${meta.coverUrl}, platform=${meta.platform}');
+      final mergedDescription = [
+        meta.description?.trim() ?? '',
+        sourceText.value.trim(),
+        ocrText ?? '',
+      ].where((e) => e.isNotEmpty).join('\n');
       final fragment = Fragment.create(
         url: url.value,
         title: meta.title,
-        description: meta.description,
-        coverUrl: meta.coverUrl,
+        description: mergedDescription.isEmpty ? null : mergedDescription,
+        coverUrl: meta.coverUrl ?? (sourceImagePath.value.trim().isNotEmpty ? sourceImagePath.value.trim() : null),
         platform: meta.platform,
         tags: [_inferTag(url.value, meta.platform)],
       );
+      debugPrint('ShareSaveController: fragment created - coverUrl=${fragment.coverUrl}, sourceImagePath=${sourceImagePath.value}');
 
       parsedFragment.value = fragment;
       editTitle.value = fragment.title;
@@ -79,10 +132,70 @@ class ShareSaveController extends GetxController {
 
       final chain = await _defaultChain.ensureDefaultChain();
       defaultChainTitle.value = chain.title;
+      _setSelectedChain(chain.id, chain.title);
     } catch (e) {
       errorMessage.value = e.toString();
       parseState.value = ParseState.failed;
       editTitle.value = LinkMetadataService.fallbackTitleFor(url.value);
+    }
+  }
+
+  Future<void> parseFromTextOrImage() async {
+    parseState.value = ParseState.loading;
+    errorMessage.value = '';
+    existingFragment.value = null;
+    parsedFragment.value = null;
+    editTitle.value = '';
+    editDescription.value = '';
+
+    try {
+      await _loadChains();
+      final text = sourceText.value.trim();
+      final imagePath = sourceImagePath.value.trim();
+      var ocrText = '';
+      if (imagePath.isNotEmpty) {
+        final result = await _imageOcr.recognize(imagePath);
+        ocrText = result.fullText;
+        ocrPreview.value = result.lines.take(8).join('\n');
+      }
+
+      final merged = [text, ocrText].where((e) => e.trim().isNotEmpty).join('\n');
+      if (merged.trim().isEmpty) {
+        errorMessage.value = '未识别到可用文本，请手动填写标题';
+        parseState.value = ParseState.failed;
+        editTitle.value = '来自分享的内容';
+        return;
+      }
+
+      final lines = merged
+          .split('\n')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+      final title = lines.isEmpty ? '来自分享的内容' : lines.first;
+      final desc = lines.length <= 1 ? merged : lines.skip(1).join('\n');
+      final normalizedTitle = title.length > 60 ? title.substring(0, 60) : title;
+      final descText = desc.trim();
+
+      final fragment = Fragment.create(
+        url: '',
+        title: normalizedTitle,
+        description: descText.isEmpty ? null : descText,
+        coverUrl: sourceImagePath.value.trim().isEmpty
+            ? null
+            : sourceImagePath.value.trim(),
+        platform: Platform.other,
+        tags: const ['图片识别'],
+      );
+      parsedFragment.value = fragment;
+      editTitle.value = normalizedTitle;
+      editDescription.value = descText;
+      showEditForm.value = true;
+      parseState.value = ParseState.success;
+    } catch (e) {
+      errorMessage.value = '识别失败：$e';
+      parseState.value = ParseState.failed;
+      editTitle.value = '来自分享的内容';
     }
   }
 
@@ -100,35 +213,74 @@ class ShareSaveController extends GetxController {
         : (base?.title ?? LinkMetadataService.fallbackTitleFor(url.value));
     final desc = editDescription.value.trim();
     return Fragment.create(
-      url: url.value,
+      url: url.value.trim().isEmpty
+          ? 'local://share/${DateTime.now().millisecondsSinceEpoch}'
+          : url.value,
       title: title,
       description: desc.isEmpty ? base?.description : desc,
       coverUrl: base?.coverUrl,
-      platform: Platform.fromUrl(url.value),
+      platform: url.value.trim().isEmpty
+          ? Platform.other
+          : Platform.fromUrl(url.value),
       tags: tags.isNotEmpty ? tags.toList() : base?.tags ?? [],
     );
   }
 
-  /// 审核确认：保存碎片并挂到默认链路末尾。
+  Future<void> _loadChains() async {
+    final list = await _chainRepo.getAllChains();
+    chains.assignAll(list);
+    final defaultChain = await _defaultChain.ensureDefaultChain();
+    defaultChainTitle.value = defaultChain.title;
+    if (selectedChainId.value.isEmpty) {
+      _setSelectedChain(defaultChain.id, defaultChain.title);
+      return;
+    }
+    final exists = list.any((e) => e.id == selectedChainId.value);
+    if (!exists) _setSelectedChain(defaultChain.id, defaultChain.title);
+  }
+
+  void _setSelectedChain(String id, String title) {
+    selectedChainId.value = id;
+    selectedChainTitle.value = title;
+  }
+
+  void selectChain(Chain chain) {
+    _setSelectedChain(chain.id, chain.title);
+  }
+
+  /// 审核确认：保存碎片并挂到目标链路末尾。
   Future<bool> confirmSave() async {
     if (isSaving.value) return false;
     isSaving.value = true;
     errorMessage.value = '';
 
     try {
-      final fragment = _buildFragmentForSave();
-      if (fragment.title.isEmpty) {
-        errorMessage.value = '标题不能为空';
-        return false;
+      final currentChainId = selectedChainId.value.isNotEmpty
+          ? selectedChainId.value
+          : await _defaultChain.defaultChainId();
+
+      Fragment fragment;
+      if (parseState.value == ParseState.alreadyExists &&
+          existingFragment.value != null) {
+        fragment = existingFragment.value!;
+      } else {
+        fragment = _buildFragmentForSave();
+        if (fragment.title.isEmpty) {
+          errorMessage.value = '标题不能为空';
+          return false;
+        }
+        await _fragmentRepo.create(fragment);
       }
 
-      await _fragmentRepo.create(fragment);
-
-      final chainId = await _defaultChain.defaultChainId();
-      final nodes = await _chainRepo.getNodesByChainId(chainId);
+      final nodes = await _chainRepo.getNodesByChainId(currentChainId);
+      final alreadyInChain = nodes.any((e) => e.fragmentId == fragment.id);
+      if (alreadyInChain) {
+        errorMessage.value = '该内容已在当前链路中';
+        return false;
+      }
       await _chainRepo.addNode(
         ChainNode.create(
-          chainId: chainId,
+          chainId: currentChainId,
           fragmentId: fragment.id,
           order: nodes.length + 1,
         ),

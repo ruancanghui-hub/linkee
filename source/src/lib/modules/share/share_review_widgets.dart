@@ -15,10 +15,12 @@ class ShareReviewPreviewCard extends StatelessWidget {
     super.key,
     required this.fragment,
     required this.url,
+    this.fallbackImagePath,
   });
 
   final Fragment fragment;
   final String url;
+  final String? fallbackImagePath;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class ShareReviewPreviewCard extends StatelessWidget {
             referer: url,
             seedKey: fragment.id.isNotEmpty ? fragment.id : url,
             platform: fragment.platform.name,
+            fallbackImagePath: fallbackImagePath,
             width: 72,
             height: 72,
             borderRadius: 12,
@@ -152,7 +155,28 @@ class ShareReviewSuccessBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        ShareReviewPreviewCard(fragment: fragment, url: c.url.value),
+        ShareTargetChainCard(c: c),
+        const SizedBox(height: 12),
+        ShareReviewPreviewCard(
+          fragment: fragment,
+          url: c.url.value,
+          fallbackImagePath: c.sourceImagePath.value,
+        ),
+        if (c.ocrPreview.value.trim().isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: LianjiTokens.pinkSoft.withValues(alpha: 0.5),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: LianjiTokens.stroke),
+            ),
+            child: Text(
+              '图片识别预览（可手动修改）\n${c.ocrPreview.value}',
+              style: TextStyle(fontSize: 12, color: LianjiTokens.muted),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Obx(() {
           if (!c.showEditForm.value) {
@@ -192,12 +216,22 @@ class ShareReviewFailedBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        ShareTargetChainCard(c: c),
+        const SizedBox(height: 12),
         Text(
           '未能自动识别页面信息，将使用默认标题保存',
           style: TextStyle(fontSize: 14, color: LianjiTokens.muted),
         ),
         const SizedBox(height: 12),
-        Text(c.url.value, style: TextStyle(fontSize: 13, color: LianjiTokens.ink)),
+        if (c.url.value.trim().isNotEmpty)
+          Text(c.url.value, style: TextStyle(fontSize: 13, color: LianjiTokens.ink)),
+        if (c.sourceText.value.trim().isNotEmpty)
+          Text(
+            c.sourceText.value,
+            style: TextStyle(fontSize: 13, color: LianjiTokens.ink),
+            maxLines: 5,
+            overflow: TextOverflow.ellipsis,
+          ),
         const SizedBox(height: 16),
         ShareReviewEditForm(c: c),
       ],
@@ -216,6 +250,8 @@ class ShareReviewExistsBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        ShareTargetChainCard(c: c),
+        const SizedBox(height: 12),
         const Text(
           '这条链接已在收藏中',
           style: TextStyle(
@@ -225,8 +261,109 @@ class ShareReviewExistsBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        ShareReviewPreviewCard(fragment: f, url: f.url),
+        ShareReviewPreviewCard(
+          fragment: f,
+          url: f.url,
+          fallbackImagePath: c.sourceImagePath.value,
+        ),
+        const SizedBox(height: 12),
+        LianjiPressable(
+          onTap: () => Modular.to.pushNamed('/share/add?url=${Uri.encodeComponent(f.url)}'),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              LianjiHugeIcon('add-circle', size: 18, color: LianjiTokens.pinkDeep),
+              const SizedBox(width: 6),
+              Text(
+                '需要自定义？改用手动添加',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: LianjiTokens.pinkDeep,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class ShareTargetChainCard extends StatelessWidget {
+  const ShareTargetChainCard({super.key, required this.c});
+
+  final ShareSaveController c;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final hasChains = c.chains.isNotEmpty;
+      return LianjiPressable(
+        onTap: hasChains ? () => _showChainPicker(context) : null,
+        borderRadius: 12,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: LianjiTokens.stroke),
+          ),
+          child: Row(
+            children: [
+              LianjiHugeIcon('route', size: 18, color: LianjiTokens.pinkDeep),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '保存到链路：${c.selectedChainTitle.value.isEmpty ? c.defaultChainTitle.value : c.selectedChainTitle.value}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: LianjiTokens.ink,
+                  ),
+                ),
+              ),
+              if (hasChains)
+                const LianjiHugeIcon('chevron-right', size: 16, color: LianjiTokens.muted),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+
+  Future<void> _showChainPicker(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) {
+        return SafeArea(
+          child: ListView.separated(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            itemCount: c.chains.length,
+            separatorBuilder: (_, __) => const Divider(height: 1),
+            itemBuilder: (_, i) {
+              final chain = c.chains[i];
+              final selected = chain.id == c.selectedChainId.value;
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(chain.title),
+                trailing: selected
+                    ? const LianjiHugeIcon('check', size: 18, color: LianjiTokens.pinkDeep)
+                    : null,
+                onTap: () {
+                  c.selectChain(chain);
+                  Navigator.of(context).pop();
+                },
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -382,9 +519,9 @@ class ShareReviewBottomBar extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             child: ShareReviewPrimaryButton(
-              label: '查看碎片',
-              loading: false,
-              onTap: onViewExisting ?? () {},
+              label: '添加到链路',
+              loading: c.isSaving.value,
+              onTap: () => onConfirm(),
             ),
           ),
         );
@@ -398,7 +535,7 @@ class ShareReviewBottomBar extends StatelessWidget {
             children: [
               if (state == ParseState.success || state == ParseState.failed)
                 Text(
-                  '将保存到链路「${c.defaultChainTitle.value}」',
+                  '将保存到链路「${c.selectedChainTitle.value.isEmpty ? c.defaultChainTitle.value : c.selectedChainTitle.value}」',
                   style: TextStyle(fontSize: 13, color: LianjiTokens.muted),
                 ),
               const SizedBox(height: 8),

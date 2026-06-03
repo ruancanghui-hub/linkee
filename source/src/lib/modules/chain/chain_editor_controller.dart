@@ -129,7 +129,16 @@ class ChainEditorController extends GetxController {
 
   void setNodeNote(int index, String note) {
     if (index < 0 || index >= nodes.length) return;
-    nodes[index] = nodes[index].copyWith(nodeNote: note);
+    final trimmed = note.trim();
+    final n = nodes[index];
+    nodes[index] = EditorNode(
+      id: n.id,
+      fragmentId: n.fragmentId,
+      title: n.title,
+      coverUrl: n.coverUrl,
+      order: n.order,
+      nodeNote: trimmed.isEmpty ? null : trimmed,
+    );
   }
 
   /// 校验：标题必填

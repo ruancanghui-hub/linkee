@@ -28,17 +28,18 @@ class _ChainEditorPageState extends State<ChainEditorPage> {
   void initState() {
     super.initState();
     c = Get.put(ChainEditorController());
-    c.initNew();
-    // 同步初始值到 TextField
-    _titleController.text = c.title.value;
-    _descController.text = c.description.value;
-
     final chainId = Modular.args.params['id'];
     if (chainId != null && chainId.isNotEmpty) {
       c.initEdit(chainId).then((_) {
+        if (!mounted) return;
         _titleController.text = c.title.value;
         _descController.text = c.description.value;
+        setState(() {});
       });
+    } else {
+      c.initNew();
+      _titleController.text = c.title.value;
+      _descController.text = c.description.value;
     }
   }
 
@@ -322,6 +323,80 @@ class _NodeList extends StatelessWidget {
   }
 }
 
+class _NodeNoteField extends StatefulWidget {
+  const _NodeNoteField({
+    super.key,
+    required this.index,
+    this.initialNote,
+  });
+
+  final int index;
+  final String? initialNote;
+
+  @override
+  State<_NodeNoteField> createState() => _NodeNoteFieldState();
+}
+
+class _NodeNoteFieldState extends State<_NodeNoteField> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialNote ?? '');
+  }
+
+  @override
+  void didUpdateWidget(_NodeNoteField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = widget.initialNote ?? '';
+    if (oldWidget.initialNote != widget.initialNote && _controller.text != next) {
+      _controller.text = next;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _controller,
+      onChanged: (v) =>
+          Modular.get<ChainEditorController>().setNodeNote(widget.index, v),
+      style: const TextStyle(fontSize: 14, color: LianjiTokens.ink),
+      decoration: InputDecoration(
+        isDense: true,
+        hintText: '节点说明（可选，如：先看这篇再学下一节）',
+        hintStyle: const TextStyle(
+          fontSize: 13,
+          color: LianjiTokens.mutedLight,
+        ),
+        filled: true,
+        fillColor: const Color(0xFFF9F9FB),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: LianjiTokens.stroke),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: LianjiTokens.stroke),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: LianjiTokens.pinkDeep, width: 1.2),
+        ),
+      ),
+      maxLines: 2,
+      minLines: 1,
+    );
+  }
+}
+
 class _NodeListItem extends StatelessWidget {
   const _NodeListItem({super.key, required this.node, required this.index});
 
@@ -384,21 +459,18 @@ class _NodeListItem extends StatelessWidget {
                   node.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: LianjiTokens.ink,
                   ),
                 ),
-                if (node.nodeNote != null && node.nodeNote!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    node.nodeNote!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: LianjiTokens.muted),
-                  ),
-                ],
+                const SizedBox(height: 8),
+                _NodeNoteField(
+                  key: ValueKey('note_${node.fragmentId}'),
+                  index: index,
+                  initialNote: node.nodeNote,
+                ),
               ],
             ),
           ),

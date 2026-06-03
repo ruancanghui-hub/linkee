@@ -25,6 +25,8 @@ class _SearchTabState extends State<SearchTab> {
   late final LianjiSearchController _sc;
   late final MainController _main;
   Worker? _pendingWorker;
+  Worker? _focusWorker;
+  Worker? _tabWorker;
 
   @override
   void initState() {
@@ -37,6 +39,8 @@ class _SearchTabState extends State<SearchTab> {
         _main.pendingSearchQuery.value = null;
       }
     });
+    _focusWorker = ever(_main.pendingSearchFocus, (_) => _tryFocusIfNeeded());
+    _tabWorker = ever(_main.currentIndex, (_) => _tryFocusIfNeeded());
     final pending = _main.pendingSearchQuery.value;
     if (pending != null && pending.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -44,61 +48,87 @@ class _SearchTabState extends State<SearchTab> {
         _main.pendingSearchQuery.value = null;
       });
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _tryFocusIfNeeded();
+    });
   }
 
   @override
   void dispose() {
     _pendingWorker?.dispose();
+    _focusWorker?.dispose();
+    _tabWorker?.dispose();
     Get.delete<LianjiSearchController>(tag: 'main_search');
     super.dispose();
   }
 
+  void _tryFocusIfNeeded() {
+    if (!mounted) return;
+    if (!_main.pendingSearchFocus.value) return;
+    if (_main.currentIndex.value != 2) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      FocusScope.of(context).requestFocus(_sc.focusNode);
+      _main.pendingSearchFocus.value = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: lianjiTabScrollPadding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const LianjiHeroSection(
-            title: '搜索',
-            subtitle: '找回你的碎片与链路',
-            imageAsset: LianjiAssets.ipTabSearch,
-          ),
-          LianjiSearchField(
-            controller: _sc.textController,
-            focusNode: _sc.focusNode,
-            placeholder: '搜索碎片或链路…',
-            onSubmitted: _sc.search,
-            onClear: _sc.clearQuery,
-          ),
-          const SizedBox(height: 20),
-          Obx(() {
-            if (_sc.isSearching.value) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: CircularProgressIndicator(color: LianjiTokens.pinkDeep),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: lianjiTabScrollPadding,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const LianjiHeroSection(
+                  title: '搜索',
+                  subtitle: '找回你的碎片与链路',
+                  imageAsset: LianjiAssets.ipTabSearch,
                 ),
-              );
-            }
-            if (_sc.hasSearched.value) {
-              return _SearchResults(
-                fragments: _sc.fragmentResults,
-                chains: _sc.chainResults,
-                query: _sc.textController.text.trim(),
-              );
-            }
-            return _SearchSuggestions(
-              recent: _sc.recentQueries,
-              onRecentTap: _sc.applyQuery,
-              onClearRecent: _sc.clearRecent,
-              onTagTap: _sc.applyQuery,
-            );
-          }),
-        ],
-      ),
+                LianjiSearchField(
+                  controller: _sc.textController,
+                  focusNode: _sc.focusNode,
+                  placeholder: '搜索碎片或链路…',
+                  onSubmitted: _sc.search,
+                  onClear: _sc.clearQuery,
+                ),
+                const SizedBox(height: 20),
+                Obx(() {
+                  if (_sc.isSearching.value) {
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: CircularProgressIndicator(color: LianjiTokens.pinkDeep),
+                      ),
+                    );
+                  }
+                  if (_sc.hasSearched.value) {
+                    return _SearchResults(
+                      fragments: _sc.fragmentResults,
+                      chains: _sc.chainResults,
+                      query: _sc.textController.text.trim(),
+                      minBodyHeight: constraints.maxHeight - 280,
+                    );
+                  }
+                  return _SearchSuggestions(
+                    recent: _sc.recentQueries,
+                    onRecentTap: _sc.applyQuery,
+                    onClearRecent: _sc.clearRecent,
+                    onTagTap: _sc.applyQuery,
+                    minBodyHeight: constraints.maxHeight - 280,
+                  );
+                }),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -109,17 +139,63 @@ class _SearchSuggestions extends StatelessWidget {
     required this.onRecentTap,
     required this.onClearRecent,
     required this.onTagTap,
+    required this.minBodyHeight,
   });
 
   final List<String> recent;
   final ValueChanged<String> onRecentTap;
   final VoidCallback onClearRecent;
   final ValueChanged<String> onTagTap;
+  final double minBodyHeight;
 
   static const _hotTags = ['视频', '知识', '学习笔记', 'B站', '知乎', '公众号'];
 
   @override
   Widget build(BuildContext context) {
+    if (recent.isEmpty) {
+      return SizedBox(
+        width: double.infinity,
+        height: minBodyHeight.clamp(160, 480),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const LianjiHugeIcon('file-search', size: 48, color: LianjiTokens.muted),
+            const SizedBox(height: 14),
+            Text(
+              '输入关键词，搜索碎片与链路',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: LianjiTokens.muted,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              '热门标签',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: LianjiTypography.subhead,
+                fontWeight: FontWeight.w600,
+                color: LianjiTokens.ink,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 10,
+              children: _hotTags
+                  .map((t) => _ChipButton(label: t, onTap: () => onTagTap(t)))
+                  .toList(),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -217,24 +293,38 @@ class _SearchResults extends StatelessWidget {
     required this.fragments,
     required this.chains,
     required this.query,
+    required this.minBodyHeight,
   });
 
   final List<Fragment> fragments;
   final List<Chain> chains;
   final String query;
+  final double minBodyHeight;
 
   @override
   Widget build(BuildContext context) {
     if (fragments.isEmpty && chains.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 48),
+      return SizedBox(
+        width: double.infinity,
+        height: minBodyHeight.clamp(160, 480),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const LianjiHugeIcon('file-search', size: 48, color: LianjiTokens.muted),
             const SizedBox(height: 12),
-            Text(
-              '没有找到「$query」相关内容',
-              style: TextStyle(fontSize: 15, color: LianjiTokens.muted),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                '没有找到「$query」相关内容',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: LianjiTokens.muted,
+                  height: 1.4,
+                ),
+              ),
             ),
           ],
         ),
