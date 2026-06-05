@@ -64,7 +64,13 @@ class _StudyTabState extends State<StudyTab> {
                     else
                       _EmptyChainHint(onGoHome: () => Get.find<MainController>().switchTab(0)),
                     const SizedBox(height: 18),
-                    if (stats != null) _KpiGrid(stats: stats),
+                    if (stats != null)
+                      Obx(
+                        () => _KpiGrid(
+                          stats: stats,
+                          collectorLevel: _c.collectorLevel.value,
+                        ),
+                      ),
                     const SizedBox(height: 18),
                     if (stats != null && stats.pendingNodes.isNotEmpty)
                       _PendingNodesSection(nodes: stats.pendingNodes),
@@ -278,22 +284,28 @@ class _InProgressChainCard extends StatelessWidget {
 }
 
 class _KpiGrid extends StatelessWidget {
-  const _KpiGrid({required this.stats});
+  const _KpiGrid({required this.stats, required this.collectorLevel});
 
   final StudyDashboardStats stats;
+  final int collectorLevel;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Expanded(
-          child: _KpiTile(
-            '总收藏',
-            '${stats.totalFragments}',
-            '条碎片',
-            'book',
-            LianjiTokens.pinkDeep,
-            const Color(0xFFFFF0F7),
+          child: LianjiPressable(
+            onTap: () => Modular.to.pushNamed('/achievement/'),
+            borderRadius: 16,
+            child: _KpiTile(
+              '总收藏',
+              '${stats.totalFragments}',
+              '条碎片',
+              'book',
+              LianjiTokens.pinkDeep,
+              const Color(0xFFFFF0F7),
+              cornerLabel: 'Lv.$collectorLevel',
+            ),
           ),
         ),
         const SizedBox(width: 10),
@@ -341,7 +353,15 @@ class _KpiGrid extends StatelessWidget {
 }
 
 class _KpiTile extends StatelessWidget {
-  const _KpiTile(this.label, this.value, this.unit, this.icon, this.color, this.bg);
+  const _KpiTile(
+    this.label,
+    this.value,
+    this.unit,
+    this.icon,
+    this.color,
+    this.bg, {
+    this.cornerLabel,
+  });
 
   final String label;
   final String value;
@@ -349,10 +369,14 @@ class _KpiTile extends StatelessWidget {
   final String icon;
   final Color color;
   final Color bg;
+  final String? cornerLabel;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
       padding: context.lsSymmetric(horizontal: 8, vertical: 14),
       decoration: BoxDecoration(
         color: bg,
@@ -401,6 +425,28 @@ class _KpiTile extends StatelessWidget {
           ),
         ],
       ),
+        ),
+        if (cornerLabel != null)
+          Positioned(
+            top: -4,
+            right: 2,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                cornerLabel!,
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

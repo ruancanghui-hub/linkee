@@ -1,2 +1,9 @@
 /* Localized Info.plist - English */
 "CFBundleDisplayName" = "LinKee";
+"NSCalendarsUsageDescription" = "LinKee needs calendar access when you choose to save study plans or dates to the system calendar.";
+"NSCalendarsFullAccessUsageDescription" = "LinKee needs calendar access when you choose to save study plans or dates to the system calendar.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "LinKee needs permission to add study plans or dates to your calendar when you turn on calendar sync.";
+"NSRemindersUsageDescription" = "LinKee needs Reminders access when you choose to add study reminders alongside calendar events.";
+"NSRemindersFullAccessUsageDescription" = "LinKee needs Reminders access when you choose to add study reminders alongside calendar events.";
+"NSPhotoLibraryUsageDescription" = "LinKee needs photo library access to save images you share or select as bookmarks, and to recognize text in images.";
+"NSPhotoLibraryAddUsageDescription" = "LinKee needs permission to save images to your photo library when you export or save content.";

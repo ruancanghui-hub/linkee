@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
 
+import '../../core/services/collector_progress_service.dart';
 import '../../domain/models/fragment.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/widgets/lianji_fragment_cover.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
+import '../../shared/widgets/collector_save_celebration.dart';
 import '../../shared/widgets/lianji_pressable.dart';
 import 'share_save_controller.dart';
 
@@ -110,7 +112,7 @@ class ShareReviewBody extends StatelessWidget {
       case ParseState.alreadyExists:
         return ShareReviewExistsBody(c: c);
       case ParseState.saved:
-        return const ShareReviewSavedBody();
+        return ShareReviewSavedBody(c: c);
     }
   }
 }
@@ -364,19 +366,53 @@ class ShareTargetChainCard extends StatelessWidget {
 }
 
 class ShareReviewSavedBody extends StatelessWidget {
-  const ShareReviewSavedBody({super.key});
+  const ShareReviewSavedBody({super.key, required this.c});
+
+  final ShareSaveController c;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    final reward = c.lastSaveReward.value;
+    if (reward != null && reward.xpGained > 0) {
+      return FutureBuilder(
+        future: Get.isRegistered<CollectorProgressService>()
+            ? Get.find<CollectorProgressService>().load()
+            : null,
+        builder: (context, snap) {
+          return CollectorSaveCelebration(
+            reward: reward,
+            reduceMotion: snap.data?.reduceCelebration ?? false,
+            onDone: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                Modular.to.navigate('/main/');
+              }
+            },
+          );
+        },
+      );
+    }
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          LianjiHugeIcon('check', size: 48, color: LianjiTokens.pinkDeep),
-          SizedBox(height: 16),
-          Text(
+          const LianjiHugeIcon('check', size: 48, color: LianjiTokens.pinkDeep),
+          const SizedBox(height: 16),
+          const Text(
             '收藏成功',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 24),
+          TextButton(
+            onPressed: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                Modular.to.navigate('/main/');
+              }
+            },
+            child: const Text('完成'),
           ),
         ],
       ),

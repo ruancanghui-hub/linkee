@@ -6,6 +6,7 @@ class HiveBoxNames {
   static const String chains = 'chains';
   static const String chainNodes = 'chain_nodes';
   static const String studySessions = 'study_sessions';
+  static const String collectorProgress = 'collector_progress';
 }
 
 /// Hive TypeId（每个模型一个唯一 ID，用于 Adapter）

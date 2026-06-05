@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 
 import '../../../core/services/check_in_service.dart';
+import '../../../core/services/collector_progress_service.dart';
+import '../../../domain/models/collector_profile.dart';
 import '../../../core/services/incoming_share_coordinator.dart';
 import '../../../core/services/local_profile_service.dart';
 import '../../../core/services/study_stats_service.dart';
@@ -30,6 +32,7 @@ class MineController extends GetxController {
   final checkInStreak = 0.obs;
   final checkInTotal = 0.obs;
   final weekCheckFlags = <bool>[].obs;
+  final collectorProfile = Rxn<CollectorProfile>();
 
   @override
   void onInit() {
@@ -52,10 +55,17 @@ class MineController extends GetxController {
       bio.value = _profile.bio;
       joinDays.value = _profile.joinDays;
       await _loadCheckIn();
+      await _loadCollector();
       dashboard.value = await _stats.loadDashboard();
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> _loadCollector() async {
+    if (!Get.isRegistered<CollectorProgressService>()) return;
+    collectorProfile.value =
+        await Get.find<CollectorProgressService>().load();
   }
 
   Future<void> _loadCheckIn() async {
@@ -79,6 +89,12 @@ class MineController extends GetxController {
   }
 
   CheckInState get checkInState => _checkIn.state;
+
+  Future<void> setReduceCelebration(bool value) async {
+    if (!Get.isRegistered<CollectorProgressService>()) return;
+    await Get.find<CollectorProgressService>().setReduceCelebration(value);
+    await _loadCollector();
+  }
 
   Future<void> reloadProfile() async {
     nickname.value = _profile.nickname;

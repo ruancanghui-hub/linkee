@@ -16,6 +16,7 @@ import '../core/services/study_stats_service.dart';
 import '../core/services/fragment_learn_service.dart';
 import '../core/services/local_profile_service.dart';
 import '../core/services/check_in_service.dart';
+import '../core/services/collector_progress_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +58,11 @@ void _registerRepositories() {
     final checkIn = CheckInService();
     Get.put(checkIn, permanent: true);
     checkIn.load();
+  }
+  if (!Get.isRegistered<CollectorProgressService>()) {
+    final collector = CollectorProgressService();
+    Get.put(collector, permanent: true);
+    collector.load();
   }
 }
 

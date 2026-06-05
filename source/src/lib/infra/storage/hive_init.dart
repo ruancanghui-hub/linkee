@@ -33,6 +33,7 @@ Future<void> initHive() async {
   await Hive.openBox<dynamic>(HiveBoxNames.chains);
   await Hive.openBox<dynamic>(HiveBoxNames.chainNodes);
   await Hive.openBox<dynamic>(HiveBoxNames.studySessions);
+  await Hive.openBox<dynamic>(HiveBoxNames.collectorProgress);
 
   await seedDemoFragmentsIfEmpty();
 }

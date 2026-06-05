@@ -1,2 +1,9 @@
 /* Localized Info.plist - 简体中文 */
 "CFBundleDisplayName" = "链记";
+"NSCalendarsUsageDescription" = "链记在您选择「保存到系统日历」时，需要访问日历以创建学习提醒。";
+"NSCalendarsFullAccessUsageDescription" = "链记在您选择「保存到系统日历」时，需要访问日历以创建学习提醒。";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "链记在您开启日历同步时，需要写入权限以将学习计划添加到系统日历。";
+"NSRemindersUsageDescription" = "链记在您选择同步到提醒事项时，需要访问提醒事项以创建学习提醒。";
+"NSRemindersFullAccessUsageDescription" = "链记在您选择同步到提醒事项时，需要访问提醒事项以创建学习提醒。";
+"NSPhotoLibraryUsageDescription" = "链记需要访问相册中的图片，以便您通过分享或手动选择图片保存为收藏，并进行文字识别。";
+"NSPhotoLibraryAddUsageDescription" = "链记需要权限以将内容保存到您的相册。";

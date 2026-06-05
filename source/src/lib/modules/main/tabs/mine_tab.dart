@@ -9,6 +9,8 @@ import '../../../shared/widgets/lianji_hero.dart';
 import '../../../shared/utils/my_utils.dart';
 import '../../../core/services/cache_clear_service.dart';
 import '../../../shared/widgets/lianji_cache_clear_dialog.dart';
+import '../../../shared/widgets/collector_daily_quest_card.dart';
+import '../../../shared/widgets/collector_level_bar.dart';
 import '../../../shared/widgets/lianji_check_in_card.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
@@ -126,6 +128,22 @@ class _MineTabState extends State<MineTab> {
                     ),
                     const SizedBox(height: 18),
                     _profileTile(),
+                    const SizedBox(height: 20),
+                    _sectionLabel('收藏家等级'),
+                    const SizedBox(height: 10),
+                    Obx(() {
+                      final p = _c.collectorProfile.value;
+                      if (p == null) return const SizedBox.shrink();
+                      return CollectorLevelBar(profile: p);
+                    }),
+                    const SizedBox(height: 12),
+                    Obx(() {
+                      final p = _c.collectorProfile.value;
+                      if (p == null || p.dailyQuests.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+                      return CollectorDailyQuestCard(profile: p);
+                    }),
                     const SizedBox(height: 20),
                     _sectionLabel('每日签到'),
                     const SizedBox(height: 10),
@@ -274,6 +292,23 @@ class _MineTabState extends State<MineTab> {
         const SizedBox(height: 12),
         _AppleGroup(
           children: [
+            Obx(() {
+              final reduce = _c.collectorProfile.value?.reduceCelebration ?? false;
+              return SwitchListTile(
+                title: const Text(
+                  '减少收藏庆祝动效',
+                  style: TextStyle(fontSize: 16, color: LianjiTokens.ink),
+                ),
+                subtitle: Text(
+                  '仅保留 +XP 飘字',
+                  style: TextStyle(fontSize: 13, color: LianjiTokens.muted),
+                ),
+                value: reduce,
+                activeThumbColor: LianjiTokens.pinkDeep,
+                onChanged: (v) => _c.setReduceCelebration(v),
+              );
+            }),
+            _divider(),
             _ListRow(
               label: '清理缓存',
               value: _cacheLabel,

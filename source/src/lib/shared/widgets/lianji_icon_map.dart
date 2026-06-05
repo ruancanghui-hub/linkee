@@ -7,7 +7,10 @@ List<List<dynamic>>? lianjiHugeIconData(String name) {
   return switch (name) {
     // 导航
     'arrow-left' => HugeIcons.strokeRoundedArrowLeft01,
-    'chevron' || 'chevron-right' => HugeIcons.strokeRoundedArrowRight01,
+    'arrow-right' ||
+    'chevron' ||
+    'chevron-right' =>
+      HugeIcons.strokeRoundedArrowRight01,
     'close' => HugeIcons.strokeRoundedCancel01,
     'more' || 'more-horizontal' => HugeIcons.strokeRoundedMoreHorizontal,
 
@@ -69,6 +72,8 @@ List<List<dynamic>>? lianjiHugeIconData(String name) {
     'timer' => HugeIcons.strokeRoundedTimer01,
     'user' => HugeIcons.strokeRoundedUserCircle,
     'star' => HugeIcons.strokeRoundedStar,
+    'award' => HugeIcons.strokeRoundedAward01,
+    'trophy' => HugeIcons.strokeRoundedChampion,
     _ => null,
   };
 }

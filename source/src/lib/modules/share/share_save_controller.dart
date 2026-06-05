@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
+import '../../core/services/collector_progress_service.dart';
 import '../../core/services/default_chain_service.dart';
+import '../../domain/models/save_reward_result.dart';
 import '../../core/services/image_ocr_service.dart';
 import '../../core/services/incoming_share_coordinator.dart';
 import '../../core/services/link_metadata_service.dart';
@@ -53,6 +55,8 @@ class ShareSaveController extends GetxController {
   final sourceText = ''.obs;
   final sourceImagePath = ''.obs;
   final ocrPreview = ''.obs;
+  final lastSaveReward = Rxn<SaveRewardResult>();
+  final fromExternalShare = false.obs;
 
   void initWithUrl(
     String inputUrl, {
@@ -67,11 +71,13 @@ class ShareSaveController extends GetxController {
         parseState.value != ParseState.saved) {
       return;
     }
+    fromExternalShare.value = false;
     url.value = inputUrl;
     parse();
   }
 
   Future<void> initWithPayload(ShareImportPayload payload) async {
+    fromExternalShare.value = true;
     final payloadUrl = payload.url?.trim() ?? '';
     if (payloadUrl.isNotEmpty) {
       initWithUrl(
@@ -266,6 +272,7 @@ class ShareSaveController extends GetxController {
           : await _defaultChain.defaultChainId();
 
       Fragment fragment;
+      var isNewFragment = false;
       if (parseState.value == ParseState.alreadyExists &&
           existingFragment.value != null) {
         fragment = existingFragment.value!;
@@ -276,6 +283,7 @@ class ShareSaveController extends GetxController {
           return false;
         }
         await _fragmentRepo.create(fragment);
+        isNewFragment = true;
       }
 
       final nodes = await _chainRepo.getNodesByChainId(currentChainId);
@@ -291,6 +299,17 @@ class ShareSaveController extends GetxController {
           order: nodes.length + 1,
         ),
       );
+
+      if (isNewFragment && Get.isRegistered<CollectorProgressService>()) {
+        lastSaveReward.value = await Get.find<CollectorProgressService>()
+            .onFragmentSaved(
+          fragment,
+          isNew: true,
+          fromShareExtension: fromExternalShare.value,
+        );
+      } else {
+        lastSaveReward.value = null;
+      }
 
       parseState.value = ParseState.saved;
       IncomingShareCoordinator.instance.notifyRefreshed();

@@ -12,6 +12,7 @@ import '../modules/not_found/not_found_module.dart';
 import '../modules/share/share_module.dart';
 import '../modules/splash/splash_module.dart';
 import '../modules/fragment/fragment_module.dart';
+import '../modules/achievement/achievement_module.dart';
 import '../modules/chain/chain_module.dart';
 import 'routes/app_routes.dart';
 
@@ -37,6 +38,7 @@ class AppModule extends Module {
     r.module('/share', module: ShareModule());
     r.module('/fragment', module: FragmentModule());
     r.module('/chain', module: ChainModule());
+    r.module('/achievement', module: AchievementModule());
     r.module('/404', module: NotFoundModule());
   }
 }
