@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 
 import '../../core/services/collector_progress_service.dart';
 import '../../core/services/default_chain_service.dart';
+import '../../core/services/local_profile_service.dart';
+import '../../domain/models/fragment_save_context.dart';
+import '../../domain/models/learn_status.dart';
 import '../../domain/models/save_reward_result.dart';
 import '../../core/services/image_ocr_service.dart';
 import '../../core/services/incoming_share_coordinator.dart';
@@ -301,11 +304,29 @@ class ShareSaveController extends GetxController {
       );
 
       if (isNewFragment && Get.isRegistered<CollectorProgressService>()) {
+        final chainFragmentCount = nodes.length + 1;
+        var masteredCount = 0;
+        try {
+          final mastered =
+              await _fragmentRepo.getByLearnStatus(LearnStatus.mastered);
+          masteredCount = mastered.length;
+        } catch (_) {}
+        final joinDays = Get.isRegistered<LocalProfileService>()
+            ? Get.find<LocalProfileService>().joinDays
+            : 1;
+        final saveCtx = FragmentSaveContext(
+          chainFragmentCount: chainFragmentCount,
+          hasShareImage: sourceImagePath.value.isNotEmpty ||
+              (fragment.localCoverPath?.isNotEmpty ?? false),
+          masteredFragmentCount: masteredCount,
+          joinDays: joinDays,
+        );
         lastSaveReward.value = await Get.find<CollectorProgressService>()
             .onFragmentSaved(
           fragment,
           isNew: true,
           fromShareExtension: fromExternalShare.value,
+          ctx: saveCtx,
         );
       } else {
         lastSaveReward.value = null;

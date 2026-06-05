@@ -21,6 +21,18 @@ class CollectorProfile {
     this.weeklySaveCount = 0,
     this.weeklyQuestWeekKey = '',
     this.weeklyQuestClaimed = false,
+    this.imageSaveCount = 0,
+    this.usedTagKeys = const {},
+    this.maxChainFragmentCount = 0,
+    this.maxDaySaveCount = 0,
+    this.weekendSaveCount = 0,
+    this.recentSaveTimestampsMs = const [],
+    this.unlockedBadgeDates = const {},
+    this.completedSetIds = const {},
+    this.displayTitleOverride,
+    this.midnightSaveTriggered = false,
+    this.masteredSnapshot = 0,
+    this.joinDaysSnapshot = 1,
   });
 
   final int totalXp;
@@ -41,11 +53,29 @@ class CollectorProfile {
   final int weeklySaveCount;
   final String weeklyQuestWeekKey;
   final bool weeklyQuestClaimed;
+  final int imageSaveCount;
+  final Set<String> usedTagKeys;
+  final int maxChainFragmentCount;
+  final int maxDaySaveCount;
+  final int weekendSaveCount;
+  final List<int> recentSaveTimestampsMs;
+  final Map<String, String> unlockedBadgeDates;
+  final Set<String> completedSetIds;
+  final String? displayTitleOverride;
+  final bool midnightSaveTriggered;
+  final int masteredSnapshot;
+  final int joinDaysSnapshot;
 
   int get distinctPlatformCount => platformSaveCounts.keys.length;
 
   int platformCount(String platformKey) =>
       platformSaveCounts[platformKey] ?? 0;
+
+  int get hourlySaveBurstCount {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final oneHourAgo = now - 3600000;
+    return recentSaveTimestampsMs.where((t) => t >= oneHourAgo).length;
+  }
 
   CollectorProfile copyWith({
     int? totalXp,
@@ -66,6 +96,18 @@ class CollectorProfile {
     int? weeklySaveCount,
     String? weeklyQuestWeekKey,
     bool? weeklyQuestClaimed,
+    int? imageSaveCount,
+    Set<String>? usedTagKeys,
+    int? maxChainFragmentCount,
+    int? maxDaySaveCount,
+    int? weekendSaveCount,
+    List<int>? recentSaveTimestampsMs,
+    Map<String, String>? unlockedBadgeDates,
+    Set<String>? completedSetIds,
+    String? displayTitleOverride,
+    bool? midnightSaveTriggered,
+    int? masteredSnapshot,
+    int? joinDaysSnapshot,
   }) {
     return CollectorProfile(
       totalXp: totalXp ?? this.totalXp,
@@ -87,6 +129,21 @@ class CollectorProfile {
       weeklySaveCount: weeklySaveCount ?? this.weeklySaveCount,
       weeklyQuestWeekKey: weeklyQuestWeekKey ?? this.weeklyQuestWeekKey,
       weeklyQuestClaimed: weeklyQuestClaimed ?? this.weeklyQuestClaimed,
+      imageSaveCount: imageSaveCount ?? this.imageSaveCount,
+      usedTagKeys: usedTagKeys ?? this.usedTagKeys,
+      maxChainFragmentCount:
+          maxChainFragmentCount ?? this.maxChainFragmentCount,
+      maxDaySaveCount: maxDaySaveCount ?? this.maxDaySaveCount,
+      weekendSaveCount: weekendSaveCount ?? this.weekendSaveCount,
+      recentSaveTimestampsMs:
+          recentSaveTimestampsMs ?? this.recentSaveTimestampsMs,
+      unlockedBadgeDates: unlockedBadgeDates ?? this.unlockedBadgeDates,
+      completedSetIds: completedSetIds ?? this.completedSetIds,
+      displayTitleOverride: displayTitleOverride ?? this.displayTitleOverride,
+      midnightSaveTriggered:
+          midnightSaveTriggered ?? this.midnightSaveTriggered,
+      masteredSnapshot: masteredSnapshot ?? this.masteredSnapshot,
+      joinDaysSnapshot: joinDaysSnapshot ?? this.joinDaysSnapshot,
     );
   }
 
@@ -109,6 +166,18 @@ class CollectorProfile {
         'weeklySaveCount': weeklySaveCount,
         'weeklyQuestWeekKey': weeklyQuestWeekKey,
         'weeklyQuestClaimed': weeklyQuestClaimed,
+        'imageSaveCount': imageSaveCount,
+        'usedTagKeys': usedTagKeys.toList(),
+        'maxChainFragmentCount': maxChainFragmentCount,
+        'maxDaySaveCount': maxDaySaveCount,
+        'weekendSaveCount': weekendSaveCount,
+        'recentSaveTimestampsMs': recentSaveTimestampsMs,
+        'unlockedBadgeDates': unlockedBadgeDates,
+        'completedSetIds': completedSetIds.toList(),
+        'displayTitleOverride': displayTitleOverride,
+        'midnightSaveTriggered': midnightSaveTriggered,
+        'masteredSnapshot': masteredSnapshot,
+        'joinDaysSnapshot': joinDaysSnapshot,
       };
 
   factory CollectorProfile.fromJson(Map<String, dynamic> json) {
@@ -117,6 +186,13 @@ class CollectorProfile {
     if (rawCounts is Map) {
       rawCounts.forEach((k, v) {
         counts[k.toString()] = v is int ? v : int.tryParse('$v') ?? 0;
+      });
+    }
+    final rawDates = json['unlockedBadgeDates'];
+    final badgeDates = <String, String>{};
+    if (rawDates is Map) {
+      rawDates.forEach((k, v) {
+        badgeDates[k.toString()] = v.toString();
       });
     }
     return CollectorProfile(
@@ -148,6 +224,25 @@ class CollectorProfile {
       weeklySaveCount: json['weeklySaveCount'] as int? ?? 0,
       weeklyQuestWeekKey: json['weeklyQuestWeekKey'] as String? ?? '',
       weeklyQuestClaimed: json['weeklyQuestClaimed'] as bool? ?? false,
+      imageSaveCount: json['imageSaveCount'] as int? ?? 0,
+      usedTagKeys: (json['usedTagKeys'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toSet(),
+      maxChainFragmentCount: json['maxChainFragmentCount'] as int? ?? 0,
+      maxDaySaveCount: json['maxDaySaveCount'] as int? ?? 0,
+      weekendSaveCount: json['weekendSaveCount'] as int? ?? 0,
+      recentSaveTimestampsMs:
+          (json['recentSaveTimestampsMs'] as List<dynamic>? ?? [])
+              .map((e) => e is int ? e : int.tryParse('$e') ?? 0)
+              .toList(),
+      unlockedBadgeDates: badgeDates,
+      completedSetIds: (json['completedSetIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toSet(),
+      displayTitleOverride: json['displayTitleOverride'] as String?,
+      midnightSaveTriggered: json['midnightSaveTriggered'] as bool? ?? false,
+      masteredSnapshot: json['masteredSnapshot'] as int? ?? 0,
+      joinDaysSnapshot: json['joinDaysSnapshot'] as int? ?? 1,
     );
   }
 }

@@ -7,6 +7,7 @@ import 'package:lianji/core/services/collector_telemetry.dart';
 import 'package:lianji/domain/models/collector_profile.dart';
 import 'package:lianji/domain/models/collector_quest.dart';
 import 'package:lianji/domain/models/fragment.dart';
+import 'package:lianji/domain/models/fragment_save_context.dart';
 import 'package:lianji/domain/models/save_reward_result.dart';
 import 'package:lianji/infra/storage/hive_constants.dart';
 
@@ -107,16 +108,24 @@ class CollectorProgressService {
       next = next.copyWith(
         weeklyQuestWeekKey: week,
         weeklySaveCount: 0,
+        weekendSaveCount: 0,
         weeklyQuestClaimed: false,
       );
     }
     return next;
   }
 
+  List<BadgeDefinition> nearUnlockBadges(CollectorProfile p, {int limit = 3}) =>
+      CollectorBadgeRegistry.nearUnlockBadges(p, limit: limit);
+
+  BadgeSetProgress? platformExplorerProgress(CollectorProfile p) =>
+      CollectorBadgeRegistry.platformExplorerProgress(p);
+
   Future<SaveRewardResult> onFragmentSaved(
     Fragment fragment, {
     required bool isNew,
     bool fromShareExtension = false,
+    FragmentSaveContext ctx = const FragmentSaveContext(),
   }) async {
     var profile = _ensureSchedulesFresh(await _store.read());
     final level = levelFromXp(profile.totalXp);
@@ -173,6 +182,45 @@ class CollectorProgressService {
     final todaySaveCount = profile.todaySaveCount + 1;
     final weeklySaveCount = profile.weeklySaveCount + 1;
 
+    var imageSaveCount = profile.imageSaveCount;
+    if (ctx.hasShareImage ||
+        (fragment.localCoverPath != null &&
+            fragment.localCoverPath!.isNotEmpty)) {
+      imageSaveCount++;
+    }
+
+    final usedTagKeys = Set<String>.from(profile.usedTagKeys);
+    for (final tag in fragment.tags) {
+      if (tag.isNotEmpty) usedTagKeys.add(tag);
+    }
+
+    var maxChainFragmentCount = profile.maxChainFragmentCount;
+    if (ctx.chainFragmentCount > maxChainFragmentCount) {
+      maxChainFragmentCount = ctx.chainFragmentCount;
+    }
+
+    var maxDaySaveCount = profile.maxDaySaveCount;
+    if (todaySaveCount > maxDaySaveCount) {
+      maxDaySaveCount = todaySaveCount;
+    }
+
+    var weekendSaveCount = profile.weekendSaveCount;
+    if (now.weekday == DateTime.saturday || now.weekday == DateTime.sunday) {
+      weekendSaveCount++;
+    }
+
+    var recentTimestamps = List<int>.from(profile.recentSaveTimestampsMs)
+      ..add(now.millisecondsSinceEpoch);
+    if (recentTimestamps.length > 10) {
+      recentTimestamps =
+          recentTimestamps.sublist(recentTimestamps.length - 10);
+    }
+
+    var midnightSaveTriggered = profile.midnightSaveTriggered;
+    if (!midnightSaveTriggered && hour >= 0 && hour < 4) {
+      midnightSaveTriggered = true;
+    }
+
     final questUpdate = _updateQuests(
       profile: profile,
       todaySaveCount: todaySaveCount,
@@ -205,12 +253,48 @@ class CollectorProgressService {
       weeklySaveCount: weeklySaveCount,
       dailyQuests: questUpdate.dailyQuests,
       weeklyQuestClaimed: questUpdate.weeklyClaimed,
+      imageSaveCount: imageSaveCount,
+      usedTagKeys: usedTagKeys,
+      maxChainFragmentCount: maxChainFragmentCount,
+      maxDaySaveCount: maxDaySaveCount,
+      weekendSaveCount: weekendSaveCount,
+      recentSaveTimestampsMs: recentTimestamps,
+      midnightSaveTriggered: midnightSaveTriggered,
+      masteredSnapshot: ctx.masteredFragmentCount,
+      joinDaysSnapshot: ctx.joinDays,
     );
 
     final newBadges = CollectorBadgeRegistry.newlyUnlocked(profile, after);
     if (newBadges.isNotEmpty) {
       after = after.copyWith(
         unlockedBadgeIds: {...after.unlockedBadgeIds, ...newBadges},
+      );
+    }
+
+    final badgeDates = Map<String, String>.from(after.unlockedBadgeDates);
+    for (final id in newBadges) {
+      badgeDates.putIfAbsent(id, () => today);
+    }
+
+    var completedSetIds = Set<String>.from(after.completedSetIds);
+    final newlyCompletedSets = <String>[];
+    var displayTitleOverride = after.displayTitleOverride;
+
+    if (CollectorBadgeRegistry.isPlatformExplorerComplete(after) &&
+        !completedSetIds
+            .contains(CollectorBadgeRegistry.platformExplorerSetId)) {
+      completedSetIds.add(CollectorBadgeRegistry.platformExplorerSetId);
+      newlyCompletedSets.add(CollectorBadgeRegistry.platformExplorerSetId);
+      displayTitleOverride = '多平台收藏家';
+    }
+
+    if (badgeDates.length != after.unlockedBadgeDates.length ||
+        completedSetIds.length != after.completedSetIds.length ||
+        displayTitleOverride != after.displayTitleOverride) {
+      after = after.copyWith(
+        unlockedBadgeDates: badgeDates,
+        completedSetIds: completedSetIds,
+        displayTitleOverride: displayTitleOverride,
       );
     }
 
@@ -231,6 +315,7 @@ class CollectorProgressService {
       newLevelTitle: titleForLevel(newLevel),
       newBadgeIds: newBadges,
       completedQuestIds: completedQuestIds,
+      completedSetIds: newlyCompletedSets,
       streakIncreased: streakResult.increased,
       collectionStreakDays: after.collectionStreakDays,
       totalSavedCount: after.totalSavedCount,

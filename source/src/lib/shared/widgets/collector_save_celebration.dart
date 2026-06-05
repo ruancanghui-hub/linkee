@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_modular/flutter_modular.dart';
 
+import '../../core/services/collector_badge_registry.dart';
 import '../../core/services/collector_telemetry.dart';
 import '../../domain/models/save_reward_result.dart';
 import '../theme/lianji_tokens.dart';
@@ -103,11 +105,21 @@ class _CollectorSaveCelebrationState extends State<CollectorSaveCelebration>
     if (r.streakIncreased && r.collectionStreakDays > 1) {
       MyUtils.showToast('连收 ${r.collectionStreakDays} 天 🔥');
     }
+    for (final setId in r.completedSetIds) {
+      if (setId == CollectorBadgeRegistry.platformExplorerSetId) {
+        MyUtils.showToast('套装完成 · 多平台收藏家');
+      }
+    }
 
     if (widget.reduceMotion) return;
 
-    for (final badgeId in r.newBadgeIds) {
+    for (var i = 0; i < r.newBadgeIds.length; i++) {
       if (!mounted) return;
+      if (i > 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+        if (!mounted) return;
+      }
+      final badgeId = r.newBadgeIds[i];
       CollectorTelemetry.track('badge_unlock_sheet', {'id': badgeId});
       await showCollectorBadgeUnlockSheet(context, badgeId: badgeId);
     }
@@ -185,7 +197,14 @@ class _CollectorSaveCelebrationState extends State<CollectorSaveCelebration>
                 textAlign: TextAlign.center,
               ),
             ],
-            const SizedBox(height: 28),
+            const SizedBox(height: 16),
+            if (widget.reward.newBadgeIds.isNotEmpty ||
+                widget.reward.leveledUp)
+              TextButton(
+                onPressed: () => Modular.to.pushNamed('/achievement/'),
+                child: const Text('查看成就 ›'),
+              ),
+            const SizedBox(height: 8),
             if (widget.onDone != null)
               TextButton(
                 onPressed: widget.onDone,

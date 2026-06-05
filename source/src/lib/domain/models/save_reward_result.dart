@@ -8,6 +8,7 @@ class SaveRewardResult {
     this.newLevelTitle = '链记新手',
     this.newBadgeIds = const [],
     this.completedQuestIds = const [],
+    this.completedSetIds = const [],
     this.streakIncreased = false,
     this.collectionStreakDays = 0,
     this.totalSavedCount = 0,
@@ -20,6 +21,7 @@ class SaveRewardResult {
   final String newLevelTitle;
   final List<String> newBadgeIds;
   final List<String> completedQuestIds;
+  final List<String> completedSetIds;
   final bool streakIncreased;
   final int collectionStreakDays;
   final int totalSavedCount;
@@ -28,5 +30,6 @@ class SaveRewardResult {
       leveledUp ||
       newBadgeIds.isNotEmpty ||
       streakIncreased ||
-      completedQuestIds.isNotEmpty;
+      completedQuestIds.isNotEmpty ||
+      completedSetIds.isNotEmpty;
 }

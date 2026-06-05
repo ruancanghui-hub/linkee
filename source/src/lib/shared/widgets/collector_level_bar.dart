@@ -18,7 +18,7 @@ class CollectorLevelBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final svc = Get.find<CollectorProgressService>();
     final level = svc.levelFromXp(profile.totalXp);
-    final title = svc.titleForLevel(level);
+    final title = profile.displayTitleOverride ?? svc.titleForLevel(level);
     final floor = svc.levelFloorXp(level);
     final nextFloor =
         level < 10 ? svc.levelFloorXp(level + 1) : profile.totalXp;
