@@ -11,8 +11,9 @@
 ## 使用方式
 
 1. 按 **第二节 → 第十一节** 在 App Store Connect 逐项填写。
-2. 用 **第十二节** 勾选工程与合规项，全部通过后再选构建版本并「提交审核」。
-3. Bundle ID、版本号以 **当前仓库** 为准；若改过 `pubspec.yaml` 或 Xcode，先刷新本文「快速参考」表。
+2. **可直接复制的中英文商店文案**：[`docs/APP_STORE_CONNECT_METADATA.md`](./APP_STORE_CONNECT_METADATA.md)
+3. 用 **第十二节** 勾选工程与合规项，全部通过后再选构建版本并「提交审核」。
+4. Bundle ID、版本号以 **当前仓库** 为准；若改过 `pubspec.yaml` 或 Xcode，先刷新本文「快速参考」表。
 
 ---
 
@@ -135,7 +136,8 @@ LinKee · Save links, build your learning path.
 
 ## 五、截图与预览
 
-参考：`docs/页面/README.md`（9:16 · 1080×1920）
+参考：`docs/页面/README.md`（9:16 · 1080×1920）  
+宣传页设计提示词（中英文）：[`docs/APP_STORE_PROMO_DESIGN_PROMPTS.md`](./APP_STORE_PROMO_DESIGN_PROMPTS.md)
 
 | 设备 | 数量 | 建议画面 |
 |------|------|----------|
@@ -294,6 +296,7 @@ LinKee · Save links, build your learning path.
 
 | 文档 | 说明 |
 |------|------|
+| [APP_STORE_CONNECT_METADATA.md](./APP_STORE_CONNECT_METADATA.md) | **Connect 填表文案（中英文，可复制）** |
 | [Product-Spec.md](../Product-Spec.md) | 功能与验收标准 |
 | [PRODUCT-MODEL.md](../PRODUCT-MODEL.md) | 产品模型 |
 | [docs/页面/README.md](./页面/README.md) | 页面 IA 与截图参考 |
