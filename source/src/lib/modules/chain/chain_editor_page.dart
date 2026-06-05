@@ -443,12 +443,13 @@ class _NodeListItem extends StatelessWidget {
           const SizedBox(width: 12),
           LianjiFragmentCover(
             coverUrl: node.coverUrl,
+            localCoverPath: node.localCoverPath,
+            referer: node.referer,
             seedKey: node.fragmentId,
-            platform: 'link',
-            width: 48,
-            height: 48,
-            borderRadius: 12,
-            iconSize: 22,
+            platform: node.platform,
+            width: FragmentCoverSize.compact.width,
+            height: FragmentCoverSize.compact.height,
+            borderRadius: FragmentCoverSize.compact.borderRadius,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -661,18 +662,9 @@ class _BottomActions extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  Container(
-                                    width: 56, height: 56,
-                                    child: LianjiFragmentCover(
-                                      coverUrl: frag.coverUrl,
-                                      referer: frag.url,
-                                      seedKey: frag.id,
-                                      platform: frag.platform.name,
-                                      width: 56,
-                                      height: 56,
-                                      borderRadius: 12,
-                                      iconSize: 22,
-                                    ),
+                                  LianjiFragmentCover.forFragment(
+                                    frag,
+                                    size: FragmentCoverSize.picker,
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(

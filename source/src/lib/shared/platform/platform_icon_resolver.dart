@@ -4,7 +4,8 @@ import '../../domain/models/platform.dart';
 abstract final class PlatformIconResolver {
   static const _dir = 'assets/images/platform_icons/';
 
-  static const _defaultWeb = '${_dir}37_夸克.png';
+  static const defaultAsset = '${_dir}37_夸克.png';
+  static const _defaultWeb = defaultAsset;
 
   /// URL 关键词 → 图标文件（先匹配先生效）
   static const _urlRules = <({List<String> keys, String file})>[

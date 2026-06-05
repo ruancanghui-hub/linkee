@@ -8,7 +8,21 @@ import '../theme/lianji_tokens.dart';
 import 'fragment_cover_background.dart';
 import 'lianji_huge_icon.dart';
 
-/// 品牌 IP 占位：场景背景 + 居中 IP 图
+/// 碎片封面常用尺寸（全项目统一）
+class FragmentCoverSize {
+  const FragmentCoverSize(this.width, this.height, this.borderRadius);
+
+  final double width;
+  final double height;
+  final double borderRadius;
+
+  static const compact = FragmentCoverSize(48, 48, 12);
+  static const standard = FragmentCoverSize(80, 80, 14);
+  static const preview = FragmentCoverSize(72, 72, 12);
+  static const picker = FragmentCoverSize(56, 56, 12);
+}
+
+/// 品牌 IP 占位：场景背景 + 居中 IP 图（非碎片列表默认兜底）
 class LianjiIpPlaceholder extends StatelessWidget {
   const LianjiIpPlaceholder({
     super.key,
@@ -97,7 +111,7 @@ class LianjiIpPlaceholder extends StatelessWidget {
   }
 }
 
-/// 碎片封面：优先网络原图，失败或无图时用场景背景 + 品牌 IP
+/// 碎片封面：分享图 → 链接封面 → [app_icons_50] 平台图标
 class LianjiFragmentCover extends StatelessWidget {
   const LianjiFragmentCover({
     super.key,
@@ -108,63 +122,82 @@ class LianjiFragmentCover extends StatelessWidget {
     this.width = 80,
     this.height = 80,
     this.borderRadius = 14,
-    this.iconSize = 32,
-    this.iconColor,
     this.backgroundColor,
     this.gradient,
     this.showIpOnFallback = false,
     this.fallbackImagePath,
     this.localCoverPath,
+    this.platformIconFill = true,
   });
+
+  /// 全项目统一：从 [Fragment] 构建封面
+  factory LianjiFragmentCover.forFragment(
+    Fragment fragment, {
+    FragmentCoverSize size = FragmentCoverSize.standard,
+    String? fallbackImagePath,
+    bool platformIconFill = true,
+  }) {
+    return LianjiFragmentCover(
+      coverUrl: fragment.coverUrl,
+      localCoverPath: fragment.localCoverPath,
+      referer: fragment.url,
+      seedKey: fragment.id,
+      platform: fragment.platform.name,
+      width: size.width,
+      height: size.height,
+      borderRadius: size.borderRadius,
+      fallbackImagePath: fallbackImagePath,
+      platformIconFill: platformIconFill,
+    );
+  }
 
   final String? coverUrl;
   /// 源页 URL，作为图片请求的 Referer
   final String? referer;
-  /// 用于稳定选择默认场景背景（通常传 fragment.id 或 url）
   final String? seedKey;
   final String platform;
   final double width;
   final double height;
   final double borderRadius;
-  final double iconSize;
-  final Color? iconColor;
   final Color? backgroundColor;
   final Gradient? gradient;
   final bool showIpOnFallback;
-  /// 网络封面失败时的本地兜底图（如系统分享图片）
+  /// 分享带入、尚未持久化前的本地图（优先于 [coverUrl]）
   final String? fallbackImagePath;
-  /// 分享原图，优先于 [coverUrl] 展示
+  /// 已持久化的分享原图（最高优先级）
   final String? localCoverPath;
+  /// 无封面时平台图标是否铺满区域
+  final bool platformIconFill;
 
   @override
   Widget build(BuildContext context) {
-    final local = localCoverPath?.trim();
-    if (local != null && local.isNotEmpty) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: _fileCover(local),
-        ),
-      );
-    }
-
-    final hasCover = coverUrl != null && coverUrl!.trim().isNotEmpty;
-    final hasFallbackImage =
-        fallbackImagePath != null && fallbackImagePath!.trim().isNotEmpty;
-    final cover = coverUrl?.trim() ?? '';
-    final useFileCover = hasCover && !_looksLikeRemoteUrl(cover);
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: SizedBox(
         width: width,
         height: height,
-        child: hasCover
-            ? (useFileCover ? _fileCover(cover) : _networkCover())
-            : (hasFallbackImage ? _fileCover(fallbackImagePath!.trim()) : _platformOrIpFallback()),
+        child: _resolveCover(),
       ),
     );
+  }
+
+  Widget _resolveCover() {
+    final local = localCoverPath?.trim();
+    if (local != null && local.isNotEmpty) {
+      return _fileCover(local);
+    }
+
+    final incoming = fallbackImagePath?.trim();
+    if (incoming != null && incoming.isNotEmpty) {
+      return _fileCover(incoming);
+    }
+
+    final cover = coverUrl?.trim() ?? '';
+    if (cover.isNotEmpty) {
+      return _looksLikeRemoteUrl(cover) ? _networkCover() : _fileCover(cover);
+    }
+
+    return _platformIconFallback();
   }
 
   bool _looksLikeRemoteUrl(String value) =>
@@ -177,15 +210,17 @@ class LianjiFragmentCover extends StatelessWidget {
       headers: headers,
       width: width,
       height: height,
-      placeholder: _platformOrIpFallback(),
-      fallback: () {
-        final fallback = fallbackImagePath?.trim();
-        if (fallback != null && fallback.isNotEmpty) {
-          return _fileCover(fallback);
-        }
-        return _platformOrIpFallback();
-      },
+      placeholder: _platformIconFallback(),
+      fallback: _resolveCoverAfterNetworkFailure,
     );
+  }
+
+  Widget _resolveCoverAfterNetworkFailure() {
+    final incoming = fallbackImagePath?.trim();
+    if (incoming != null && incoming.isNotEmpty) {
+      return _fileCover(incoming);
+    }
+    return _platformIconFallback();
   }
 
   Map<String, String>? _buildImageHeaders() {
@@ -198,7 +233,6 @@ class LianjiFragmentCover extends StatelessWidget {
       headers['Referer'] = _normalizeReferer(cover, ref);
     } else {
       final host = Uri.tryParse(cover)?.host.toLowerCase() ?? '';
-      // B站封面图在部分设备/网络下需要可接受的 Referer
       if (host.contains('hdslb.com')) {
         headers['Referer'] = 'https://www.bilibili.com';
       } else if (host.contains('yximgs.com')) {
@@ -223,17 +257,19 @@ class LianjiFragmentCover extends StatelessWidget {
   }
 
   Widget _fileCover(String path) {
-    final file = File(path);
     return Image.file(
-      file,
+      File(path),
       width: width,
       height: height,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => _platformOrIpFallback(),
+      errorBuilder: (_, __, ___) => _platformIconFallback(),
     );
   }
 
-  Widget _platformOrIpFallback() {
+  Widget _platformIconFallback() {
+    if (showIpOnFallback) {
+      return _ipFallback();
+    }
     final asset = PlatformIconResolver.resolve(
       url: referer,
       platformName: platform,
@@ -242,25 +278,48 @@ class LianjiFragmentCover extends StatelessWidget {
   }
 
   Widget _platformIconCover(String assetPath) {
-    final iconSize = (width < height ? width : height) * 0.52;
+    final fit = platformIconFill ? BoxFit.cover : BoxFit.contain;
+    final resolvedSize = platformIconFill
+        ? null
+        : (width < height ? width : height) * 0.52;
+
+    Widget buildIcon(String path, {double? iconW, double? iconH}) {
+      return Image.asset(
+        path,
+        width: iconW ?? width,
+        height: iconH ?? height,
+        fit: fit,
+        errorBuilder: (_, __, ___) {
+          if (path == PlatformIconResolver.defaultAsset) {
+            return Container(
+              width: width,
+              height: height,
+              color: const Color(0xFFF3F3F6),
+              alignment: Alignment.center,
+              child: LianjiHugeIcon(
+                'image',
+                size: (width < height ? width : height) * 0.4,
+                color: LianjiTokens.muted,
+              ),
+            );
+          }
+          return buildIcon(PlatformIconResolver.defaultAsset);
+        },
+      );
+    }
+
+    if (platformIconFill) {
+      return buildIcon(assetPath);
+    }
+
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF3F3F6),
-        borderRadius: BorderRadius.circular(borderRadius),
-      ),
-      child: Center(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(iconSize * 0.22),
-          child: Image.asset(
-            assetPath,
-            width: iconSize,
-            height: iconSize,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => _ipFallback(),
-          ),
-        ),
+      color: const Color(0xFFF3F3F6),
+      alignment: Alignment.center,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(resolvedSize! * 0.22),
+        child: buildIcon(assetPath, iconW: resolvedSize, iconH: resolvedSize),
       ),
     );
   }
@@ -280,7 +339,7 @@ class LianjiFragmentCover extends StatelessWidget {
       gradient: gradient,
       seedKey: seedKey ?? referer,
       imageScale: _fallbackIpScale,
-      showIp: showIpOnFallback,
+      showIp: true,
     );
   }
 }
@@ -371,7 +430,6 @@ class LianjiFragmentHeroCover extends StatelessWidget {
             width: double.infinity,
             height: 220,
             borderRadius: 0,
-            showIpOnFallback: false,
           ),
           if (hasVisual)
             DecoratedBox(
@@ -409,5 +467,4 @@ class LianjiFragmentHeroCover extends StatelessWidget {
       ),
     );
   }
-
 }

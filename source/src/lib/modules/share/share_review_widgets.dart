@@ -34,15 +34,10 @@ class ShareReviewPreviewCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LianjiFragmentCover(
-            coverUrl: fragment.coverUrl,
-            referer: url,
-            seedKey: fragment.id.isNotEmpty ? fragment.id : url,
-            platform: fragment.platform.name,
+          LianjiFragmentCover.forFragment(
+            fragment,
+            size: FragmentCoverSize.preview,
             fallbackImagePath: fallbackImagePath,
-            width: 72,
-            height: 72,
-            borderRadius: 12,
           ),
           const SizedBox(width: 14),
           Expanded(

@@ -73,6 +73,9 @@ class ChainEditorController extends GetxController {
           fragmentId: n.fragmentId,
           title: frag?.title ?? '未知碎片',
           coverUrl: frag?.coverUrl,
+          localCoverPath: frag?.localCoverPath,
+          referer: frag?.url,
+          platform: frag?.platform.name ?? 'other',
           order: n.order,
           nodeNote: n.nodeNote,
         );
@@ -100,6 +103,9 @@ class ChainEditorController extends GetxController {
       fragmentId: fragment.id,
       title: fragment.title,
       coverUrl: fragment.coverUrl,
+      localCoverPath: fragment.localCoverPath,
+      referer: fragment.url,
+      platform: fragment.platform.name,
       order: nodes.length + 1,
     ));
     _loadAvailableFragments();
@@ -136,6 +142,9 @@ class ChainEditorController extends GetxController {
       fragmentId: n.fragmentId,
       title: n.title,
       coverUrl: n.coverUrl,
+      localCoverPath: n.localCoverPath,
+      referer: n.referer,
+      platform: n.platform,
       order: n.order,
       nodeNote: trimmed.isEmpty ? null : trimmed,
     );
@@ -215,6 +224,9 @@ class EditorNode {
   final String fragmentId;
   final String title;
   final String? coverUrl;
+  final String? localCoverPath;
+  final String? referer;
+  final String platform;
   final int order;
   final String? nodeNote;
 
@@ -223,6 +235,9 @@ class EditorNode {
     required this.fragmentId,
     required this.title,
     this.coverUrl,
+    this.localCoverPath,
+    this.referer,
+    this.platform = 'other',
     required this.order,
     this.nodeNote,
   });
@@ -232,6 +247,9 @@ class EditorNode {
     String? fragmentId,
     String? title,
     String? coverUrl,
+    String? localCoverPath,
+    String? referer,
+    String? platform,
     int? order,
     String? nodeNote,
   }) {
@@ -240,6 +258,9 @@ class EditorNode {
       fragmentId: fragmentId ?? this.fragmentId,
       title: title ?? this.title,
       coverUrl: coverUrl ?? this.coverUrl,
+      localCoverPath: localCoverPath ?? this.localCoverPath,
+      referer: referer ?? this.referer,
+      platform: platform ?? this.platform,
       order: order ?? this.order,
       nodeNote: nodeNote ?? this.nodeNote,
     );

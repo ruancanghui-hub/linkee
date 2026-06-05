@@ -472,18 +472,7 @@ class _FragmentCard extends StatelessWidget {
             SizedBox(
               width: 80,
               height: 80,
-              child: LianjiFragmentCover(
-                coverUrl: fragment.coverUrl,
-                localCoverPath: fragment.localCoverPath,
-                referer: fragment.url,
-                seedKey: fragment.id,
-                platform: fragment.platform.name,
-                width: 80,
-                height: 80,
-                borderRadius: 14,
-                iconSize: 32,
-                iconColor: Colors.white,
-              ),
+              child: LianjiFragmentCover.forFragment(fragment),
             ),
             const SizedBox(width: 14),
             Expanded(

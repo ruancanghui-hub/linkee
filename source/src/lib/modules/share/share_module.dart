@@ -289,10 +289,9 @@ class _QuickAddPageState extends State<_QuickAddPage> {
             referer: _urlController.text.trim(),
             seedKey: _urlController.text.trim(),
             platform: Platform.fromUrl(_urlController.text).name,
-            width: 48,
-            height: 48,
+            width: FragmentCoverSize.compact.width,
+            height: FragmentCoverSize.compact.height,
             borderRadius: 10,
-            iconSize: 22,
           ),
           const SizedBox(width: 12),
           Expanded(

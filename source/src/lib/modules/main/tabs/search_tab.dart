@@ -7,6 +7,7 @@ import '../../../domain/models/fragment.dart';
 import '../../../shared/theme/lianji_layout.dart';
 import '../../../shared/theme/lianji_tokens.dart';
 import '../../../shared/theme/lianji_typography.dart';
+import '../../../shared/widgets/lianji_fragment_cover.dart';
 import '../../../shared/widgets/lianji_hero.dart';
 import '../../../shared/widgets/lianji_huge_icon.dart';
 import '../../../shared/widgets/lianji_pressable.dart';
@@ -409,16 +410,9 @@ class _FragmentResultTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: LianjiTokens.pinkSoft,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Center(
-                child: LianjiHugeIcon('image', size: 22, color: LianjiTokens.pinkDeep),
-              ),
+            LianjiFragmentCover.forFragment(
+              fragment,
+              size: FragmentCoverSize.compact,
             ),
             const SizedBox(width: 12),
             Expanded(

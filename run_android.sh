@@ -7,6 +7,8 @@ export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 export JAVA_HOME="${JAVA_HOME:-$HOME/.local/jdk-17/Contents/Home}"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$PATH"
 
+cd "$ROOT" || exit 1
+bash "$ROOT/source/src/tool/gradle-prefetch.sh" || exit 1
 cd "$SRC" || exit 1
 
 echo ">> 检查 adb 设备..."
