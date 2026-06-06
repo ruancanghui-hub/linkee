@@ -10,6 +10,8 @@
 - `exports/05-review-progress.png`：进度与复盘，1290 x 2796
 - `exports/06-local-first.png`：本地优先，1290 x 2796
 - `exports/preview_all.png`：总览预览图
+- `exports-2064/`：新版 iPhone 截图，6 张，全部 2064 x 2752
+- `exports-ipad/`：iPad 截图，4 张，全部 2048 x 2732
 
 源文件：
 

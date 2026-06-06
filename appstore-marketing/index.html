@@ -186,8 +186,10 @@
     </main>
     <script>
       const exportId = new URLSearchParams(window.location.search).get("export");
+      const exportSize = new URLSearchParams(window.location.search).get("size");
       if (exportId) {
         document.documentElement.classList.add("export-mode");
+        if (exportSize) document.documentElement.classList.add(`size-${exportSize}`);
         for (const board of document.querySelectorAll("[data-export]")) {
           if (board.dataset.export !== exportId) board.remove();
         }

@@ -17,6 +17,84 @@ html, body { margin: 0; background: #e9e7ee; color: var(--text); font-family: "S
 .export-mode .stage { display: block; padding: 0; }
 .export-mode .poster,
 .export-mode .hero-board { margin: 0; }
+.export-mode.size-iphone2064 .poster {
+  width: 2064px;
+  height: 2752px;
+}
+.export-mode.size-iphone2064 .poster-copy {
+  left: 140px;
+  right: 140px;
+}
+.export-mode.size-iphone2064 .poster-copy.top {
+  top: 120px;
+}
+.export-mode.size-iphone2064 .poster-copy.bottom {
+  bottom: 118px;
+}
+.export-mode.size-iphone2064 .poster-copy h2 {
+  font-size: 112px;
+}
+.export-mode.size-iphone2064 .poster-copy p {
+  max-width: 1180px;
+  font-size: 42px;
+}
+.export-mode.size-iphone2064 .phone {
+  width: 900px;
+  height: 1948px;
+  top: 50%;
+}
+.export-mode.size-iphone2064 .corner-ip {
+  right: 150px;
+  width: 340px;
+  height: 340px;
+}
+.export-mode.size-iphone2064 .poster::before {
+  right: 150px;
+  top: 360px;
+}
+
+.export-mode.size-ipad .poster {
+  width: 2048px;
+  height: 2732px;
+}
+.export-mode.size-ipad .poster-copy {
+  left: 120px;
+  right: auto;
+  width: 760px;
+  text-align: left;
+}
+.export-mode.size-ipad .poster-copy.top {
+  top: 250px;
+}
+.export-mode.size-ipad .poster-copy.bottom {
+  bottom: 260px;
+}
+.export-mode.size-ipad .poster-copy h2 {
+  font-size: 118px;
+}
+.export-mode.size-ipad .poster-copy p {
+  margin: 0;
+  max-width: 760px;
+  font-size: 44px;
+}
+.export-mode.size-ipad .phone {
+  left: auto;
+  right: 150px;
+  top: 50%;
+  width: 860px;
+  height: 1862px;
+  transform: translateY(-50%);
+}
+.export-mode.size-ipad .corner-ip {
+  right: 90px;
+  bottom: 80px;
+  width: 330px;
+  height: 330px;
+}
+.export-mode.size-ipad .poster::before {
+  right: 120px;
+  top: 340px;
+}
 
 .poster {
   position: relative;
