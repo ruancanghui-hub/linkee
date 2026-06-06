@@ -35,7 +35,19 @@ def resolve_flutter_build_version
 end
 
 platform :ios do
+  private_lane :ensure_asc_credentials! do
+    has_ids = ENV["ASC_KEY_ID"].to_s.strip != "" && ENV["ASC_ISSUER_ID"].to_s.strip != ""
+    has_key = ENV["ASC_KEY_FILE"].to_s.strip != "" || ENV["ASC_KEY_CONTENT"].to_s.strip != ""
+    return if has_ids && has_key
+
+    UI.user_error!(
+      "缺少 App Store Connect API 凭证。请复制 fastlane/.env.example 为 fastlane/.env，" \
+      "填写 ASC_KEY_ID、ASC_ISSUER_ID，并将 AuthKey_*.p8 放到 fastlane/ 目录（ASC_KEY_FILE）。"
+    )
+  end
+
   private_lane :asc_api_key do
+    ensure_asc_credentials!
     key_file = ENV["ASC_KEY_FILE"].to_s.strip
     if !key_file.empty?
       path = File.expand_path(key_file, __dir__)
@@ -85,13 +97,9 @@ platform :ios do
     )
   end
 
-  desc "构建并提交 App Store 审核（默认不自动提交）"
-  lane :release do
-    api_key = asc_api_key
-    prepare_flutter
-
+  private_lane :deliver_ipa do
     deliver(
-      api_key: api_key,
+      api_key: asc_api_key,
       ipa: resolve_build_ipa_path,
       skip_metadata: ENV.fetch("SKIP_METADATA", "true") == "true",
       skip_screenshots: ENV.fetch("SKIP_SCREENSHOTS", "true") == "true",
@@ -101,5 +109,16 @@ platform :ios do
       run_precheck_before_submit: false,
       precheck_include_in_app_purchases: false
     )
+  end
+
+  desc "仅上传已构建的 IPA（跳过 flutter build，需先 flutter build ipa）"
+  lane :upload do
+    deliver_ipa
+  end
+
+  desc "构建并提交 App Store 审核（默认不自动提交）"
+  lane :release do
+    prepare_flutter
+    deliver_ipa
   end
 end

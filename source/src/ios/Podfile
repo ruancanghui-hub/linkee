@@ -1,5 +1,5 @@
 # home_widget 等依赖要求 iOS 14+（见各插件 .podspec）
-platform :ios, '14.0'
+platform :ios, '15.5'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -42,7 +42,7 @@ post_install do |installer|
     # permission_handler：未编译进对应宏时，日历/通知等 request() 会直接 denied 且不弹系统授权框
     # 见 https://github.com/Baseflow/flutter-permission-handler/blob/main/permission_handler/README.md#ios
     target.build_configurations.each do |config|
-      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '14.0'
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
         '$(inherited)',
         'PERMISSION_EVENTS=1',

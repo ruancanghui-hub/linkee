@@ -27,6 +27,12 @@ Flutter/flutter_export_environment.sh
 ServiceDefinitions.json
 Runner/GeneratedPluginRegistrant.*
 
+# Fastlane secrets
+fastlane/.env
+fastlane/AuthKey_*.p8
+fastlane/report.xml
+fastlane/test_output
+
 # Exceptions to above rules.
 !default.mode1v3
 !default.mode2v3
