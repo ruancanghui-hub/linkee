@@ -107,6 +107,9 @@ open -a Simulator
 echo ">> wait ${WAIT}s for simulator to register"
 sleep "$WAIT"
 
+# shellcheck source=load_supabase_env.sh
+source "$SCRIPT_DIR/load_supabase_env.sh"
+
 echo ">> flutter pub get"
 flutter pub get
 
@@ -127,9 +130,13 @@ for _a in "$@"; do
     break
   fi
 done
-if [[ "$_has_device" == false ]]; then
-  echo ">> flutter run -d ios $*"
-  exec flutter run -d ios "$@"
+if ((${#SUPABASE_DART_DEFINES[@]} > 0)); then
+  echo ">> Supabase: ${SUPABASE_URL}"
 fi
-echo ">> flutter run $*"
-exec flutter run "$@"
+
+if [[ "$_has_device" == false ]]; then
+  echo ">> flutter run -d ios ${SUPABASE_DART_DEFINES[*]} $*"
+  exec flutter run -d ios "${SUPABASE_DART_DEFINES[@]}" "$@"
+fi
+echo ">> flutter run ${SUPABASE_DART_DEFINES[*]} $*"
+exec flutter run "${SUPABASE_DART_DEFINES[@]}" "$@"

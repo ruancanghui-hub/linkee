@@ -167,15 +167,25 @@ class IncomingShareCoordinator {
         mergedUrl = ShareUrlExtractor.extract(file.path) ??
             ShareUrlExtractor.extract(file.message);
       }
+      // Android 常把「正文+链接」放在 path，需剥离 URL 后保留标题文案
+      final pathCompanion = ShareUrlExtractor.extractCompanionText(file.path);
+      if (pathCompanion != null) {
+        mergedText = mergedText == null
+            ? pathCompanion
+            : '$mergedText\n$pathCompanion';
+      }
       // 图片: 优先取第一个找到的图片
       if (mergedImagePath == null && _looksLikeImagePath(file.path)) {
         mergedImagePath = file.path;
       }
-      // 文本: 合并所有文本
+      // 文本: 合并 message 字段
       if (file.message?.trim().isNotEmpty == true) {
+        final messageCompanion =
+            ShareUrlExtractor.extractCompanionText(file.message) ??
+                file.message!.trim();
         mergedText = mergedText == null
-            ? file.message
-            : '$mergedText\n${file.message}';
+            ? messageCompanion
+            : '$mergedText\n$messageCompanion';
       }
     }
 

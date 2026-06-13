@@ -33,8 +33,9 @@ enum Platform {
       return Platform.other; // 抖音暂归为其他
     } else if (lower.contains('kuaishou.com') ||
         lower.contains('kuaishou.cn') ||
-        lower.contains('chenzhongtech.com')) {
-      return Platform.other;
+        lower.contains('chenzhongtech.com') ||
+        lower.contains('gifshow.com')) {
+      return Platform.other; // 快手暂归为 other，displayName 单独映射
     }
     return Platform.web;
   }

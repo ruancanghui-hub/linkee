@@ -60,6 +60,9 @@ class ShareSaveController extends GetxController {
   final ocrPreview = ''.obs;
   final lastSaveReward = Rxn<SaveRewardResult>();
   final fromExternalShare = false.obs;
+  final metadataConfidence = 0.0.obs;
+  final metadataNeedsReview = true.obs;
+  final metadataParseSource = ''.obs;
 
   void initWithUrl(
     String inputUrl, {
@@ -121,8 +124,28 @@ class ShareSaveController extends GetxController {
         ocrText = result.fullText.trim().isNotEmpty ? result.fullText.trim() : null;
       }
 
-      final meta = await _metadata.resolve(url.value);
-      debugPrint('ShareSaveController: meta resolved - title=${meta.title}, coverUrl=${meta.coverUrl}, platform=${meta.platform}');
+      final meta = await _metadata.resolve(
+        url.value,
+        shareText: sourceText.value,
+      );
+      metadataConfidence.value = meta.confidence;
+      metadataNeedsReview.value = meta.needsReview;
+      metadataParseSource.value = meta.source.name;
+      debugPrint(
+        'ShareSaveController: meta resolved - title=${meta.title}, '
+        'coverUrl=${meta.coverUrl}, confidence=${meta.confidence}, '
+        'needsReview=${meta.needsReview}, source=${meta.source}',
+      );
+
+      String? localCoverPath;
+      final coverUrl = meta.coverUrl?.trim();
+      if (coverUrl != null && coverUrl.isNotEmpty) {
+        localCoverPath = await _shareImageStore.cacheRemoteCover(
+          coverUrl,
+          refererUrl: url.value,
+        );
+      }
+
       final mergedDescription = [
         meta.description?.trim() ?? '',
         sourceText.value.trim(),
@@ -133,6 +156,7 @@ class ShareSaveController extends GetxController {
         title: meta.title,
         description: mergedDescription.isEmpty ? null : mergedDescription,
         coverUrl: meta.coverUrl,
+        localCoverPath: localCoverPath,
         platform: meta.platform,
         tags: [_inferTag(url.value, meta.platform)],
       );

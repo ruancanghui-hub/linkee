@@ -13,8 +13,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# shellcheck source=load_supabase_env.sh
+source "$ROOT/scripts/load_supabase_env.sh"
+
 echo ">> flutter pub get"
 flutter pub get
 
-echo ">> flutter run -d chrome $*"
-exec flutter run -d chrome "$@"
+if ((${#SUPABASE_DART_DEFINES[@]} > 0)); then
+  echo ">> Supabase: ${SUPABASE_URL}"
+fi
+
+echo ">> flutter run -d chrome ${SUPABASE_DART_DEFINES[*]} $*"
+exec flutter run -d chrome "${SUPABASE_DART_DEFINES[@]}" "$@"

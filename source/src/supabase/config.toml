@@ -1,6 +1,6 @@
 # Minimal Supabase CLI config. Run: supabase db push / supabase functions deploy
 
-project_id = "your-project-ref"
+project_id = "dddxxbmlgcqociehqmhk"
 
 [api]
 enabled = true

@@ -20,6 +20,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# shellcheck source=load_supabase_env.sh
+source "$ROOT/scripts/load_supabase_env.sh"
+
 TARGET="${TARGET:-ios}"
 
 echo ">> flutter pub get"
@@ -31,11 +34,17 @@ if [[ "$TARGET" == "ios" ]]; then
     echo "IOS_FLAVOR 只能是 release 或 profile，当前: $IOS_FLAVOR" >&2
     exit 1
   fi
+  if ((${#SUPABASE_DART_DEFINES[@]} > 0)); then
+    echo ">> Supabase: ${SUPABASE_URL}"
+  fi
   echo ">> flutter build ios --$IOS_FLAVOR"
-  flutter build ios --"$IOS_FLAVOR"
+  flutter build ios --"$IOS_FLAVOR" "${SUPABASE_DART_DEFINES[@]}"
 else
+  if ((${#SUPABASE_DART_DEFINES[@]} > 0)); then
+    echo ">> Supabase: ${SUPABASE_URL}"
+  fi
   echo ">> flutter build apk --release"
-  flutter build apk --release
+  flutter build apk --release "${SUPABASE_DART_DEFINES[@]}"
 fi
 
 echo ">> flutter install（请连接真机；Android 需开启 USB 调试与授权）"

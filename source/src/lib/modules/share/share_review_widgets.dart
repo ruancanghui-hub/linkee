@@ -117,6 +117,55 @@ class ShareReviewBody extends StatelessWidget {
   }
 }
 
+/// 识别置信度不足时提示用户核对标题与封面。
+class ShareReviewIncompleteBanner extends StatelessWidget {
+  const ShareReviewIncompleteBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF8E6),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFFFD666)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline, size: 20, color: Colors.amber.shade800),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '识别不完整，请核对后再收藏',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: LianjiTokens.ink,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '标题或封面可能未从链接自动获取，可点击下方编辑补充。',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: LianjiTokens.muted,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class ShareReviewLoadingBody extends StatelessWidget {
   const ShareReviewLoadingBody({super.key});
 
@@ -154,6 +203,13 @@ class ShareReviewSuccessBody extends StatelessWidget {
       children: [
         ShareTargetChainCard(c: c),
         const SizedBox(height: 12),
+        Obx(() {
+          if (!c.metadataNeedsReview.value) return const SizedBox.shrink();
+          return const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: ShareReviewIncompleteBanner(),
+          );
+        }),
         ShareReviewPreviewCard(
           fragment: fragment,
           url: c.url.value,

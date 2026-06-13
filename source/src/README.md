@@ -20,6 +20,10 @@ Dart 包名：`till365`（`pubspec.yaml` 的 `name`）。
    - 设置密钥：`supabase secrets set GEMINI_API_KEY=你的_Google_AI_Studio_Key`  
    - 部署：`supabase functions deploy history_of_today`  
    - 函数源码：[supabase/functions/history_of_today/index.ts](supabase/functions/history_of_today/index.ts)
+4. **Edge Function** `resolve_link`（分享链接标题/封面解析兜底）：  
+   - 部署：`./scripts/deploy_resolve_link.sh` 或 `supabase functions deploy resolve_link --no-verify-jwt`  
+   - 函数源码：[supabase/functions/resolve_link/index.ts](supabase/functions/resolve_link/index.ts)  
+   - 客户端未配置 Supabase 时仅走本机 HTML 解析；配置后客户端失败会自动请求该函数。
 
 ## iOS VIP 买断内购（服务端验单）
 

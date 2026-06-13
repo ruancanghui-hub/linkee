@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app/app_module.dart';
+import '../core/config/env_config.dart';
 import '../app/app_widget.dart';
 import '../infra/storage/hive_init.dart' show initHive, ensureDefaultChainAfterBootstrap;
 import '../shared/utils/sp_utils.dart';
@@ -20,6 +22,13 @@ import '../core/services/collector_progress_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  EnvConfig.load(Flavor.dev);
+  if (EnvConfig.hasSupabaseConfig) {
+    await Supabase.initialize(
+      url: EnvConfig.supabaseUrl,
+      anonKey: EnvConfig.supabaseAnonKey,
+    );
+  }
   await SpUtils.getInstance();
   await initHive();
 
