@@ -4,7 +4,7 @@
 > 相关代码：`source/src/ios/`、`source/src/assets/legal/`、`Product-Spec.md`  
 > 自动化上传：`source/src/ios/fastlane/`（`beta` → TestFlight，`release` → 上传 IPA）
 
-**最后更新**：2026-06-01
+**最后更新**：2026-06-12
 
 ---
 
@@ -150,7 +150,7 @@ LinKee · Save links, build your learning path.
 
 ## 六、App 隐私（Privacy Nutrition Label + 问卷）
 
-依据：`source/src/assets/legal/privacy_zh.md`、`Product-Spec.md` NFR-003
+依据：`source/src/assets/legal/privacy_zh.md`、`Product-Spec.md` NFR-003、`docs/superpowers/specs/2026-06-12-ad-monetization-design.md`
 
 | 数据类型 | 收集？ | 用途 | 关联用户 | 用于追踪 |
 |----------|--------|------|----------|----------|
@@ -159,12 +159,19 @@ LinKee · Save links, build your learning path.
 | 精确位置 | 否 | — | — | — |
 | 通讯录 | 否 | — | — | — |
 | 相册 | 仅用户主动选图时 | 功能 | 否 | 否 |
-| 标识符/诊断 | 仅接入第三方 SDK 时 | 崩溃分析 | 视 SDK | 否 |
+| 标识符（设备 ID / 广告 ID） | **海外用户、接入 AdMob 时** | 第三方广告 | 视 SDK 披露 | **否**（非个性化，不请求 IDFA） |
+| 广告数据（展示/点击等） | **海外免费用户** | 第三方广告 | 否 | 否 |
+| 诊断 | 仅接入第三方 SDK 时 | 崩溃分析 | 视 SDK | 否 |
 
 **说明（审核备注可复述）**：
 
 - 链接解析仅请求网页 **Open Graph 等公开元数据**，不上传完整浏览记录。
 - 核心数据 **本地优先**（Hive 等），卸载或清数据即删除。
+- **广告（2026-06-12 起）**：仅 **海外 App Store** 免费用户；使用 **Google AdMob**（开屏 + 可选激励视频）；默认 **非个性化广告**，**不请求 IDFA**；App Privacy 问卷选 **「不用于追踪」**。
+- **开屏广告**：仅冷启动，距上次展示 **≥ 6 小时**；Share Extension、链路学习模式 **无广告**。
+- **激励视频**：用户 **主动点击** 才加载；完整观看后才发放链路配额奖励。
+- **VIP 用户**（IAP 上线后）：免全部广告。
+- **中国大陆 App Store**：当前版本 **不展示广告**。
 - 若生产包接入 **Supabase**、崩溃统计，问卷须勾选对应 SDK。
 
 ---
@@ -203,10 +210,21 @@ LinKee · Save links, build your learning path.
 
 ```
 1. 链记为本地优先的链接收藏与学习路线工具；无需登录即可使用收藏、建链、学习记录等核心功能。
-2. 测试分享：Safari 打开 https 链接 → 分享 →「链记」→ 应出现保存/解析界面（需 Share Extension 已安装）。
+
+2. 测试系统分享：Safari 打开 https 链接 → 分享 →「链记」→ 应出现保存/解析界面（需 Share Extension 已安装）。
+
 3. 链接解析仅请求公开元数据（标题、封面），不抓取文章/视频正文。
-4. 若本构建含登录/VIP：测试账号 [邮箱] / 密码 [密码]；未登录时购买 VIP 会提示先登录。
-5. 设置内可查看《用户协议》《隐私政策》；账号注销可通过应用内入口邮件至 ruancanghui@163.com。
+
+4. 广告说明（海外 App Store 免费用户）：
+   - 使用 Google AdMob；默认非个性化广告，不请求 IDFA（App Privacy 选「不用于追踪」）。
+   - 开屏广告：仅冷启动，距上次展示 ≥ 6 小时；Share Extension 与链路学习模式无广告。
+   - 激励视频：可选；用户主动点击「观看广告解锁」后才加载，完整观看后增加免费链路额度。
+   - VIP 用户（IAP 上线后）免全部广告；中国大陆 App Store 当前不展示广告。
+
+5. 若本构建含登录/VIP：测试账号 [邮箱] / 密码 [密码]；未登录时购买 VIP 会提示先登录。
+
+6. 设置内可查看《用户协议》《隐私政策》；账号注销可通过应用内入口邮件至 ruancanghui@163.com。
+   隐私政策 URL：https://ruancanghui-hub.github.io/linkee/privacy.html
 ```
 
 - [ ] 若含账号体系：已提供 **演示账号** 或说明无需登录即可完成审核
@@ -219,9 +237,9 @@ LinKee · Save links, build your learning path.
 | 项目 | 建议 |
 |------|------|
 | 出口合规（加密） | 仅标准加密 → 通常选豁免 |
-| 广告标识符 / 追踪 | 无广告则选「否」 |
+| 广告标识符 / 追踪 | **有广告（海外 AdMob）**；默认非个性化、**不请求 IDFA** → 选「**否**」用于追踪 |
 | 儿童类别 | 非儿童 App |
-| 中国区 | App Store 一般不要求 ICP；有官网/服务需自行合规 |
+| 中国区 | App Store 一般不要求 ICP；有官网/服务需自行合规；**中国区 Store 当前不展示广告** |
 
 ---
 
@@ -331,7 +349,7 @@ LinKee · Save links, build your learning path.
 
 - [ ] 描述 / 截图 / 审核备注与真实功能一致（分享、本地存储）
 - [ ] [legal-site](./legal-site/) 已部署 HTTPS，Connect 已填隐私政策 URL + 支持 URL
-- [ ] App 隐私问卷与隐私政策一致（本地用户内容、不追踪）
+- [ ] App 隐私问卷与隐私政策一致（本地用户内容、**海外 AdMob 广告数据、不追踪**）
 - [ ] 无未配置 IAP 的购买入口（首版 MVP）
 
 ### D. 构建与标识
@@ -365,3 +383,4 @@ LinKee · Save links, build your learning path.
 |------|------|
 | 2026-06-01 | 初版：汇总 Connect 填表项、隐私、权限、Extension、合规与工程自检 |
 | 2026-06-01 | 合规过审：协议链记化、权限瘦身、Extension 注册、第十七节门禁、legal-site |
+| 2026-06-12 | 广告变现：AdMob 海外开屏/激励视频、非个性化/不追踪、6h 开屏间隔、审核备注与 App Privacy 更新 |

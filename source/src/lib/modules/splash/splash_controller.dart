@@ -4,6 +4,8 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
 
 import '../../app/routes/app_routes.dart';
+import '../../core/ads/ad_app_open_service.dart';
+import '../../core/ads/vip_status_resolver.dart';
 import '../../shared/constants/my_constants.dart';
 import '../../shared/utils/sp_utils.dart';
 
@@ -28,6 +30,9 @@ class SplashController extends GetxController {
     if (_navigated) return;
     _navigated = true;
     await SpUtils.putBool(MyConstants.storageSplashPageShowed, true);
+    if (Get.isRegistered<AdAppOpenService>()) {
+      await Get.find<AdAppOpenService>().showIfAvailable(isVip: resolveIsVip());
+    }
     Modular.to.navigate(AppRoutes.main);
   }
 }

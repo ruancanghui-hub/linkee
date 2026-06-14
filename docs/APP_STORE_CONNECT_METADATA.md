@@ -2,7 +2,7 @@
 
 > 复制到 [App Store Connect](https://appstoreconnect.apple.com) 对应字段。  
 > 与 `docs/APP_STORE_REVIEW_CHECKLIST.md` 配套使用；提审前请核对版本号、URL 可访问性。  
-> **最后更新**：2026-06-03
+> **最后更新**：2026-06-12
 
 ---
 
@@ -88,6 +88,9 @@
 【隐私说明】
 我们仅在您添加链接时请求该页面的公开信息（如 Open Graph 标题、封面图），用于展示卡片，不会上传您的完整浏览记录。核心数据保存在您的设备上；卸载应用或清除数据后，本地内容将删除。
 
+【广告说明（海外免费用户）】
+非中国大陆 App Store 的免费用户可能看到 Google AdMob 提供的开屏广告（冷启动、距上次展示 ≥ 6 小时）与可选激励视频（主动点击观看）。默认非个性化广告，不请求 IDFA。VIP 用户免广告。详见应用内《隐私政策》。
+
 链记 · 收藏链接，串成你的学习之路。
 
 技术支持：ruancanghui@163.com
@@ -134,11 +137,17 @@
 
 3. 链接解析说明：仅请求目标网页的公开元数据（Open Graph 标题、描述、封面图），不抓取文章或视频正文。
 
-4. 本版本未提供需登录才能完成的审核路径；核心功能不依赖账号。若界面存在登录入口，可忽略，不影响审核主流程。
+4. 广告说明（海外 App Store 免费用户）：
+   - 使用 Google AdMob；默认非个性化广告，不请求 IDFA（App Privacy 选「不用于追踪」）。
+   - 开屏广告：仅冷启动，距上次展示 ≥ 6 小时；Share Extension 与链路学习模式无广告。
+   - 激励视频：可选；用户主动点击「观看广告解锁」后才加载，完整观看后增加免费链路额度。
+   - VIP 用户（IAP 上线后）免全部广告；中国大陆 App Store 当前不展示广告。
 
-5. 应用内「设置 / 我的」可查看《用户协议》《隐私政策》。账号注销或数据相关问题可邮件联系：ruancanghui@163.com
+5. 本版本未提供需登录才能完成的审核路径；核心功能不依赖账号。若界面存在登录入口，可忽略，不影响审核主流程。
 
-6. 隐私政策 URL：https://ruancanghui-hub.github.io/linkee/privacy.html
+6. 应用内「设置 / 我的」可查看《用户协议》《隐私政策》。账号注销或数据相关问题可邮件联系：ruancanghui@163.com
+
+7. 隐私政策 URL：https://ruancanghui-hub.github.io/linkee/privacy.html
 ```
 
 ## 7. 出口合规 / 内容权利（问卷参考）
@@ -148,7 +157,7 @@
 | 使用加密 | 是（HTTPS 等标准加密） |
 | 符合豁免 | 是（仅标准加密，选 5.x 豁免类） |
 | 第三方内容 | 用户自行添加的链接与元数据 |
-| 广告 / IDFA 追踪 | 无广告则选「否」 |
+| 广告 / IDFA 追踪 | **有广告（海外 AdMob）**；默认非个性化、不请求 IDFA → **不用于追踪** |
 | 儿童类别 | 非专为儿童设计 |
 
 ---
@@ -200,6 +209,9 @@ Core idea: Fragments are dots; chains are lines.
 【Privacy】
 We only request public metadata from pages you save (e.g. Open Graph title and image) to display cards. We do not upload your full browsing history. Core data remains on your device until you delete the app or clear data.
 
+【Ads (overseas free users)】
+Free users on non–mainland China App Store may see Google AdMob app open ads (cold start, ≥ 6 hours since last show) and optional rewarded video (user-initiated). Non-personalized by default; no IDFA request. VIP users see no ads. See in-app Privacy Policy.
+
 LinKee · Save links, build your learning path.
 
 Support: ruancanghui@163.com
@@ -245,11 +257,17 @@ Save links, build your learning path.
 
 3. Link parsing: we only fetch public metadata (Open Graph title, description, cover image), not full page or video content.
 
-4. No demo account is required for review. Optional sign-in, if visible, is not needed to complete the main flow.
+4. Ads (overseas App Store free users):
+   - Google AdMob; non-personalized by default, no IDFA request (App Privacy: “Not used for tracking”).
+   - App open ad: cold start only, ≥ 6 hours since last show; no ads in Share Extension or chain study mode.
+   - Rewarded video: optional; user must tap “Watch ad to unlock”; reward granted only after full view.
+   - VIP users (when IAP is live): no ads. Mainland China App Store: ads disabled.
 
-5. Terms and Privacy are available in Settings / Profile. Contact: ruancanghui@163.com
+5. No demo account is required for review. Optional sign-in, if visible, is not needed to complete the main flow.
 
-6. Privacy Policy URL: https://ruancanghui-hub.github.io/linkee/privacy.html
+6. Terms and Privacy are available in Settings / Profile. Contact: ruancanghui@163.com
+
+7. Privacy Policy URL: https://ruancanghui-hub.github.io/linkee/privacy.html
 ```
 
 ## 7. Export compliance / content
@@ -259,28 +277,38 @@ Save links, build your learning path.
 | Encryption | Yes (standard HTTPS/TLS) |
 | Exempt | Yes (standard encryption only) |
 | Third-party content | User-provided URLs and public metadata |
-| Ads / tracking | No ads → No tracking |
+| Ads / tracking | **Ads yes (overseas AdMob)**; non-personalized, no IDFA → **No tracking** |
 | Kids category | Not designed for kids |
 
 ---
 
 # 三、App 隐私（Privacy Nutrition Label）填写指引
 
-在 App Store Connect → **App 隐私** 中按隐私政策如实勾选。首版 MVP 建议：
+在 App Store Connect → **App 隐私** 中按隐私政策如实勾选。含海外 AdMob 广告时建议：
 
 | 数据类型 | 是否收集 | 用途 | 是否关联用户 | 是否用于追踪 |
 |----------|----------|------|--------------|--------------|
 | 联系信息 · 电子邮件 | 仅用户登录/反馈时 | App 功能 / 客户支持 | 是（若登录） | 否 |
 | 用户内容（其他用户内容） | 是 | App 功能 | 数据主要存本机 | 否 |
+| 标识符 · 设备 ID | **海外用户、AdMob 接入时** | 第三方广告 | 按 SDK 披露勾选 | **否** |
+| 使用数据 · 广告数据 | **海外免费用户** | 第三方广告 | 否 | 否 |
 | 标识符 | 若接入崩溃/分析 SDK 再勾 | 分析 | 视 SDK | 否 |
 | 照片或视频 | 仅用户通过分享/选图主动提供 | App 功能 | 否 | 否 |
 | 位置、通讯录、浏览记录 | 否 | — | — | — |
 
 **隐私政策 URL**：`https://ruancanghui-hub.github.io/linkee/privacy.html`
 
-**数据是否用于追踪**：否（无广告、无跨 App 追踪）
+**数据是否用于追踪**：**否**（默认非个性化广告，不请求 IDFA，无跨 App 追踪）
 
-**数据是否关联用户身份**：核心学习数据以设备本地为主；若未强制登录，在问卷说明中勾选「不关联」或按实际登录能力填写。
+**广告相关说明（Connect 问卷备注）**：
+
+- 广告仅面向 **非中国大陆 App Store** 的 **免费用户**（Google AdMob：开屏 + 可选激励视频）
+- **开屏**：冷启动且距上次展示 ≥ **6 小时**；Share Extension、学习模式无广告
+- **激励视频**：用户主动触发，完整观看后才发放奖励
+- **VIP**（IAP 上线后）：免全部广告
+- 与 `source/src/assets/legal/privacy_zh.md` 保持一致；上线前同步部署 [legal-site](./legal-site/)
+
+**数据是否关联用户身份**：核心学习数据以设备本地为主；广告数据按 AdMob 披露为设备级、默认不关联账号；若未强制登录，在问卷说明中如实填写。
 
 ---
 
@@ -344,3 +372,4 @@ Save links, build your learning path.
 | 日期 | 说明 |
 |------|------|
 | 2026-06-03 | 初版：App Store Connect 中英文填表文案汇总 |
+| 2026-06-12 | AdMob 海外广告：隐私问卷、审核备注、商店描述广告说明、不追踪 |

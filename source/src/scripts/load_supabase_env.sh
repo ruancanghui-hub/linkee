@@ -19,3 +19,17 @@ if [[ -n "${SUPABASE_URL:-}" && -n "${SUPABASE_ANON_KEY:-}" ]]; then
     "--dart-define=SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}"
   )
 fi
+
+if [[ -n "${ADMOB_APP_ID:-}" ]]; then
+  SUPABASE_DART_DEFINES+=("--dart-define=ADMOB_APP_ID=${ADMOB_APP_ID}")
+fi
+if [[ -n "${ADMOB_APP_OPEN_UNIT_ID:-}" ]]; then
+  SUPABASE_DART_DEFINES+=(
+    "--dart-define=ADMOB_APP_OPEN_UNIT_ID=${ADMOB_APP_OPEN_UNIT_ID}"
+  )
+fi
+if [[ -n "${ADMOB_REWARDED_UNIT_ID:-}" ]]; then
+  SUPABASE_DART_DEFINES+=(
+    "--dart-define=ADMOB_REWARDED_UNIT_ID=${ADMOB_REWARDED_UNIT_ID}"
+  )
+fi

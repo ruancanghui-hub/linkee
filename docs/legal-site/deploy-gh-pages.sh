@@ -25,7 +25,7 @@ fi
 DEPLOY_DIR="$(mktemp -d)"
 trap 'rm -rf "$DEPLOY_DIR"' EXIT
 
-cp "$SITE_DIR/index.html" "$SITE_DIR/privacy.html" "$SITE_DIR/terms.html" "$DEPLOY_DIR/"
+cp "$SITE_DIR/index.html" "$SITE_DIR/privacy.html" "$SITE_DIR/terms.html" "$SITE_DIR/app-ads.txt" "$DEPLOY_DIR/"
 touch "$DEPLOY_DIR/.nojekyll"
 
 cd "$DEPLOY_DIR"
@@ -46,3 +46,7 @@ echo ""
 echo "Connect 可填："
 echo "  隐私政策: https://ruancanghui-hub.github.io/linkee/privacy.html"
 echo "  技术支持: https://ruancanghui-hub.github.io/linkee/index.html"
+echo ""
+echo "AdMob app-ads.txt（项目页备份，非 AdMob 主抓取路径）："
+echo "  https://ruancanghui-hub.github.io/linkee/app-ads.txt"
+echo "  根域验证请运行: ./docs/legal-site/deploy-app-ads-root.sh"

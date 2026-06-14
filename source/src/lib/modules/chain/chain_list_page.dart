@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
 
+import '../../core/ads/chain_quota_gate.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
 import '../../shared/widgets/lianji_pressable.dart';
@@ -30,7 +31,7 @@ class ChainListPage extends StatelessWidget {
         actions: [
           IconButton(
             icon: const LianjiHugeIcon('add', size: 24, color: LianjiTokens.pinkDeep),
-            onPressed: () => _navigateToEditor(context, null),
+            onPressed: () async => _navigateToEditor(context, null),
           ),
         ],
       ),
@@ -44,7 +45,13 @@ class ChainListPage extends StatelessWidget {
     );
   }
 
-  void _navigateToEditor(BuildContext context, String? chainId) {
+  Future<void> _navigateToEditor(BuildContext context, String? chainId) async {
+    final c = Modular.get<ChainListController>();
+    if (chainId == null) {
+      if (!await ensureCanCreateChain(context, currentCount: c.chains.length)) {
+        return;
+      }
+    }
     if (chainId != null) {
       Modular.to.pushNamed('/chain/edit/$chainId');
     } else {

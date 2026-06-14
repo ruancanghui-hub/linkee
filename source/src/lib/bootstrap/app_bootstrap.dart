@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app/app_module.dart';
@@ -19,6 +22,11 @@ import '../core/services/fragment_learn_service.dart';
 import '../core/services/local_profile_service.dart';
 import '../core/services/check_in_service.dart';
 import '../core/services/collector_progress_service.dart';
+import '../core/ads/ad_app_open_service.dart';
+import '../core/ads/ad_consent_service.dart';
+import '../core/ads/ad_region_service.dart';
+import '../core/ads/ad_rewarded_service.dart';
+import '../core/ads/chain_quota_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,14 +41,28 @@ Future<void> appBootstrap() async {
   await initHive();
 
   // 在 GetX 中注册 Repository（确保所有页面都能用 Get.find() 获取）
-  _registerRepositories();
+  await _registerRepositories();
   await ensureAppDataReady();
+
+  // VIP 状态在展示广告时再检查；启动阶段默认 isVip: false
+  if (await Get.find<AdRegionService>().isAdsAllowed(isVip: false)) {
+    await AdConsentService().requestIfNeeded();
+    await MobileAds.instance.initialize();
+    if (!Get.isRegistered<AdAppOpenService>()) {
+      Get.put(AdAppOpenService(), permanent: true);
+    }
+    if (!Get.isRegistered<AdRewardedService>()) {
+      Get.put(AdRewardedService(), permanent: true);
+    }
+    unawaited(Get.find<AdAppOpenService>().preload());
+    unawaited(Get.find<AdRewardedService>().preload());
+  }
 
   runApp(ModularApp(module: AppModule(), child: const AppWidget()));
 }
 
 /// 注册所有 Repository 到 GetX
-void _registerRepositories() {
+Future<void> _registerRepositories() async {
   // 避免重复注册
   if (Get.isRegistered<FragmentRepository>()) return;
 
@@ -72,6 +94,12 @@ void _registerRepositories() {
     final collector = CollectorProgressService();
     Get.put(collector, permanent: true);
     collector.load();
+  }
+  if (!Get.isRegistered<ChainQuotaService>()) {
+    Get.put(await ChainQuotaService.load(), permanent: true);
+  }
+  if (!Get.isRegistered<AdRegionService>()) {
+    Get.put(AdRegionService(), permanent: true);
   }
 }
 

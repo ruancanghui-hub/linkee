@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../core/ads/chain_quota_service.dart';
+import '../../core/ads/vip_status_resolver.dart';
 import '../../core/services/incoming_share_coordinator.dart';
 import '../../domain/models/chain.dart';
 import '../../domain/models/chain_color.dart';
@@ -168,6 +170,18 @@ class ChainEditorController extends GetxController {
 
     isSaving.value = true;
     try {
+      if (!isEditMode.value) {
+        final allChains = await _chainRepo.getAllChains();
+        final quota = Get.find<ChainQuotaService>();
+        if (!quota.canCreateChain(
+          currentCount: allChains.length,
+          isVip: resolveIsVip(),
+        )) {
+          _showToast('已达免费链路上限');
+          return false;
+        }
+      }
+
       Chain chain;
       if (isEditMode.value) {
         chain = (await _chainRepo.getChainById(_chainId!))!.copyWith(

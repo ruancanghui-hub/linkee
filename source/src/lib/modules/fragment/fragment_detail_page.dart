@@ -3,6 +3,8 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/ads/chain_quota_gate.dart';
+import '../../domain/repositories/chain_repository.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/utils/my_utils.dart';
 import '../../shared/widgets/lianji_fragment_cover.dart';
@@ -330,7 +332,17 @@ Future<void> showJoinChainPicker(
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    final totalCount =
+                        (await Get.find<ChainRepository>().getAllChains()).length;
+                    if (!sheetContext.mounted) return;
+                    if (!await ensureCanCreateChain(
+                      sheetContext,
+                      currentCount: totalCount,
+                    )) {
+                      return;
+                    }
+                    if (!sheetContext.mounted) return;
                     Navigator.of(sheetContext).pop();
                     Modular.to.pushNamed('/chain/edit');
                   },
