@@ -20,7 +20,7 @@ class AdConfig {
   }
 
   static String rewardedUnitId() {
-    if (kDebugMode && EnvConfig.admobRewardedUnitId.isEmpty) {
+    if (kDebugMode) {
       return defaultTargetPlatform == TargetPlatform.iOS
           ? EnvConfig.testRewardedIos
           : EnvConfig.testRewardedAndroid;

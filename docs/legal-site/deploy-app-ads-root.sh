@@ -26,6 +26,22 @@ if ! git -C "$ROOT" remote get-url "$REMOTE" >/dev/null 2>&1; then
   exit 1
 fi
 
+REMOTE_URL="$(git -C "$ROOT" remote get-url "$REMOTE")"
+if ! git ls-remote "$REMOTE_URL" HEAD >/dev/null 2>&1; then
+  echo "无法访问 GitHub 仓库（Repository not found 或无权 push）："
+  echo "  $REMOTE_URL"
+  echo ""
+  echo "请先在浏览器创建仓库（名称必须完全一致）："
+  echo "  https://github.com/new"
+  echo "  Owner: ruancanghui-hub"
+  echo "  Repository name: ruancanghui-hub.github.io"
+  echo "  Public · 不要勾选 README / .gitignore"
+  echo ""
+  echo "创建完成后重试："
+  echo "  ./docs/legal-site/deploy-app-ads-root.sh"
+  exit 1
+fi
+
 DEPLOY_DIR="$(mktemp -d)"
 trap 'rm -rf "$DEPLOY_DIR"' EXIT
 
@@ -38,7 +54,7 @@ git checkout -b "$BRANCH"
 git add .
 git commit -q -m "Add app-ads.txt for AdMob verification."
 
-git remote add origin "$(git -C "$ROOT" remote get-url "$REMOTE")"
+git remote add origin "$REMOTE_URL"
 git push -u origin "$BRANCH" --force
 
 echo ""

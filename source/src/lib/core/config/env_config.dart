@@ -26,6 +26,10 @@ class EnvConfig {
   static const productionAdmobAppOpenUnitId =
       'ca-app-pub-1210970407399902/5084003969';
 
+  /// AdMob Rewarded ad unit ID（链记 iOS · 激励视频）。
+  static const productionAdmobRewardedUnitId =
+      'ca-app-pub-1210970407399902/9454535371';
+
   static const String admobAppId = String.fromEnvironment(
     'ADMOB_APP_ID',
     defaultValue: productionAdmobAppId,
@@ -40,7 +44,7 @@ class EnvConfig {
   /// AdMob Rewarded ad unit ID.
   static const String admobRewardedUnitId = String.fromEnvironment(
     'ADMOB_REWARDED_UNIT_ID',
-    defaultValue: '',
+    defaultValue: productionAdmobRewardedUnitId,
   );
 
   /// Google official test IDs (used in debug when dart-define is empty).

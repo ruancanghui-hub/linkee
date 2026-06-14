@@ -33,6 +33,20 @@ IOS_DIR="$ROOT/ios"
 
 cd "$ROOT"
 
+# google_mlkit 的 iOS 预编译库不含 arm64 模拟器 slice；Apple Silicon 上 iOS 26+
+# 模拟器仅 arm64，flutter run 会报「Unable to find a destination」。
+if [[ "$(uname -m)" == "arm64" ]] && grep -q 'google_mlkit' "$ROOT/pubspec.yaml" 2>/dev/null; then
+  echo "!! 无法在 Apple Silicon 的 iOS 模拟器上运行（google_mlkit 不支持 arm64 模拟器）。" >&2
+  echo "" >&2
+  echo "   这不是 Simulator 坏了，而是 OCR 依赖 MLKit 与 iOS 26 模拟器架构不兼容。" >&2
+  echo "" >&2
+  echo "   请改用：" >&2
+  echo "     • 真机：USB 连接 iPhone → ./scripts/build_install_device.sh" >&2
+  echo "     • Web：./scripts/run_chrome.sh（广告/OCR 行为与 iOS 不同）" >&2
+  echo "" >&2
+  exit 1
+fi
+
 # Flutter 会再调用一次 `pod install`，工作目录应为 ios；若 PATH 里先是「bundle exec / 源码目录」里的 pod，
 # 可能在不正确的 Bundler 上下文里执行，误报 No Podfile（常见于本机 ~/cocoapods 开发与 Gemfile）。
 unset BUNDLE_GEMFILE || true
