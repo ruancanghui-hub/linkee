@@ -4,7 +4,7 @@
 > 相关代码：`source/src/ios/`、`source/src/assets/legal/`、`Product-Spec.md`  
 > 自动化上传：`source/src/ios/fastlane/`（`beta` → TestFlight，`release` → 上传 IPA）
 
-**最后更新**：2026-06-12
+**最后更新**：2026-06-19
 
 ---
 
@@ -25,8 +25,8 @@
 | 应用显示名（英文） | LinKee | `en.lproj/InfoPlist.strings` |
 | Bundle ID（Xcode） | `com.nightelf.linkee` | `Runner.xcodeproj` |
 | Fastlane 默认 Bundle ID | `com.nightelf.linkee` | 与 Xcode 一致 |
-| 版本 Marketing | `1.3.5` | `pubspec.yaml` `version:` 前半段 |
-| 版本 Build | `135` | `pubspec.yaml` `version:` `+` 后数字，每次提审递增 |
+| 版本 Marketing | `1.3.6` | `pubspec.yaml` `version:` 前半段 |
+| 版本 Build | `136` | `pubspec.yaml` `version:` `+` 后数字，每次提审递增 |
 | URL Scheme | `lianji://` | Share Extension 唤起主 App |
 | App Group | `group.com.nightelf.365till` | Share Extension / 小组件（需 Release 启用） |
 | 联系邮箱 | `ruancanghui@163.com` | 协议、注销邮件 |
@@ -277,6 +277,7 @@ LinKee · Save links, build your learning path.
 - [ ] Share Extension + App Group（Release）已启用
 - [ ] `InfoPlist.strings` 中英文与产品一致
 - [ ] Archive → Privacy Report：各依赖 Privacy Manifest 无缺失项
+- [ ] `objective_c` ≥ 9.4.1（`pubspec.yaml` dependency_overrides），避免 Archive 报缺少 `objective_c.framework` dSYM
 - [ ] 真机：本地通知、点击通知进详情、通知总开关关闭后不再响铃
 - [ ] 未将 `service_role` 等密钥打入客户端
 - [ ] Fastlane `IOS_BUNDLE_ID` = `com.nightelf.linkee`

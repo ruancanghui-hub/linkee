@@ -68,7 +68,7 @@ class _LianjiFeedbackPageState extends State<LianjiFeedbackPage> {
       if (contact.isNotEmpty) {
         body = '$text\n\n【联系方式】$contact';
       }
-      String version = '1.3.5';
+      String version = '1.3.6';
       try {
         version = (await PackageInfo.fromPlatform()).version;
       } catch (_) {}

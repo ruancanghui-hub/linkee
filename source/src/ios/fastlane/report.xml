@@ -5,12 +5,17 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000105">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.00015">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: Switch to ios asc_api_key lane" time="4.1e-05">
+      <testcase classname="fastlane.lanes" name="1: Switch to ios asc_api_key lane" time="7.1e-05">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: Switch to ios ensure_asc_credentials! lane" time="9.3e-05">
         
       </testcase>
     

@@ -23,6 +23,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 构建并上传到 TestFlight
 
+### ios upload
+
+```sh
+[bundle exec] fastlane ios upload
+```
+
+仅上传已构建的 IPA（跳过 flutter build，需先 flutter build ipa）
+
 ### ios release
 
 ```sh

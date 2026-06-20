@@ -45,7 +45,7 @@ class _MineTabState extends State<MineTab> {
       final info = await PackageInfo.fromPlatform();
       if (mounted) setState(() => _version = info.version);
     } catch (_) {
-      if (mounted) setState(() => _version = '1.3.5');
+      if (mounted) setState(() => _version = '1.3.6');
     }
     _estimateCache();
   }

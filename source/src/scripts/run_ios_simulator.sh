@@ -33,19 +33,55 @@ IOS_DIR="$ROOT/ios"
 
 cd "$ROOT"
 
-# google_mlkit 的 iOS 预编译库不含 arm64 模拟器 slice；Apple Silicon 上 iOS 26+
-# 模拟器仅 arm64，flutter run 会报「Unable to find a destination」。
-if [[ "$(uname -m)" == "arm64" ]] && grep -q 'google_mlkit' "$ROOT/pubspec.yaml" 2>/dev/null; then
-  echo "!! 无法在 Apple Silicon 的 iOS 模拟器上运行（google_mlkit 不支持 arm64 模拟器）。" >&2
-  echo "" >&2
-  echo "   这不是 Simulator 坏了，而是 OCR 依赖 MLKit 与 iOS 26 模拟器架构不兼容。" >&2
-  echo "" >&2
-  echo "   请改用：" >&2
-  echo "     • 真机：USB 连接 iPhone → ./scripts/build_install_device.sh" >&2
-  echo "     • Web：./scripts/run_chrome.sh（广告/OCR 行为与 iOS 不同）" >&2
-  echo "" >&2
-  exit 1
-fi
+PUBSPEC="$ROOT/pubspec.yaml"
+PUBSPEC_BACKUP=""
+OCR_SERVICE="$ROOT/lib/core/services/image_ocr_service.dart"
+OCR_SERVICE_BACKUP=""
+
+SIMULATOR_DART_DEFINES=()
+
+_restore_simulator_build() {
+  if [[ -n "$OCR_SERVICE_BACKUP" && -f "$OCR_SERVICE_BACKUP" ]]; then
+    cp "$OCR_SERVICE_BACKUP" "$OCR_SERVICE"
+    rm -f "$OCR_SERVICE_BACKUP"
+  fi
+  if [[ -n "$PUBSPEC_BACKUP" && -f "$PUBSPEC_BACKUP" ]]; then
+    cp "$PUBSPEC_BACKUP" "$PUBSPEC"
+    rm -f "$PUBSPEC_BACKUP"
+    flutter pub get >/dev/null 2>&1 || true
+  fi
+}
+
+# google_mlkit 无 arm64 模拟器 slice；模拟器启动时临时移除依赖并切换 OCR stub。
+_prepare_simulator_build() {
+  trap _restore_simulator_build EXIT INT TERM
+
+  if grep -q 'google_mlkit_text_recognition' "$PUBSPEC" 2>/dev/null; then
+    PUBSPEC_BACKUP="$(mktemp)"
+    cp "$PUBSPEC" "$PUBSPEC_BACKUP"
+    grep -v 'google_mlkit_text_recognition' "$PUBSPEC_BACKUP" >"$PUBSPEC"
+    echo ">> 模拟器模式：临时移除 google_mlkit（OCR 在模拟器上不可用）"
+  fi
+
+  OCR_SERVICE_BACKUP="$(mktemp)"
+  cp "$OCR_SERVICE" "$OCR_SERVICE_BACKUP"
+  cp "$ROOT/lib/core/services/image_ocr_service.simulator.dart" "$OCR_SERVICE"
+  echo ">> 模拟器模式：使用 OCR stub"
+}
+
+_pick_ios_simulator_id() {
+  python3 - <<'PY'
+import json, subprocess, sys
+raw = subprocess.check_output(["flutter", "devices", "--machine"], text=True)
+devices = json.loads(raw)
+ios_sims = [d for d in devices if d.get("emulator") and d.get("targetPlatform") == "ios"]
+if not ios_sims:
+    sys.exit(1)
+print(ios_sims[0]["id"])
+PY
+}
+
+_prepare_simulator_build
 
 # Flutter 会再调用一次 `pod install`，工作目录应为 ios；若 PATH 里先是「bundle exec / 源码目录」里的 pod，
 # 可能在不正确的 Bundler 上下文里执行，误报 No Podfile（常见于本机 ~/cocoapods 开发与 Gemfile）。
@@ -132,25 +168,69 @@ if [[ ! -f "$IOS_DIR/Podfile" ]]; then
   exit 1
 fi
 
-echo ">> pod install (--project-directory=$IOS_DIR)"
-# 显式指定 iOS 工程目录，避免当前工作目录不在 ios 内时出现 No Podfile found
-pod install --project-directory="$IOS_DIR"
+# flutter build 会自行 pod install；此处不再单独跑 pod install，避免与 Flutter 内置流程冲突。
 
-# 未指定设备时默认 iOS 模拟器，避免仅列出 macOS / Chrome 需手动选
+# 未指定设备时自动选择 iOS 模拟器
 _has_device=false
-for _a in "$@"; do
-  if [[ "$_a" == "-d" ]] || [[ "$_a" == "--device-id" ]] || [[ "$_a" == --device-id=* ]]; then
-    _has_device=true
-    break
-  fi
+_sim_id=""
+_run_args=()
+_i=1
+while [[ $_i -le $# ]]; do
+  _arg="${!_i}"
+  case "$_arg" in
+    -d|--device-id)
+      _has_device=true
+      _i=$((_i + 1))
+      _sim_id="${!_i:-}"
+      _i=$((_i + 1))
+      ;;
+    --device-id=*)
+      _has_device=true
+      _sim_id="${_arg#--device-id=}"
+      _i=$((_i + 1))
+      ;;
+    *)
+      _run_args+=("$_arg")
+      _i=$((_i + 1))
+      ;;
+  esac
 done
+
+if [[ "$_has_device" == false ]]; then
+  _sim_id="$(_pick_ios_simulator_id)" || {
+    echo "!! 未找到 iOS 模拟器，请先在 Simulator.app 中创建/启动设备。" >&2
+    exit 1
+  }
+fi
+
+if [[ -z "$_sim_id" ]]; then
+  echo "!! 未指定有效的模拟器 device id。" >&2
+  exit 1
+fi
+
 if ((${#SUPABASE_DART_DEFINES[@]} > 0)); then
   echo ">> Supabase: ${SUPABASE_URL}"
 fi
 
-if [[ "$_has_device" == false ]]; then
-  echo ">> flutter run -d ios ${SUPABASE_DART_DEFINES[*]} $*"
-  exec flutter run -d ios "${SUPABASE_DART_DEFINES[@]}" "$@"
-fi
-echo ">> flutter run ${SUPABASE_DART_DEFINES[*]} $*"
-exec flutter run "${SUPABASE_DART_DEFINES[@]}" "$@"
+_install_simulator_app_without_extension() {
+  local device_id="$1"
+  local app="$ROOT/build/ios/iphonesimulator/Runner.app"
+  local stage
+  stage="$(mktemp -d)"
+  trap 'rm -rf "$stage"' RETURN
+  ditto "$app" "$stage/Runner.app"
+  # iOS 26 模拟器安装 Share Extension 会触发 IXErrorDomain/Invalid placeholder attributes
+  rm -rf "$stage/Runner.app/PlugIns"
+  echo ">> simctl install (without Share Extension) → $device_id"
+  xcrun simctl install "$device_id" "$stage/Runner.app"
+  echo ">> simctl launch com.nightelf.linkee"
+  xcrun simctl launch "$device_id" com.nightelf.linkee
+}
+
+echo ">> flutter build ios --simulator --debug ${SUPABASE_DART_DEFINES[*]:-} ${_run_args[*]:-}"
+flutter build ios --simulator --debug "${SUPABASE_DART_DEFINES[@]}" ${_run_args[@]+"${_run_args[@]}"}
+
+_install_simulator_app_without_extension "$_sim_id"
+
+echo ">> flutter attach -d $_sim_id"
+exec flutter attach -d "$_sim_id" "${SUPABASE_DART_DEFINES[@]}"

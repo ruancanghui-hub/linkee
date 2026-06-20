@@ -2,19 +2,11 @@ import 'dart:io';
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
-class ImageOcrResult {
-  const ImageOcrResult({
-    required this.fullText,
-    required this.lines,
-  });
+export 'image_ocr_types.dart';
 
-  final String fullText;
-  final List<String> lines;
+import 'image_ocr_types.dart';
 
-  bool get isEmpty => fullText.trim().isEmpty;
-}
-
-/// 图片 OCR（本地端上识别）
+/// 图片 OCR（本地端上识别，依赖 Google ML Kit）
 class ImageOcrService {
   Future<ImageOcrResult> recognize(String imagePath) async {
     final file = File(imagePath);

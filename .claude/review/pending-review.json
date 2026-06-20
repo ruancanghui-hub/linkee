@@ -1,6 +1,6 @@
 {
   "review_required": true,
-  "updated_at": "2026-06-12T22:08:20",
+  "updated_at": "2026-06-19T16:38:17",
   "reason": "代码/配置文件已变更。请在停止前运行 code-review。",
   "files": [
     "source/src/pubspec.yaml",
@@ -74,6 +74,11 @@
       "path": "/Users/orico/Documents/01_project/03_linkee/docs/legal-site/terms.html",
       "tool": "Write",
       "time": "2026-06-02T00:06:14"
+    },
+    {
+      "path": "/Users/nightelf/Documents/work/06_link_study/docs/legal-site/privacy.html",
+      "tool": "Write",
+      "time": "2026-06-19T16:38:17"
     }
   ]
 }

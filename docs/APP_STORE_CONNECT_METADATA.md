@@ -2,7 +2,7 @@
 
 > 复制到 [App Store Connect](https://appstoreconnect.apple.com) 对应字段。  
 > 与 `docs/APP_STORE_REVIEW_CHECKLIST.md` 配套使用；提审前请核对版本号、URL 可访问性。  
-> **最后更新**：2026-06-12
+> **最后更新**：2026-06-19（版本 1.3.6）
 
 ---
 
@@ -13,8 +13,8 @@
 | Bundle ID | `com.nightelf.linkee` |
 | SKU（示例，创建后不可改） | `linkee-ios-2026` |
 | 主要语言 | 简体中文 |
-| 版本号 Marketing Version | `1.3.5` |
-| 构建号 Build | `135`（每次提审 +1） |
+| 版本号 Marketing Version | `1.3.6` |
+| 构建号 Build | `136`（每次提审 +1） |
 | Team ID | `JH8478GAY6` |
 
 **URL（须 HTTPS 可访问）**
@@ -102,7 +102,17 @@
 链记,收藏,学习,笔记,链接,路线,知识管理,书签,复盘,B站,教程,阅读清单,学习路线
 ```
 
-## 5. 此版本的新功能（What's New，版本 1.3.5 示例）
+## 5. 此版本的新功能（What's New，版本 1.3.6）
+
+```
+• 海外免费用户：接入 Google AdMob 开屏广告（冷启动、≥6 小时间隔）与可选激励视频（主动观看可扩容学习链路）
+• 免费用户默认 5 条学习链路，观看激励视频最多可扩至 10 条；中国大陆商店不展示广告
+• 优化分享收藏：改进多平台链接解析、封面与元数据展示
+• 链路创建与选择体验优化
+• 性能与稳定性改进
+```
+
+> 版本 1.3.5 示例（历史）：
 
 ```
 • 优化分享收藏：支持更多平台链接解析与封面展示
@@ -223,7 +233,17 @@ Support: ruancanghui@163.com
 bookmark,learning,links,notes,study,path,knowledge,LinKee,read later,tutorial,Bilibili
 ```
 
-## 5. What's New（version 1.3.5 example）
+## 5. What's New（version 1.3.6）
+
+```
+• Overseas free users: Google AdMob app open ads (cold start, ≥6h interval) and optional rewarded video to expand learning chain quota
+• Free users: 5 chains by default, up to 10 after watching rewarded ads; no ads on mainland China App Store
+• Improved share & save: better link metadata and cover handling across platforms
+• Chain creation and selector UX improvements
+• Bug fixes and performance improvements
+```
+
+**Version 1.3.5 example (historical):**
 
 ```
 • Improved share & save: better link metadata and cover handling
@@ -349,8 +369,8 @@ Save links, build your learning path.
 
 # 七、提交前核对清单（简版）
 
-- [ ] Build 号已递增，`1.3.5 (135)` 与上传 IPA 一致
-- [ ] 隐私政策、支持 URL 在浏览器可打开
+- [ ] Build 号已递增，`1.3.6 (136)` 与上传 IPA 一致
+- [ ] **隐私政策、支持 URL 在浏览器可打开**（提审前必跑 `deploy-gh-pages.sh`）
 - [ ] 中英文描述、截图、审核备注一致
 - [ ] Share Extension 真机通过
 - [ ] 无未配置 IAP 的购买按钮
@@ -372,4 +392,5 @@ Save links, build your learning path.
 | 日期 | 说明 |
 |------|------|
 | 2026-06-03 | 初版：App Store Connect 中英文填表文案汇总 |
+| 2026-06-19 | 1.3.6：AdMob 上线、What's New、构建号 136 |
 | 2026-06-12 | AdMob 海外广告：隐私问卷、审核备注、商店描述广告说明、不追踪 |
