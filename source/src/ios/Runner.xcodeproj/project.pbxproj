@@ -13,6 +13,8 @@
 		357F95C923B32F20B304F0F4 /* LianjiShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ADBCABEB39E1C446492FC099 /* LianjiShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		3C06866A3C9C7CC7201B05F0 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2164EF36680DEDA4CB4D8B60 /* Pods_Runner.framework */; };
+		D4A1B2C31E9034000012EF02 /* SharePayloadSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A1B2C31E9034000012EF01 /* SharePayloadSupport.swift */; };
+		D4A1B2C31E9034000012EF03 /* SharePayloadSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A1B2C31E9034000012EF01 /* SharePayloadSupport.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
@@ -101,6 +103,7 @@
 		B2E8F0A01F3C4D5E00636574 /* Profile.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Profile.xcconfig; path = Flutter/Profile.xcconfig; sourceTree = "<group>"; };
 		C3B3C9B2DD5B4C8F90841DB0 /* LianjiShareExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LianjiShareExtension.entitlements; sourceTree = "<group>"; };
 		CF1183705D5C2A1E59B5D3AB /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4A1B2C31E9034000012EF01 /* SharePayloadSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePayloadSupport.swift; sourceTree = "<group>"; };
 		E8F1A2B31CF9000F017C11E2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E8F1A2B31CF9000F017C11E3 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		ED215B592FCD60CF00921C43 /* RunnerRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunnerRelease.entitlements; sourceTree = "<group>"; };
@@ -175,6 +178,14 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		D4A1B2C31E9034000012EF04 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D4A1B2C31E9034000012EF01 /* SharePayloadSupport.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		87FA4360FE2922733B7D81DF /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -208,6 +219,7 @@
 				3C99CEA9D2F422969E668606 /* Pods */,
 				87FA4360FE2922733B7D81DF /* Frameworks */,
 				27ED2521869F0CB7179AD8BE /* LianjiShareExtension */,
+				D4A1B2C31E9034000012EF04 /* Shared */,
 			);
 			sourceTree = "<group>";
 		};
@@ -510,6 +522,7 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				A2B8C4D61E9034000012AB01 /* CalendarExportPlugin.swift in Sources */,
 				B1C8D4E71E9034000012CD02 /* ShareBridgePlugin.swift in Sources */,
+				D4A1B2C31E9034000012EF02 /* SharePayloadSupport.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);
@@ -520,6 +533,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				34F67A02543C8A699786951C /* ShareViewController.swift in Sources */,
+				D4A1B2C31E9034000012EF03 /* SharePayloadSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

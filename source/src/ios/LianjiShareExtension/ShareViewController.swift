@@ -13,22 +13,22 @@ class ShareViewController: UIViewController {
   }
 
   private func handleShare() {
-    guard let extensionItem = extensionContext?.inputItems.first as? NSExtensionItem else {
+    let extensionItems = extensionContext?.inputItems.compactMap {
+      $0 as? NSExtensionItem
+    } ?? []
+    guard !extensionItems.isEmpty else {
       finish()
       return
     }
 
-    let providers = extensionItem.attachments ?? []
-    if providers.isEmpty {
-      finish()
-      return
-    }
+    let providers = extensionItems.flatMap { $0.attachments ?? [] }
 
     let group = DispatchGroup()
     let lock = NSLock()
     var capturedUrl: String?
-    var capturedText: String?
     var capturedImagePath: String?
+    let titleCandidates = extensionItems.map { $0.attributedTitle?.string }
+    var textCandidates = extensionItems.map { $0.attributedContentText?.string }
 
     for provider in providers {
       if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
@@ -49,11 +49,19 @@ class ShareViewController: UIViewController {
         group.enter()
         provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { item, _ in
           defer { group.leave() }
-          if let value = item as? String, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+          let value: String?
+          if let plainText = item as? String {
+            value = plainText
+          } else if let attributedText = item as? NSAttributedString {
+            value = attributedText.string
+          } else if let data = item as? Data {
+            value = String(data: data, encoding: .utf8)
+          } else {
+            value = nil
+          }
+          if let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             lock.lock()
-            if capturedText == nil {
-              capturedText = value
-            }
+            textCandidates.append(value)
             if capturedUrl == nil, let extracted = ShareViewController.extractUrl(from: value) {
               capturedUrl = extracted
             }
@@ -80,11 +88,29 @@ class ShareViewController: UIViewController {
     }
 
     group.notify(queue: .main) { [weak self] in
-      self?.deliver(url: capturedUrl, text: capturedText, imagePath: capturedImagePath)
+      lock.lock()
+      let resolvedText = SharePayloadText.resolve(
+        titleCandidates: titleCandidates,
+        textCandidates: textCandidates
+      )
+      let url = capturedUrl
+      let imagePath = capturedImagePath
+      lock.unlock()
+      self?.deliver(
+        url: url,
+        title: resolvedText.title,
+        text: resolvedText.text,
+        imagePath: imagePath
+      )
     }
   }
 
-  private func deliver(url: String?, text: String?, imagePath: String?) {
+  private func deliver(
+    url: String?,
+    title: String?,
+    text: String?,
+    imagePath: String?
+  ) {
     let normalizedUrl: String?
     if let value = url?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty {
       normalizedUrl = value
@@ -93,22 +119,25 @@ class ShareViewController: UIViewController {
     } else {
       normalizedUrl = nil
     }
+    let normalizedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
     let normalizedText = text?.trimmingCharacters(in: .whitespacesAndNewlines)
     let normalizedImage = imagePath?.trimmingCharacters(in: .whitespacesAndNewlines)
 
     if normalizedUrl == nil &&
+        (normalizedTitle == nil || normalizedTitle!.isEmpty) &&
         (normalizedText == nil || normalizedText!.isEmpty) &&
         (normalizedImage == nil || normalizedImage!.isEmpty) {
       finish()
       return
     }
 
-    storePendingPayload(url: normalizedUrl, text: normalizedText, imagePath: normalizedImage)
-    if let normalizedUrl,
-       let encoded = normalizedUrl.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-       let openUrl = URL(string: "lianji://share?url=\(encoded)") {
-      openHostApp(openUrl)
-    } else if let openUrl = URL(string: "lianji://share") {
+    storePendingPayload(
+      url: normalizedUrl,
+      title: normalizedTitle,
+      text: normalizedText,
+      imagePath: normalizedImage
+    )
+    if let openUrl = ShareDeepLink.makeOpenUrl(sharedUrl: normalizedUrl) {
       openHostApp(openUrl)
     }
     finish()
@@ -159,6 +188,9 @@ class ShareViewController: UIViewController {
     if let image = item as? UIImage {
       return writeImageDataToSharedContainer(data: image.jpegData(compressionQuality: 0.92))
     }
+    if let data = item as? Data {
+      return writeImageDataToSharedContainer(data: data)
+    }
     return nil
   }
 
@@ -193,13 +225,19 @@ class ShareViewController: UIViewController {
     }
   }
 
-  private func storePendingPayload(url: String?, text: String?, imagePath: String?) {
+  private func storePendingPayload(
+    url: String?,
+    title: String?,
+    text: String?,
+    imagePath: String?
+  ) {
     guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
     var payload: [String: String] = [:]
     if let url, !url.isEmpty {
       payload["url"] = url
       defaults.set(url, forKey: pendingShareKey)
     }
+    if let title, !title.isEmpty { payload["title"] = title }
     if let text, !text.isEmpty { payload["text"] = text }
     if let imagePath, !imagePath.isEmpty { payload["imagePath"] = imagePath }
     guard !payload.isEmpty else { return }

@@ -27,12 +27,12 @@ class ShareSaveController extends GetxController {
     DefaultChainService? defaultChainService,
     ImageOcrService? imageOcrService,
     ShareImageStore? shareImageStore,
-  })  : _fragmentRepo = fragmentRepo ?? Get.find<FragmentRepository>(),
-        _chainRepo = chainRepo ?? Get.find<ChainRepository>(),
-        _metadata = metadataService ?? LinkMetadataService(),
-        _defaultChain = defaultChainService ?? DefaultChainService(),
-        _imageOcr = imageOcrService ?? ImageOcrService(),
-        _shareImageStore = shareImageStore ?? ShareImageStore();
+  }) : _fragmentRepo = fragmentRepo ?? Get.find<FragmentRepository>(),
+       _chainRepo = chainRepo ?? Get.find<ChainRepository>(),
+       _metadata = metadataService ?? LinkMetadataService(),
+       _defaultChain = defaultChainService ?? DefaultChainService(),
+       _imageOcr = imageOcrService ?? ImageOcrService(),
+       _shareImageStore = shareImageStore ?? ShareImageStore();
 
   final FragmentRepository _fragmentRepo;
   final ChainRepository _chainRepo;
@@ -55,6 +55,7 @@ class ShareSaveController extends GetxController {
   final chains = <Chain>[].obs;
   final selectedChainId = ''.obs;
   final selectedChainTitle = ''.obs;
+  final sourceTitle = ''.obs;
   final sourceText = ''.obs;
   final sourceImagePath = ''.obs;
   final ocrPreview = ''.obs;
@@ -66,9 +67,11 @@ class ShareSaveController extends GetxController {
 
   void initWithUrl(
     String inputUrl, {
+    String? incomingTitle,
     String? incomingText,
     String? incomingImagePath,
   }) {
+    sourceTitle.value = incomingTitle?.trim() ?? '';
     sourceText.value = incomingText?.trim() ?? '';
     sourceImagePath.value = incomingImagePath?.trim() ?? '';
     ocrPreview.value = '';
@@ -88,11 +91,14 @@ class ShareSaveController extends GetxController {
     if (payloadUrl.isNotEmpty) {
       initWithUrl(
         payloadUrl,
+        incomingTitle: payload.title,
         incomingText: payload.text,
         incomingImagePath: payload.imagePath,
       );
+      fromExternalShare.value = true;
       return;
     }
+    sourceTitle.value = payload.title?.trim() ?? '';
     sourceText.value = payload.text?.trim() ?? '';
     sourceImagePath.value = payload.imagePath?.trim() ?? '';
     ocrPreview.value = '';
@@ -121,12 +127,17 @@ class ShareSaveController extends GetxController {
         if (result.lines.isNotEmpty) {
           ocrPreview.value = result.lines.take(8).join('\n');
         }
-        ocrText = result.fullText.trim().isNotEmpty ? result.fullText.trim() : null;
+        ocrText = result.fullText.trim().isNotEmpty
+            ? result.fullText.trim()
+            : null;
       }
 
       final meta = await _metadata.resolve(
         url.value,
-        shareText: sourceText.value,
+        shareText: [
+          sourceTitle.value.trim(),
+          sourceText.value.trim(),
+        ].where((e) => e.isNotEmpty).join('\n'),
       );
       metadataConfidence.value = meta.confidence;
       metadataNeedsReview.value = meta.needsReview;
@@ -151,16 +162,19 @@ class ShareSaveController extends GetxController {
         sourceText.value.trim(),
         ocrText ?? '',
       ].where((e) => e.isNotEmpty).join('\n');
+      final sharedTitle = sourceTitle.value.trim();
       final fragment = Fragment.create(
         url: url.value,
-        title: meta.title,
+        title: sharedTitle.isNotEmpty ? sharedTitle : meta.title,
         description: mergedDescription.isEmpty ? null : mergedDescription,
         coverUrl: meta.coverUrl,
         localCoverPath: localCoverPath,
         platform: meta.platform,
         tags: [_inferTag(url.value, meta.platform)],
       );
-      debugPrint('ShareSaveController: fragment created - coverUrl=${fragment.coverUrl}, sourceImagePath=${sourceImagePath.value}');
+      debugPrint(
+        'ShareSaveController: fragment created - coverUrl=${fragment.coverUrl}, sourceImagePath=${sourceImagePath.value}',
+      );
 
       parsedFragment.value = fragment;
       editTitle.value = fragment.title;
@@ -173,7 +187,10 @@ class ShareSaveController extends GetxController {
     } catch (e) {
       errorMessage.value = e.toString();
       parseState.value = ParseState.failed;
-      editTitle.value = LinkMetadataService.fallbackTitleFor(url.value);
+      editTitle.value = sourceTitle.value.trim().isNotEmpty
+          ? sourceTitle.value.trim()
+          : LinkMetadataService.fallbackTitleFor(url.value);
+      editDescription.value = sourceText.value.trim();
     }
   }
 
@@ -187,6 +204,7 @@ class ShareSaveController extends GetxController {
 
     try {
       await _loadChains();
+      final sharedTitle = sourceTitle.value.trim();
       final text = sourceText.value.trim();
       final imagePath = sourceImagePath.value.trim();
       var ocrText = '';
@@ -196,8 +214,11 @@ class ShareSaveController extends GetxController {
         ocrPreview.value = result.lines.take(8).join('\n');
       }
 
-      final merged = [text, ocrText].where((e) => e.trim().isNotEmpty).join('\n');
-      if (merged.trim().isEmpty) {
+      final merged = [
+        text,
+        ocrText,
+      ].where((e) => e.trim().isNotEmpty).join('\n');
+      if (merged.trim().isEmpty && sharedTitle.isEmpty && imagePath.isEmpty) {
         errorMessage.value = '未识别到可用文本，请手动填写标题';
         parseState.value = ParseState.failed;
         editTitle.value = '来自分享的内容';
@@ -209,9 +230,15 @@ class ShareSaveController extends GetxController {
           .map((e) => e.trim())
           .where((e) => e.isNotEmpty)
           .toList();
-      final title = lines.isEmpty ? '来自分享的内容' : lines.first;
-      final desc = lines.length <= 1 ? merged : lines.skip(1).join('\n');
-      final normalizedTitle = title.length > 60 ? title.substring(0, 60) : title;
+      final title = sharedTitle.isNotEmpty
+          ? sharedTitle
+          : (lines.isEmpty ? '来自分享的图片' : lines.first);
+      final desc = sharedTitle.isNotEmpty
+          ? merged
+          : (lines.length <= 1 ? '' : lines.skip(1).join('\n'));
+      final normalizedTitle = title.length > 60
+          ? title.substring(0, 60)
+          : title;
       final descText = desc.trim();
 
       final fragment = Fragment.create(
@@ -229,7 +256,9 @@ class ShareSaveController extends GetxController {
     } catch (e) {
       errorMessage.value = '识别失败：$e';
       parseState.value = ParseState.failed;
-      editTitle.value = '来自分享的内容';
+      editTitle.value = sourceTitle.value.trim().isNotEmpty
+          ? sourceTitle.value.trim()
+          : '来自分享的内容';
     }
   }
 
@@ -331,8 +360,9 @@ class ShareSaveController extends GetxController {
         final chainFragmentCount = nodes.length + 1;
         var masteredCount = 0;
         try {
-          final mastered =
-              await _fragmentRepo.getByLearnStatus(LearnStatus.mastered);
+          final mastered = await _fragmentRepo.getByLearnStatus(
+            LearnStatus.mastered,
+          );
           masteredCount = mastered.length;
         } catch (_) {}
         final joinDays = Get.isRegistered<LocalProfileService>()
@@ -340,18 +370,19 @@ class ShareSaveController extends GetxController {
             : 1;
         final saveCtx = FragmentSaveContext(
           chainFragmentCount: chainFragmentCount,
-          hasShareImage: sourceImagePath.value.isNotEmpty ||
+          hasShareImage:
+              sourceImagePath.value.isNotEmpty ||
               (fragment.localCoverPath?.isNotEmpty ?? false),
           masteredFragmentCount: masteredCount,
           joinDays: joinDays,
         );
         lastSaveReward.value = await Get.find<CollectorProgressService>()
             .onFragmentSaved(
-          fragment,
-          isNew: true,
-          fromShareExtension: fromExternalShare.value,
-          ctx: saveCtx,
-        );
+              fragment,
+              isNew: true,
+              fromShareExtension: fromExternalShare.value,
+              ctx: saveCtx,
+            );
       } else {
         lastSaveReward.value = null;
       }
@@ -379,10 +410,4 @@ class ShareSaveController extends GetxController {
   void removeTag(String tag) => tags.remove(tag);
 }
 
-enum ParseState {
-  loading,
-  success,
-  failed,
-  alreadyExists,
-  saved,
-}
+enum ParseState { loading, success, failed, alreadyExists, saved }

@@ -25,11 +25,14 @@ class _ShareReviewPageState extends State<ShareReviewPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final payload = IncomingShareCoordinator.instance.consumePendingPayload();
       final url = Modular.args.queryParams['url'];
-      final routeUrl = url != null && url.isNotEmpty ? Uri.decodeComponent(url) : null;
+      final routeUrl = url != null && url.isNotEmpty
+          ? Uri.decodeComponent(url)
+          : null;
       if (routeUrl != null || payload != null) {
         _c.initWithPayload(
           ShareImportPayload(
             url: routeUrl ?? payload?.url,
+            title: payload?.title,
             text: payload?.text,
             imagePath: payload?.imagePath,
           ),
@@ -47,7 +50,11 @@ class _ShareReviewPageState extends State<ShareReviewPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const LianjiHugeIcon('close', size: 22, color: LianjiTokens.muted),
+          icon: const LianjiHugeIcon(
+            'close',
+            size: 22,
+            color: LianjiTokens.muted,
+          ),
           onPressed: () => Modular.to.pop(),
         ),
         title: const Text(
@@ -81,9 +88,9 @@ class _ShareReviewPageState extends State<ShareReviewPage> {
     if (ok) {
       Modular.to.navigate('/main/');
     } else if (_c.errorMessage.value.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_c.errorMessage.value)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_c.errorMessage.value)));
     }
   }
 }

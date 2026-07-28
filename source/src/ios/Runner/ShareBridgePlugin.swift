@@ -46,8 +46,22 @@ final class ShareBridgePlugin: NSObject, FlutterPlugin {
 
   static func storePendingShareUrl(_ url: String) {
     guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
-    defaults.set(url, forKey: pendingShareKey)
-    let payload: [String: String] = ["url": url]
+    let normalizedUrl = url.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !normalizedUrl.isEmpty else { return }
+
+    defaults.set(normalizedUrl, forKey: pendingShareKey)
+
+    // Share Extension 会先写入完整 payload，再通过 lianji://share?url= 唤起主 App。
+    // 这里必须合并 URL，不能把已写入的标题/正文和图片路径覆盖掉。
+    var payload: [String: String] = [:]
+    if let raw = defaults.string(forKey: pendingSharePayloadKey),
+       let data = raw.data(using: .utf8),
+       let existing = try? JSONSerialization.jsonObject(with: data) as? [String: String],
+       existing["url"]?.trimmingCharacters(in: .whitespacesAndNewlines) == normalizedUrl {
+      payload = existing
+    }
+    payload["url"] = normalizedUrl
+
     if let data = try? JSONSerialization.data(withJSONObject: payload, options: []),
        let raw = String(data: data, encoding: .utf8) {
       defaults.set(raw, forKey: pendingSharePayloadKey)
@@ -55,12 +69,20 @@ final class ShareBridgePlugin: NSObject, FlutterPlugin {
     defaults.synchronize()
   }
 
-  static func storePendingSharePayload(url: String?, text: String?, imagePath: String?) {
+  static func storePendingSharePayload(
+    url: String?,
+    title: String? = nil,
+    text: String?,
+    imagePath: String?
+  ) {
     guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
     var payload: [String: String] = [:]
     if let value = url, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
       payload["url"] = value.trimmingCharacters(in: .whitespacesAndNewlines)
       defaults.set(value, forKey: pendingShareKey)
+    }
+    if let value = title, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      payload["title"] = value.trimmingCharacters(in: .whitespacesAndNewlines)
     }
     if let value = text, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
       payload["text"] = value.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -81,6 +103,7 @@ final class ShareBridgePlugin: NSObject, FlutterPlugin {
     let value = defaults.string(forKey: pendingSharePayloadKey)
     if value != nil {
       defaults.removeObject(forKey: pendingSharePayloadKey)
+      defaults.removeObject(forKey: pendingShareKey)
       defaults.synchronize()
     }
     return value
@@ -97,23 +120,6 @@ final class ShareBridgePlugin: NSObject, FlutterPlugin {
   }
 
   static func extractShareUrl(from url: URL) -> String? {
-    if url.scheme == "lianji", url.host == "share" {
-      if let q = url.queryParameters["url"], !q.isEmpty {
-        return q.removingPercentEncoding ?? q
-      }
-    }
-    return nil
-  }
-}
-
-private extension URL {
-  var queryParameters: [String: String] {
-    guard let components = URLComponents(url: self, resolvingAgainstBaseURL: false),
-          let items = components.queryItems else { return [:] }
-    var dict: [String: String] = [:]
-    for item in items {
-      if let v = item.value { dict[item.name] = v }
-    }
-    return dict
+    ShareDeepLink.extractSharedUrl(from: url)
   }
 }
