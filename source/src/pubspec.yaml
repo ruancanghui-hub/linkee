@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.3.6+136
+version: 1.3.7+140
 
 environment:
   sdk: ^3.11.4
@@ -58,7 +58,13 @@ dependencies:
   flutter_local_notifications: ^21.0.0
   timezone: ^0.11.0
   flutter_timezone: ^5.0.2
-  tdesign_flutter: ^0.2.7
+  # 0.2.7 在 Flutter 3.44 下会因 IconData 变为 final 而无法编译。
+  # 官方 1.0 是破坏性改名（TD* → T*），先用 0.2.7 兼容补丁。
+  tdesign_flutter:
+    git:
+      url: https://github.com/runoob-coder/tdesign-flutter.git
+      ref: fix-IconData-for-0.2.7
+      path: tdesign-component
   google_fonts: ^6.2.1
   hive: ^2.2.3
   hive_flutter: ^1.1.0
@@ -100,6 +106,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # google_mobile_ads 仍走 CocoaPods，与 webview_flutter_wkwebview 的 SPM 冲突。
+  # Flutter 3.44 默认开 SPM，本项目先关掉才能在真机编译。
+  config:
+    enable-swift-package-manager: false
 
   assets:
     - assets/images/

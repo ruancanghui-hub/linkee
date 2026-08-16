@@ -42,11 +42,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFoundBackHome => 'Back to home';
 
   @override
-  String get splashTagline => 'Remember the days that matter.';
+  String get splashTagline => 'Save links. Build your learning path.';
 
   @override
   String get splashMessage =>
-      'Don\'t forget to count down the days that matter; people you care about deserve to be remembered.';
+      'Collect fragments · Learn in chains · Keep it local';
 
   @override
   String get splashLoading => 'Loading…';

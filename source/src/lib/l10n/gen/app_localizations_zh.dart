@@ -42,10 +42,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notFoundBackHome => '回到首页';
 
   @override
-  String get splashTagline => '重要的日子，放在心上';
+  String get splashTagline => '收藏链接，串成你的学习之路';
 
   @override
-  String get splashMessage => '重要的日子，别忘记倒数；放在心上的人，值得被记得。';
+  String get splashMessage => '碎片收藏 · 链路学习 · 本地安心存';
 
   @override
   String get splashLoading => '加载中…';

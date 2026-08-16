@@ -74,8 +74,8 @@ abstract final class LianjiAssets {
   static const ipTabStudy = 'assets/images/lianji/学习.png';
   static const ipTabProfile = 'assets/images/lianji/我的.png';
 
-  /// 启动页全屏插画
-  static const launchImage = 'assets/images/lanuch.png';
+  /// 启动页仓鼠 IP 方标（与 App Icon 同源）
+  static const splashIcon = 'assets/images/lianji/splash-icon.png';
 
   /// 平台 App 图标（来自 app_icons_50，无链接封面时展示）
   static const platformIconsDir = 'assets/images/platform_icons/';

@@ -167,13 +167,13 @@ abstract class AppLocalizations {
   /// No description provided for @splashTagline.
   ///
   /// In en, this message translates to:
-  /// **'Remember the days that matter.'**
+  /// **'Save links. Build your learning path.'**
   String get splashTagline;
 
   /// No description provided for @splashMessage.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t forget to count down the days that matter; people you care about deserve to be remembered.'**
+  /// **'Collect fragments · Learn in chains · Keep it local'**
   String get splashMessage;
 
   /// No description provided for @splashLoading.

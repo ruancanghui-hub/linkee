@@ -350,14 +350,14 @@ class _AppleGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      decoration: BoxDecoration(
+      child: Material(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: child ?? Column(children: children!),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: child ?? Column(children: children!),
     );
   }
 }
