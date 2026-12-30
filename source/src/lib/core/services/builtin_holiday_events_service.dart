@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:lianji/core/date/day_calculator.dart';
 import 'package:lianji/infra/repositories/day_events_repository.dart';
 import 'package:lianji/infra/repositories/models/day_event.dart';
@@ -35,7 +36,7 @@ class BuiltinHolidayEventsService {
 
   /// 本地日历：即将到来的周六（若今天是周六则为今天）。
   static DateTime nextSaturdayLocal([DateTime? from]) {
-    final n = from ?? DateTime.now();
+    final n = from ?? clock.now();
     final day = DateTime(n.year, n.month, n.day);
     var ahead = DateTime.saturday - day.weekday;
     if (ahead < 0) ahead += 7;
@@ -54,7 +55,7 @@ class BuiltinHolidayEventsService {
 
   /// 今年 12 月 31 日（「离一年结束」用公历年末）。
   static DayEvent buildYearEnd() {
-    final now = DateTime.now();
+    final now = clock.now();
     final end = DateTime(now.year, 12, 31);
     return DayEvent(
       id: yearEndId,

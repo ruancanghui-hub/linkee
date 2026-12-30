@@ -75,7 +75,7 @@ class HiveFragmentRepository implements FragmentRepository {
 
   @override
   Future<bool> existsByUrl(String url) async {
-    return findByUrl(url) != null;
+    return await findByUrl(url) != null;
   }
 
   @override

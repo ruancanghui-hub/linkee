@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 
-import '../../core/services/clipboard_link_coordinator.dart';
-
 class MainController extends GetxController {
   final currentIndex = 0.obs;
   final pendingSearchQuery = RxnString();
@@ -10,9 +8,6 @@ class MainController extends GetxController {
   void switchTab(int index) {
     if (index < 0 || index > 3) return;
     currentIndex.value = index;
-    if (index == 0) {
-      ClipboardLinkCoordinator.instance.check(onHomeTab: true);
-    }
   }
 
   void openSearch({String? query}) {

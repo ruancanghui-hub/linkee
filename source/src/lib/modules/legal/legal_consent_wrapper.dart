@@ -5,11 +5,12 @@ import 'legal_consent_gate.dart';
 
 const _kLegalConsentAccepted = 'prefs_legal_consent_accepted';
 
-/// 首次启动未同意协议时，在 [child] 之上全屏展示 [LegalConsentGate]。
+/// 首次使用时先展示协议。独立导航栈保证两份协议可在欢迎页上方阅读。
 class LegalConsentWrapper extends StatefulWidget {
-  const LegalConsentWrapper({super.key, required this.child});
+  const LegalConsentWrapper({super.key, required this.child, this.onReady});
 
   final Widget child;
+  final VoidCallback? onReady;
 
   @override
   State<LegalConsentWrapper> createState() => _LegalConsentWrapperState();
@@ -30,6 +31,7 @@ class _LegalConsentWrapperState extends State<LegalConsentWrapper> {
     setState(() {
       _accepted = prefs.getBool(_kLegalConsentAccepted) ?? false;
     });
+    if (_accepted!) _notifyReady();
   }
 
   Future<void> _onAgreed() async {
@@ -37,6 +39,13 @@ class _LegalConsentWrapperState extends State<LegalConsentWrapper> {
     await prefs.setBool(_kLegalConsentAccepted, true);
     if (!mounted) return;
     setState(() => _accepted = true);
+    _notifyReady();
+  }
+
+  void _notifyReady() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onReady?.call();
+    });
   }
 
   @override
@@ -47,15 +56,12 @@ class _LegalConsentWrapperState extends State<LegalConsentWrapper> {
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        widget.child,
-        if (!_accepted!)
-          Positioned.fill(
-            child: LegalConsentGate(onAgreed: _onAgreed),
-          ),
-      ],
+    if (_accepted!) return widget.child;
+    return Navigator(
+      onGenerateRoute: (settings) => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => LegalConsentGate(onAgreed: _onAgreed),
+      ),
     );
   }
 }

@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
+import '../shared/theme/lianji_theme.dart';
 
 import '../core/services/app_service.dart';
 import '../domain/repositories/fragment_repository.dart';
@@ -8,6 +10,7 @@ import '../infra/repositories/impl/hive_fragment_repository.dart';
 import '../infra/repositories/impl/hive_chain_repository.dart';
 import '../infra/repositories/impl/hive_study_session_repository.dart';
 import '../modules/main/main_module.dart';
+import '../modules/main/main_page.dart';
 import '../modules/not_found/not_found_module.dart';
 import '../modules/share/share_module.dart';
 import '../modules/splash/splash_module.dart';
@@ -31,10 +34,19 @@ class AppModule extends Module {
 
   @override
   void routes(r) {
-    // 每次冷启动先展示 3 秒启动页
     r.redirect('/', to: AppRoutes.splash);
     r.module('/splash', module: SplashModule());
     r.module('/main', module: MainModule());
+    r.child(
+      '/legacy/',
+      child: (_) => Theme(
+        data: LianjiTheme.lightTheme,
+        child: Scaffold(
+          appBar: AppBar(title: const Text('原版收藏与学习')),
+          body: const MainPage(),
+        ),
+      ),
+    );
     r.module('/share', module: ShareModule());
     r.module('/fragment', module: FragmentModule());
     r.module('/chain', module: ChainModule());

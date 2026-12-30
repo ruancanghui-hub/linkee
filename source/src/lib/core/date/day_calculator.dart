@@ -1,9 +1,10 @@
+import 'package:clock/clock.dart';
 import 'package:lianji/l10n/gen/app_localizations.dart';
 
 /// 对齐需求：本地日历日差；展示「今天」「第1天」等。
 int calculateDays(String isoDate, String type) {
   final target = _startOfLocalDay(DateTime.parse(isoDate));
-  final today = _startOfLocalDay(DateTime.now());
+  final today = _startOfLocalDay(clock.now());
   if (type == DayEventType.countup) {
     final diff = today.difference(target).inDays;
     return diff >= 0 ? diff : 0;
@@ -23,7 +24,7 @@ String dayDisplayLabelLocalized(
   AppLocalizations l10n,
 ) {
   final target = _startOfLocalDay(DateTime.parse(isoDate));
-  final today = _startOfLocalDay(DateTime.now());
+  final today = _startOfLocalDay(clock.now());
   if (type == DayEventType.countdown) {
     final diff = target.difference(today).inDays;
     if (diff == 0) return l10n.dayLabelToday;
@@ -39,7 +40,7 @@ String dayDisplayLabelLocalized(
 @Deprecated('Use dayDisplayLabelLocalized with AppLocalizations')
 String dayDisplayLabel(String isoDate, String type) {
   final target = _startOfLocalDay(DateTime.parse(isoDate));
-  final today = _startOfLocalDay(DateTime.now());
+  final today = _startOfLocalDay(clock.now());
   if (type == DayEventType.countdown) {
     final diff = target.difference(today).inDays;
     if (diff == 0) return '今天';
@@ -54,7 +55,7 @@ String dayDisplayLabel(String isoDate, String type) {
 /// 是否用大字展示「今天」「第1天」（非纯数字）
 bool isSpecialDayLabel(String isoDate, String type) {
   final target = _startOfLocalDay(DateTime.parse(isoDate));
-  final today = _startOfLocalDay(DateTime.now());
+  final today = _startOfLocalDay(clock.now());
   if (type == DayEventType.countdown) {
     return target.difference(today).inDays == 0;
   }
@@ -64,7 +65,7 @@ bool isSpecialDayLabel(String isoDate, String type) {
 /// 排序：与今天日历距离（绝对值）升序。
 int daysDistanceFromToday(String isoDate) {
   final target = _startOfLocalDay(DateTime.parse(isoDate));
-  final today = _startOfLocalDay(DateTime.now());
+  final today = _startOfLocalDay(clock.now());
   return (target.difference(today).inDays).abs();
 }
 

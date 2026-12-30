@@ -7,7 +7,6 @@ import 'adapters/fragment_adapter.dart';
 import 'adapters/chain_adapter.dart';
 import 'adapters/chain_node_adapter.dart';
 import 'adapters/study_session_adapter.dart';
-import 'demo_seed.dart';
 import '../../core/services/default_chain_service.dart';
 import 'package:get/get.dart';
 import '../../domain/repositories/chain_repository.dart';
@@ -34,8 +33,6 @@ Future<void> initHive() async {
   await Hive.openBox<dynamic>(HiveBoxNames.chainNodes);
   await Hive.openBox<dynamic>(HiveBoxNames.studySessions);
   await Hive.openBox<dynamic>(HiveBoxNames.collectorProgress);
-
-  await seedDemoFragmentsIfEmpty();
 }
 
 /// 在 Repository 注册后调用，确保默认链路存在。

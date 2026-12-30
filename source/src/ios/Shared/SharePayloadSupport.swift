@@ -64,3 +64,43 @@ enum SharePayloadText {
     return trimmed
   }
 }
+
+enum WeekendLink {
+  /// NSItemProvider can return the public.url representation as raw bytes.
+  static func fromProvider(_ item: NSSecureCoding?) -> String? {
+    if let url = item as? URL {
+      guard ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+            let host = url.host, !host.isEmpty else { return nil }
+      return url.absoluteString
+    }
+    if let data = item as? Data {
+      guard let text = String(data: data, encoding: .utf8) else { return nil }
+      let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+      return first(in: value) == value ? value : nil
+    }
+    return first(in: item as? String)
+  }
+
+  static func first(in value: String?) -> String? {
+    all(in: value).first
+  }
+
+  // Keep balanced brackets in array parameters and IPv6 hosts, but not a closing wrapper.
+  private static let web = try! NSRegularExpression(
+    pattern: #"(?i)https?://(?:[^\s<>"{}|\\^\x60\[\]，。、“”‘’（）【】《》「」『』！？；：]|\[[^\s\[\]]*\])+"#
+  )
+
+  /// Preserve query, fragment and case exactly as shared. Only web links are actionable.
+  static func all(in value: String?) -> [String] {
+    guard let text = value else { return [] }
+    let range = NSRange(text.startIndex..., in: text)
+    return web.matches(in: text, range: range).compactMap { match in
+      guard let bounds = Range(match.range, in: text) else { return nil }
+      let url = text[bounds]
+      // Older iOS versions reject unescaped query brackets when parsing the full URL.
+      let base = url.prefix { $0 != "?" && $0 != "#" }
+      guard let host = URLComponents(string: String(base))?.host, !host.isEmpty else { return nil }
+      return String(url)
+    }
+  }
+}

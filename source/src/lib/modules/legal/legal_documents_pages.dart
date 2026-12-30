@@ -58,6 +58,7 @@ Future<void> showLegalDocumentModal(
                       ),
                     ),
                     IconButton(
+                      tooltip: MaterialLocalizations.of(ctx).closeButtonTooltip,
                       icon: const Icon(Icons.close),
                       onPressed: () => Navigator.pop(ctx),
                     ),

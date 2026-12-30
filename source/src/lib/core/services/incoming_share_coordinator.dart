@@ -105,6 +105,7 @@ class IncomingShareCoordinator {
   Future<void> init() async {
     if (_initialized) return;
     _initialized = true;
+    _iosChannel.setMethodCallHandler(_onIosMethod);
 
     try {
       final initial = await ReceiveSharingIntent.instance.getInitialMedia();
@@ -117,11 +118,14 @@ class IncomingShareCoordinator {
       debugPrint('IncomingShareCoordinator: receive_sharing_intent $e');
     }
 
-    _iosChannel.setMethodCallHandler(_onIosMethod);
     await _consumeIosPendingShare();
   }
 
   Future<void> _onIosMethod(MethodCall call) async {
+    if (call.method == 'weekendWidgetOpened') {
+      notifyRefreshed();
+      return;
+    }
     if (call.method == 'pendingShareUrl') {
       final url = ShareUrlExtractor.extract(call.arguments as String?);
       if (url != null) _openReviewPayload(ShareImportPayload(url: url));
@@ -267,5 +271,7 @@ class IncomingShareCoordinator {
 
   void dispose() {
     _mediaSub?.cancel();
+    _iosChannel.setMethodCallHandler(null);
+    _initialized = false;
   }
 }

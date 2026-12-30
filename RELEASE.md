@@ -1,8 +1,36 @@
-# 发布说明
+# 链记 2.0.8 · 周末来信
 
-状态：可发布
-负责人：release-builder
-最后更新：2026-08-16
+iOS · Build 9 · `feature/weekend-letter` · `v2.0.8`
+
+## 本次更新
+
+这周末去哪儿？从你收藏过的地方开始挑。
+
+• 每天翻出最多 3 张收藏卡。右滑留下想去的店，左滑丢弃，划错了还能撤销。
+• 在其他 App 里通过系统分享存进链记，也能一次粘贴多条链接，一键整理成清单。
+• 同一家店的笔记、视频和点评，核对分店后放到一起，原链接照样能找到。
+• 聚餐时，把带编号的候选清单复制到群里，朋友回个数字就能选。安排一日游时，还能拖动排序，走完一站勾掉一站。
+• 新增「周末来信」桌面小组件，看看今天还剩几张卡、周末已选了几家店。
+
+## What’s New
+
+Where to this weekend? Start with the places you’ve already saved.
+
+• Rediscover up to three cards a day. Swipe right to keep a place for the weekend, swipe left to discard it, or undo your last swipe.
+• Save links from other apps with the iOS share sheet, or paste several links and turn them into a list in one tap.
+• Check the branch before grouping notes, videos, and reviews for the same place. The original links stay with it.
+• Copy a numbered shortlist into your group chat so friends can reply with a number. Planning a day out? Drag stops into order and check them off as you go.
+• The new Weekend Letters widget shows how many cards are left today and how many places you’ve picked for the weekend.
+
+## 版本说明
+
+- [简体中文](source/src/ios/fastlane/metadata/zh-Hans/release_notes.txt)与[英文](source/src/ios/fastlane/metadata/en-US/release_notes.txt)可直接用于商店的「此版本中的新增内容」。英文为商店文案，应用界面使用中文。
+- 首次使用可以在空收藏页点「试试抽卡」，保留三张卡后选择「一键成单」，再预览清单。示例内容不会写入个人收藏。
+- 本次构建支持将编号文字复制到聊天应用。未设置公网分享服务，在线发布与撤回不在本次对外承诺范围内。
+- 主应用、分享扩展及 WidgetKit 小组件共用 Flutter 版本设置。正式包从 `lib/main.dart` 启动，使用生产环境并保留原生 ML Kit 依赖。
+- 在 `source/src` 下执行 `flutter build ipa --release --export-options-plist=ios/ExportOptions-AppStore.plist`。导出时保留构建号，使用 Transporter 单独交付 IPA。提审和对外发布需在 App Store Connect 分别操作。
+
+---
 
 ## 发布：链记 1.3.7
 

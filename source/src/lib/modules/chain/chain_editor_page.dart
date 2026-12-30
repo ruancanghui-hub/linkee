@@ -515,53 +515,6 @@ class _NodeListItem extends StatelessWidget {
   }
 }
 
-class _ChainConnector extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 32,
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.only(left: 30),
-      child: Row(
-        children: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(width: 2, height: 32, color: LianjiTokens.stroke),
-              Positioned(
-                top: 4,
-                child: Container(
-                  width: 10, height: 10,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white,
-                    border: Border.all(color: LianjiTokens.pink, width: 2),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Expanded(
-            child: Container(
-              height: 2,
-              margin: const EdgeInsets.only(left: 0),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    LianjiTokens.stroke,
-                    LianjiTokens.pink.withValues(alpha: 0.4),
-                    LianjiTokens.stroke,
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Bottom Actions
 // ---------------------------------------------------------------------------

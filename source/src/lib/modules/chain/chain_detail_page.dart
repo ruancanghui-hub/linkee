@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../shared/theme/lianji_tokens.dart';
 import '../../shared/utils/my_utils.dart';
 import '../../shared/widgets/lianji_huge_icon.dart';
-import '../../shared/widgets/lianji_pressable.dart';
 import '../../domain/models/chain.dart';
 import '../../domain/models/chain_node.dart';
 import '../../domain/models/fragment.dart';

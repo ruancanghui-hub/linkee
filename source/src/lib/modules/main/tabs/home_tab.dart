@@ -3,7 +3,6 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
 
 import '../../../core/services/incoming_share_coordinator.dart';
-import '../../../core/services/clipboard_link_coordinator.dart';
 import '../../../domain/models/fragment.dart';
 import '../../../domain/models/chain.dart';
 import '../../../domain/repositories/fragment_repository.dart';
@@ -39,9 +38,6 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     loadData();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ClipboardLinkCoordinator.instance.check(onHomeTab: true);
-    });
   }
 
   Future<void> loadData() async {

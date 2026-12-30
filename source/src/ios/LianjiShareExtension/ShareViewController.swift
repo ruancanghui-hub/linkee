@@ -1,250 +1,302 @@
+import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-private let appGroupId = "group.com.nightelf.365till"
-private let pendingShareKey = "pending_share_url"
-private let pendingSharePayloadKey = "pending_share_payload"
+/// The share sheet stays in the source app. Only an atomic inbox write earns a receipt.
+final class ShareViewController: UIViewController {
+  private var sheet: UIHostingController<Receipt>?
 
-/// 链记 Share Extension：接收链接写入 App Group 并唤起主 App。
-class ShareViewController: UIViewController {
-  override func viewDidAppear(_ animated: Bool) {
-    super.viewDidAppear(animated)
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    view.backgroundColor = .clear
+    let host = UIHostingController(rootView: Receipt())
+    host.view.backgroundColor = .clear
+    host.view.frame = view.bounds
+    host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    addChild(host)
+    view.addSubview(host.view)
+    host.didMove(toParent: self)
+    sheet = host
     handleShare()
   }
 
   private func handleShare() {
-    let extensionItems = extensionContext?.inputItems.compactMap {
-      $0 as? NSExtensionItem
-    } ?? []
-    guard !extensionItems.isEmpty else {
-      finish()
-      return
-    }
-
-    let providers = extensionItems.flatMap { $0.attachments ?? [] }
-
+    sheet?.rootView = Receipt()
+    let items = extensionContext?.inputItems.compactMap { $0 as? NSExtensionItem } ?? []
+    let providers = items.flatMap { $0.attachments ?? [] }
     let group = DispatchGroup()
-    let lock = NSLock()
-    var capturedUrl: String?
-    var capturedImagePath: String?
-    let titleCandidates = extensionItems.map { $0.attributedTitle?.string }
-    var textCandidates = extensionItems.map { $0.attributedContentText?.string }
+    let serial = DispatchQueue(label: "com.nightelf.lianji.share.load")
+    var links = [Int: [String]]()
+    var texts = [Int: String]()
+    var images = [Int: String]()
+    var imageFailed = false
 
-    for provider in providers {
+    for (index, provider) in providers.enumerated() {
       if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
         group.enter()
-        provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { item, _ in
+        provider.loadItem(forTypeIdentifier: UTType.url.identifier) { item, _ in
           defer { group.leave() }
-          if let value = item as? URL {
-            lock.lock()
-            if capturedUrl == nil {
-              capturedUrl = value.absoluteString
-            }
-            lock.unlock()
+          if let text = item as? String {
+            let urls = WeekendLink.all(in: text)
+            serial.sync { links[index] = urls }
+          } else if let link = WeekendLink.fromProvider(item) {
+            serial.sync { links[index] = [link] }
           }
         }
       }
-
       if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
         group.enter()
-        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { item, _ in
+        provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) { item, _ in
           defer { group.leave() }
-          let value: String?
-          if let plainText = item as? String {
-            value = plainText
-          } else if let attributedText = item as? NSAttributedString {
-            value = attributedText.string
-          } else if let data = item as? Data {
-            value = String(data: data, encoding: .utf8)
-          } else {
-            value = nil
-          }
-          if let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            lock.lock()
-            textCandidates.append(value)
-            if capturedUrl == nil, let extracted = ShareViewController.extractUrl(from: value) {
-              capturedUrl = extracted
-            }
-            lock.unlock()
-          }
+          let text = (item as? String) ?? (item as? NSAttributedString)?.string
+            ?? (item as? Data).flatMap { String(data: $0, encoding: .utf8) }
+          if let text { serial.sync { texts[index] = text } }
         }
       }
-
       if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
         group.enter()
-        provider.loadItem(forTypeIdentifier: UTType.image.identifier, options: nil) { [weak self] item, _ in
+        provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
           defer { group.leave() }
-          guard let self else { return }
-          let copied = self.persistImage(item)
-          if let copiedPath = copied {
-            lock.lock()
-            if capturedImagePath == nil {
-              capturedImagePath = copiedPath
-            }
-            lock.unlock()
+          do {
+            guard let url, let folder = FileManager.default.containerURL(
+              forSecurityApplicationGroupIdentifier: WeekendSnapshot.group
+            ) else { throw CocoaError(.fileNoSuchFile) }
+            let dir = folder.appendingPathComponent("shared", isDirectory: true)
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let dest = dir.appendingPathComponent(UUID().uuidString).appendingPathExtension(url.pathExtension)
+            try FileManager.default.copyItem(at: url, to: dest)
+            serial.sync { images[index] = dest.path }
+          } catch {
+            serial.sync { imageFailed = true }
           }
         }
       }
     }
 
-    group.notify(queue: .main) { [weak self] in
-      lock.lock()
-      let resolvedText = SharePayloadText.resolve(
-        titleCandidates: titleCandidates,
-        textCandidates: textCandidates
+    group.notify(queue: serial) { [weak self] in
+      let resolved = SharePayloadText.resolve(
+        titleCandidates: items.map { $0.attributedTitle?.string },
+        textCandidates: items.map { $0.attributedContentText?.string } + texts.keys.sorted().map { texts[$0] }
       )
-      let url = capturedUrl
-      let imagePath = capturedImagePath
-      lock.unlock()
-      self?.deliver(
-        url: url,
-        title: resolvedText.title,
-        text: resolvedText.text,
-        imagePath: imagePath
-      )
-    }
-  }
-
-  private func deliver(
-    url: String?,
-    title: String?,
-    text: String?,
-    imagePath: String?
-  ) {
-    let normalizedUrl: String?
-    if let value = url?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty {
-      normalizedUrl = value
-    } else if let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      normalizedUrl = ShareViewController.extractUrl(from: text)
-    } else {
-      normalizedUrl = nil
-    }
-    let normalizedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
-    let normalizedText = text?.trimmingCharacters(in: .whitespacesAndNewlines)
-    let normalizedImage = imagePath?.trimmingCharacters(in: .whitespacesAndNewlines)
-
-    if normalizedUrl == nil &&
-        (normalizedTitle == nil || normalizedTitle!.isEmpty) &&
-        (normalizedText == nil || normalizedText!.isEmpty) &&
-        (normalizedImage == nil || normalizedImage!.isEmpty) {
-      finish()
-      return
-    }
-
-    storePendingPayload(
-      url: normalizedUrl,
-      title: normalizedTitle,
-      text: normalizedText,
-      imagePath: normalizedImage
-    )
-    if let openUrl = ShareDeepLink.makeOpenUrl(sharedUrl: normalizedUrl) {
-      openHostApp(openUrl)
-    }
-    finish()
-  }
-
-  private static func extractUrl(from text: String) -> String? {
-    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-    if trimmed.hasPrefix("http://") || trimmed.hasPrefix("https://") {
-      return trimmed
-    }
-    let pattern = "https?://[^\\s<>\"{}|\\\\^`\\[\\]]+"
-    guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return nil }
-    let range = NSRange(trimmed.startIndex..<trimmed.endIndex, in: trimmed)
-    guard let match = regex.firstMatch(in: trimmed, options: [], range: range),
-          let r = Range(match.range, in: trimmed) else { return nil }
-    return String(trimmed[r])
-  }
-
-  private func openHostApp(_ url: URL) {
-    var responder: UIResponder? = self
-    while let current = responder {
-      if let application = current as? UIApplication {
-        application.open(url, options: [:], completionHandler: nil)
-        return
+      let urls = links.keys.sorted().flatMap { links[$0] ?? [] }
+      let paths = images.keys.sorted().compactMap { images[$0] }
+      let entry = [
+        "title": resolved.title, "text": resolved.text, "url": urls.first, "imagePath": paths.first
+      ].compactMapValues { $0 }
+      var receipt: Receipt
+      do {
+        guard !entry.isEmpty, !imageFailed else { throw CocoaError(.fileReadUnknown) }
+        let saved = try WeekendInbox().enqueue(
+          entry, extraURLs: Array(urls.dropFirst()), extraImages: Array(paths.dropFirst())
+        )
+        let preview = WeekendImage.thumbnail(paths.first, pixels: 288)
+        if saved.duplicate, let first = paths.first { try? FileManager.default.removeItem(atPath: first) }
+        let link = saved.link
+        let title = saved.added + saved.duplicates > 1
+          ? "新存 \(saved.added) 条 · 已有 \(saved.duplicates) 条"
+          : resolved.title ?? resolved.text ?? link ?? "图片"
+        let detail = link.flatMap { URL(string: $0)?.host } ?? "待补资料 · 可在收藏中补入网址"
+        receipt = Receipt(
+          heading: saved.added == 0 ? "已经存过了" : "已暂存",
+          count: saved.count, title: title, detail: detail, link: link,
+          duplicate: saved.duplicate, preview: preview
+        )
+      } catch {
+        for path in paths { try? FileManager.default.removeItem(atPath: path) }
+        receipt = Receipt(heading: "暂存失败", detail: "未能保存分享内容，请重试。", failed: true)
       }
-      responder = current.next
-    }
-    // Extension 内 UIApplication 不可用时的 fallback
-    let selector = sel_registerName("openURL:")
-    var r: UIResponder? = self
-    while let current = r {
-      if current.responds(to: selector) {
-        current.perform(selector, with: url)
-        return
+      DispatchQueue.main.async {
+        receipt.retry = { [weak self] in self?.handleShare() }
+        receipt.close = { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
+        self?.sheet?.rootView = receipt
+        UIAccessibility.post(notification: .announcement, argument: receipt.heading)
       }
-      r = current.next
     }
-  }
-
-  private func finish() {
-    extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
-  }
-
-  private func persistImage(_ item: NSSecureCoding?) -> String? {
-    if let fileUrl = item as? URL {
-      return copyImageToSharedContainer(from: fileUrl)
-    }
-    if let image = item as? UIImage {
-      return writeImageDataToSharedContainer(data: image.jpegData(compressionQuality: 0.92))
-    }
-    if let data = item as? Data {
-      return writeImageDataToSharedContainer(data: data)
-    }
-    return nil
-  }
-
-  private func copyImageToSharedContainer(from fileUrl: URL) -> String? {
-    guard fileUrl.isFileURL else { return nil }
-    do {
-      let data = try Data(contentsOf: fileUrl)
-      return writeImageDataToSharedContainer(data: data)
-    } catch {
-      return nil
-    }
-  }
-
-  private func writeImageDataToSharedContainer(data: Data?) -> String? {
-    guard let data else { return nil }
-    guard let groupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else {
-      return nil
-    }
-    let sharedDir = groupUrl.appendingPathComponent("shared", isDirectory: true)
-    do {
-      try FileManager.default.createDirectory(
-        at: sharedDir,
-        withIntermediateDirectories: true,
-        attributes: nil
-      )
-      let filename = "share_\(Int(Date().timeIntervalSince1970 * 1000)).jpg"
-      let target = sharedDir.appendingPathComponent(filename)
-      try data.write(to: target, options: .atomic)
-      return target.path
-    } catch {
-      return nil
-    }
-  }
-
-  private func storePendingPayload(
-    url: String?,
-    title: String?,
-    text: String?,
-    imagePath: String?
-  ) {
-    guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
-    var payload: [String: String] = [:]
-    if let url, !url.isEmpty {
-      payload["url"] = url
-      defaults.set(url, forKey: pendingShareKey)
-    }
-    if let title, !title.isEmpty { payload["title"] = title }
-    if let text, !text.isEmpty { payload["text"] = text }
-    if let imagePath, !imagePath.isEmpty { payload["imagePath"] = imagePath }
-    guard !payload.isEmpty else { return }
-    if let data = try? JSONSerialization.data(withJSONObject: payload, options: []),
-       let raw = String(data: data, encoding: .utf8) {
-      defaults.set(raw, forKey: pendingSharePayloadKey)
-    }
-    defaults.synchronize()
   }
 }
+
+struct Receipt: View {
+  var heading = ""
+  var count = 0
+  var title = ""
+  var detail = ""
+  var link: String?
+  var duplicate = false
+  var preview: UIImage?
+  var failed = false
+  var retry: () -> Void = {}
+  var close: () -> Void = {}
+  @State private var expanded = false
+  @Environment(\.verticalSizeClass) private var verticalSize
+
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.dynamicTypeSize) private var typeSize
+  @State private var stamped = false
+
+  private var source: String {
+    guard let host = link.flatMap({ URL(string: $0)?.host?.lowercased() }) else { return detail }
+    let platforms = [
+      ("xiaohongshu.com", "小红书"), ("xhslink.com", "小红书"),
+      ("dianping.com", "大众点评"), ("bilibili.com", "B站"), ("b23.tv", "B站"),
+      ("douyin.com", "抖音"), ("mp.weixin.qq.com", "公众号")
+    ]
+    return platforms.first { host == $0.0 || host.hasSuffix("." + $0.0) }?.1 ?? detail
+  }
+
+  var body: some View {
+    GeometryReader { proxy in
+      ScrollView(showsIndicators: false) {
+        content.frame(minHeight: proxy.size.height, alignment: .bottom)
+      }
+      .background(alignment: .bottom) {
+        WeekendPaper.stock.frame(height: 45).ignoresSafeArea(edges: .bottom)
+      }
+    }
+    .background(Color.black.opacity(0.24).ignoresSafeArea())
+  }
+
+  private var content: some View {
+    VStack(spacing: 14) {
+      Capsule().fill(WeekendPaper.edge)
+        .frame(width: 38, height: 5)
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .contentShape(Rectangle())
+        .gesture(DragGesture(minimumDistance: 12).onEnded { drag in
+          if !heading.isEmpty, drag.translation.height > 48 { close() }
+        })
+        .padding(.vertical, -18)
+        .accessibilityHidden(true)
+      if heading.isEmpty {
+        ProgressView("正在暂存…").padding(40)
+      } else {
+        if !failed && verticalSize != .compact && !typeSize.isAccessibilitySize {
+          illustration
+        }
+        Text(heading)
+          .font(WeekendPaper.title(36, relativeTo: .largeTitle))
+          .multilineTextAlignment(.center)
+          .accessibilityAddTraits(.isHeader)
+        if failed {
+          Text(detail).multilineTextAlignment(.center)
+          Button(action: retry) {
+            Label("重试", systemImage: "arrow.clockwise")
+              .frame(minWidth: 120, minHeight: 48)
+              .background(WeekendPaper.clay).foregroundColor(.white)
+              .clipShape(RoundedRectangle(cornerRadius: 14))
+          }
+        } else {
+          Image(systemName: "leaf.fill")
+            .font(.body).foregroundColor(Color(red: 0.44, green: 0.47, blue: 0.24))
+            .rotationEffect(.degrees(20)).accessibilityHidden(true)
+          Text("待整理 \(count) 条")
+            .font(.title3).foregroundColor(WeekendPaper.muted)
+          item.padding(.vertical, 10)
+        }
+        Button(action: close) {
+          Text("返回原应用").frame(maxWidth: .infinity, minHeight: 48)
+            .contentShape(Rectangle())
+        }
+        .foregroundColor(WeekendPaper.muted)
+      }
+    }
+    .buttonStyle(.plain).foregroundColor(WeekendPaper.ink).tint(WeekendPaper.clay)
+    .padding(.horizontal, 18).padding(.top, 10).padding(.bottom, 16)
+    .frame(maxWidth: .infinity)
+    .background {
+      RoundedRectangle(cornerRadius: 30, style: .continuous)
+        .fill(WeekendPaper.stock)
+        .padding(.bottom, -40)
+        .ignoresSafeArea(edges: .bottom)
+    }
+  }
+
+  @ViewBuilder private var illustration: some View {
+    if let image = WeekendImage.mascot {
+      Image(uiImage: image).resizable().scaledToFit()
+        .frame(height: 148)
+        .overlay(alignment: .topLeading) {
+          WeekendSun().frame(width: 36).rotationEffect(.degrees(-42)).offset(y: 7)
+        }
+        .overlay(alignment: .bottomTrailing) {
+          WeekendPostmark(confirmed: !duplicate).frame(width: 90)
+            .offset(x: 51, y: 11)
+            .opacity(stamped || reduceMotion ? 1 : 0)
+            .scaleEffect(stamped || reduceMotion ? 1 : 1.24)
+            .onAppear {
+              if !reduceMotion {
+                withAnimation(.easeOut(duration: 0.19)) { stamped = true }
+              }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+  }
+
+  private var item: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      if typeSize.isAccessibilitySize {
+        description
+        if duplicate { disclosure }
+      } else {
+        HStack(spacing: 14) {
+          if let preview {
+            Image(uiImage: preview).resizable().scaledToFill()
+              .frame(width: duplicate ? 64 : 88, height: duplicate ? 64 : 88)
+              .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+              .accessibilityHidden(true)
+          } else {
+            Image(systemName: link == nil ? "doc.text" : "link")
+              .font(.title2).foregroundColor(WeekendPaper.clay)
+              .frame(width: 58, height: 58)
+              .background(WeekendPaper.edge.opacity(0.3)).cornerRadius(12)
+              .accessibilityHidden(true)
+          }
+          description
+          if duplicate { disclosure }
+        }
+      }
+      if expanded, let link {
+        Divider()
+        Text(link).font(.footnote).textSelection(.enabled)
+        Text("回到链记后可在收藏中查看原条目。")
+          .font(.footnote).foregroundColor(WeekendPaper.muted)
+      }
+    }
+    .padding(13)
+    .background {
+      RoundedRectangle(cornerRadius: 19, style: .continuous)
+        .fill(WeekendPaper.stock)
+        .shadow(color: WeekendPaper.ink.opacity(0.12), radius: 9, y: 5)
+        .overlay {
+          RoundedRectangle(cornerRadius: 19, style: .continuous)
+            .stroke(WeekendPaper.edge.opacity(0.58), lineWidth: 0.75)
+        }
+    }
+  }
+
+  private var description: some View {
+    VStack(alignment: .leading, spacing: 7) {
+      Text(title).font(WeekendPaper.title(19)).lineLimit(typeSize.isAccessibilitySize ? nil : 3)
+      Text(source).font(.subheadline).foregroundColor(WeekendPaper.muted)
+    }.frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private var disclosure: some View {
+    Button {
+      withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.16)) { expanded.toggle() }
+    } label: {
+      Text(expanded ? "收起" : "查看").frame(minWidth: 48, minHeight: 48)
+    }.foregroundColor(WeekendPaper.clay)
+  }
+}
+
+#if DEBUG
+private struct ReceiptPreviews: PreviewProvider {
+  static var previews: some View {
+    Group {
+      Receipt(heading: "已暂存", count: 1, title: "松灯小馆 · 河畔店", detail: "小红书")
+      Receipt(heading: "暂存失败", detail: "未能保存分享内容，请重试。", failed: true)
+    }
+  }
+}
+#endif

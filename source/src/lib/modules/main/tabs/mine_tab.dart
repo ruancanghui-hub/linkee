@@ -343,10 +343,9 @@ class _MineTabState extends State<MineTab> {
 }
 
 class _AppleGroup extends StatelessWidget {
-  const _AppleGroup({this.child, this.children});
+  const _AppleGroup({required this.children});
 
-  final Widget? child;
-  final List<Widget>? children;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
@@ -356,7 +355,7 @@ class _AppleGroup extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
-        child: child ?? Column(children: children!),
+        child: Column(children: children),
       ),
     );
   }
@@ -367,13 +366,11 @@ class _ListRow extends StatelessWidget {
     required this.label,
     this.value,
     this.onTap,
-    this.showChevron = true,
   });
 
   final String label;
   final String? value;
   final VoidCallback? onTap;
-  final bool showChevron;
 
   @override
   Widget build(BuildContext context) {
@@ -401,7 +398,7 @@ class _ListRow extends StatelessWidget {
                   color: LianjiTokens.muted,
                 ),
               ),
-            if (showChevron && onTap != null) ...[
+            if (onTap != null) ...[
               const SizedBox(width: 6),
               const LianjiHugeIcon('chevron', size: 16, color: LianjiTokens.mutedLight),
             ],

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lianji/core/date/day_calculator.dart';
@@ -49,15 +50,15 @@ class FakeEventCategoriesService extends EventCategoriesService {
   Future<void> ensureLoaded() async {}
 }
 
-/// Computes the start-of-day in UTC for use as the frozen "today" reference.
-DateTime get frozenTodayUtc {
-  final now = DateTime.now();
-  return DateTime.utc(now.year, now.month, now.day);
-}
+// The assertions use a Sunday with six days to Saturday and 235 to year-end.
+// Keep the built-in calendar and the seeded events on the same local day.
+final _reference = DateTime(2026, 5, 10, 12);
+String _isoDaysFromNow(int days) => DateTime(
+  _reference.year, _reference.month, _reference.day + days,
+).toIso8601String();
 
-/// Returns an ISO8601 UTC date string offset by [days] from frozenTodayUtc.
-String _isoDaysFromNow(int days) {
-  return frozenTodayUtc.add(Duration(days: days)).toIso8601String();
+void bucketTest(String name, Future<void> Function() run) {
+  test(name, () => withClock(Clock.fixed(_reference), run));
 }
 
 void main() {
@@ -116,13 +117,13 @@ void main() {
   });
 
   group('MilestoneController.bucketedEvents', () {
-    test('Today bucket: only d=0', () async {
+    bucketTest('Today bucket: only d=0', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       expect(buckets[0].map((e) => e.title), ['Today']);
     });
 
-    test('ThisWeek bucket: 1 < d <= 7', () async {
+    bucketTest('ThisWeek bucket: 1 < d <= 7', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // Labels: "1-7 days" in UI → bucket[1] contains events where 1 < d <= 7
@@ -132,21 +133,21 @@ void main() {
         ['Yesterday', 'Tomorrow', 'WeekEnd', '距离星期六', 'NextWeek']);
     });
 
-    test('ThisMonth bucket: 7 < d <= 30', () async {
+    bucketTest('ThisMonth bucket: 7 < d <= 30', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // MonthAway(d=30) + Past(d=18)
       expect(buckets[2].map((e) => e.title), ['Past', 'MonthAway']);
     });
 
-    test('ThisYear bucket: 30 < d <= 365', () async {
+    bucketTest('ThisYear bucket: 30 < d <= 365', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
-      // MonthPlus(d=31) + 距离今年结束(d=236) + YearAway(d=365, boundary)
+      // MonthPlus(d=31) + 距离今年结束(d=235) + YearAway(d=365, boundary)
       expect(buckets[3].map((e) => e.title), ['MonthPlus', '距离今年结束', 'YearAway']);
     });
 
-    test('Later bucket: d > 365', () async {
+    bucketTest('Later bucket: d > 365', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // YearAway(d=365) is not > 365, YearPlus(d=366) is > 365
@@ -154,7 +155,7 @@ void main() {
       expect(buckets[4].map((e) => e.title), ['YearPlus', 'Apple 成立日']);
     });
 
-    test('buckets are in ascending distance order', () async {
+    bucketTest('buckets are in ascending distance order', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       for (final bucket in buckets) {
@@ -177,7 +178,7 @@ void main() {
       expect(MilestoneBucket.idxLater, MilestoneController.buckets.length - 1);
     });
 
-    test('boundary: d=1 (Tomorrow) is in ThisWeek, not Today', () async {
+    bucketTest('boundary: d=1 (Tomorrow) is in ThisWeek, not Today', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // d=0 → buckets[0], d=1 → buckets[1]
@@ -187,7 +188,7 @@ void main() {
       expect(thisWeekBucket.map((e) => e.title).contains('Tomorrow'), isTrue);
     });
 
-    test('boundary: d=7 (NextWeek) is in ThisWeek, not ThisMonth', () async {
+    bucketTest('boundary: d=7 (NextWeek) is in ThisWeek, not ThisMonth', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // maxDist for ThisWeek bucket = 7 (inclusive), so d=7 stays in bucket[1]
@@ -197,7 +198,7 @@ void main() {
       expect(thisMonthBucket.map((e) => e.title).contains('NextWeek'), isFalse);
     });
 
-    test('boundary: d=30 (MonthAway) is in ThisMonth, not ThisYear', () async {
+    bucketTest('boundary: d=30 (MonthAway) is in ThisMonth, not ThisYear', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // maxDist for ThisMonth bucket = 30 (inclusive), so d=30 stays in bucket[2]
@@ -207,7 +208,7 @@ void main() {
       expect(thisYearBucket.map((e) => e.title).contains('MonthAway'), isFalse);
     });
 
-    test('boundary: d=365 (YearAway) is in ThisYear, not Later', () async {
+    bucketTest('boundary: d=365 (YearAway) is in ThisYear, not Later', () async {
       await daysCtrl.loadEvents();
       final buckets = mc.bucketedEvents;
       // maxDist for ThisYear bucket = 365 (inclusive), so d=365 stays in bucket[3]
@@ -217,12 +218,12 @@ void main() {
       expect(laterBucket.map((e) => e.title).contains('YearAway'), isFalse);
     });
 
-    test('empty bucket does not cause errors during bucketing', () async {
+    bucketTest('empty bucket does not cause errors during bucketing', () async {
       // Use d=0 and d=400 so that after BuiltinHolidayEventsService.sync()
       // adds 3 builtin events (distances 6, 235, 18262), bucket[2] stays empty.
       // Note: nextSaturday (d=6) is skipped if dismissed in SharedPreferences,
       // so we include it directly in the seed to guarantee it exists.
-      final nextSat = DateTime.now();
+      final nextSat = clock.now();
       final daysUntilSat = (DateTime.saturday - nextSat.weekday) % 7;
       final nextSatDate = DateTime(nextSat.year, nextSat.month, nextSat.day)
           .add(Duration(days: daysUntilSat));

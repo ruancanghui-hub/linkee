@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,7 @@ import '../core/ads/chain_quota_service.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  EnvConfig.load(Flavor.dev);
+  EnvConfig.load(kReleaseMode ? Flavor.prod : Flavor.dev);
   if (EnvConfig.hasSupabaseConfig) {
     await Supabase.initialize(
       url: EnvConfig.supabaseUrl,
